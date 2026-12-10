@@ -1,0 +1,24 @@
+{
+	# Local/dev reverse proxy. Replace :80 with your domain in production
+	# so Caddy can obtain a Let's Encrypt certificate automatically.
+}
+
+:80 {
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	handle /healthz {
+		reverse_proxy backend:8080
+	}
+
+	handle /readyz {
+		reverse_proxy backend:8080
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	encode gzip
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Design tokens below are copied 1:1 from the pen.dev source of truth
+ * (UIUX/draft_v1.pen, Foundations frame) via the Pencil MCP, not invented.
+ * The design has no dark-mode variant, so no `.dark` overrides are defined.
+ */
+@theme inline {
+  /* Brand palette (matches pen.dev variable names) */
+  --color-primary: #ffc045;
+  --color-primary-strong: #f0a81e;
+  --color-primary-soft: #fff3d6;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #5c5a55;
+  --color-ink-subtle: #8e8b84;
+  --color-surface: #ffffff;
+  --color-canvas: #ffffff;
+  --color-success: #2e8b57;
+  --color-success-soft: #e3f3ea;
+  --color-danger: #d64532;
+  --color-danger-soft: #fbe6e2;
+  --color-info: #2f6fd6;
+  --color-info-soft: #e4edfb;
+
+  /* Typography (matches pen.dev $font-display / $font-body) */
+  --font-display: var(--font-gabarito);
+  --font-body: var(--font-dm-sans);
+  --font-sans: var(--font-body);
+
+  /* Radius scale (matches pen.dev $radius-*) */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  /* shadcn/ui semantic aliases, mapped onto the brand palette above */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius-m) * 0.6);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-l);
+  --radius-xl: calc(var(--radius-l) * 1.4);
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary-foreground: var(--color-ink);
+  --secondary: #e4e2dd;
+  --secondary-foreground: var(--color-ink);
+  --muted: #e4e2dd;
+  --muted-foreground: var(--color-ink-muted);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: #e4e2dd;
+  --input: #e4e2dd;
+  --ring: var(--color-primary-strong);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}

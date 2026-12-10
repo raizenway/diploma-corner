@@ -1,0 +1,26 @@
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/next-env.d.ts
+
+# Go
+backend/bin/
+*.exe
+*.test
+*.out
+
+# Env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Pencil design tool cache
+*.pen.bak
