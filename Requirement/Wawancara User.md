@@ -91,6 +91,57 @@ Tanda ⭐ berarti **wajib ditanyakan**.
 45. Siapa lagi yang sebaiknya saya wawancarai?
 46. Dokumen atau contoh data apa yang bisa saya terima setelah ini?
 
+
+Hasil Wawancara:  
+Stakeholder:
+1. Petugas Dipcor
+2. Member Dipcor
+3. Guest
+
+Stakeholder:
+Member Dipcor
+1. Event
+2. LMS (Free/Subscription)
+2.1 Modul Pembelajaran
+2.2 Tes Persiapan Kerja
+3. Template CV
+4. Info Loker/Magang
+5. Dashboard (Testimoni, Kegiatan Dll)
+6. Artikel
+ 
+Management Dipcor
+1. Content Management System
+1.1. Event
+1.2. LMS
+1.3. Template CV
+1.4. Info Loker/Magang
+1.5 Dashboard Guest
+- Introduction
+- Upcoming Event
+- Statistik
+- Dokumentasi (Dinamis, otomatis)
+- Artikel
+- Testimoni
+- Call to Action
+
+2. User Management
+- Membership 
+
+Data Membership:
+1. Nama Lengkap
+2. WA
+3. Email
+4. Instagram
+5. TTL
+6. Domisili
+7. Alamat Asal
+8. Kampus
+9. Jurusan
+10. Angkatan
+11. Alasan Mendaftar
+12. Jenis Kelamin
+
+
 ## 3. Wawancara
 
 Isi segera setelah wawancara selesai (maksimal 24 jam)
@@ -98,30 +149,25 @@ Isi segera setelah wawancara selesai (maksimal 24 jam)
 
 | Topik                     | Temuan / kutipan penting | Hal yang belum jelas |
 | ------------------------- | ------------------------ | -------------------- |
-| Tujuan aplikasi           |                          |                      |
-| Masalah saat ini          |                          |                      |
-| Kemampuan yang diharapkan |                          |                      |
-| Pengguna / stakeholder    |                          |                      |
-| Aturan bisnis             |                          |                      |
-| Data & dokumen            |                          |                      |
-| Non-fungsional            |                          |                      |
-| Batasan & asumsi          |                          |                      |
+| Tujuan aplikasi           | Sistem management layanan komunitas dipcor beserta branding di publik                         |                      |
+| Masalah saat ini          | Belum ada sistem terintegrasi untuk memetakan layanan dipcor                         |                      |
+| Kemampuan yang diharapkan | Sistem mampu memfasilitasi pengelolaan layanan diploma corner, yaitu: Event, LMS, Membership, Artikel, Info Loker/Intern                         |                      |
+| Pengguna / stakeholder    | Management, Member, Guest                         |                      |
+| Aturan bisnis             | Belum terdefinisi secara konkret, sementara diusulkan oleh developer                         |                      |
+| Data & dokumen            | Data Member, Data Event, Data Modul, Data Tes, Data Artikel, Data Loker                           |                      |
+| Non-fungsional            | Dapat diakses melalui internet, dapat diakses melalui HP                         |                      |
+| Batasan & asumsi          | [Batasan] Belum menggunakan service cloud berbayar<br> [Asumsi] Struktur data tiap objek diusulkan oleh developer                         |                      |
 
 **Daftar tindak lanjut**
 
 
 | No | Tindak lanjut | Penanggung jawab | Tenggat |
 | -- | ------------- | ---------------- | ------- |
-| 1  |               |                  |         |
+| 1  | Pendefinisian functional requirement berdasarkan kebutuhan pengguna              | Hari                 | 10 Des 2026        |
+| 2   | Perancangan struktur data sistem                                              | Hari                     | 10 Des 2026                   |
+| 3     | Perancangan UIUX berdasarkan kebutuhan pengguna                                                                               | Hari                     | 10 Des 2026                   |
 
-**Daftar pertanyaan terbuka (open issues)**
-
-
-| No | Pertanyaan | Ditujukan ke | Status  |
-| -- | ---------- | ------------ | ------- |
-| 1  |            |              | Terbuka |
-
-## 9. Langkah Setelah Wawancara
+## 4. Langkah Setelah Wawancara
 
 1. Lengkapi catatan dalam 24 jam.
 2. Pindahkan temuan ke draf SRS: tujuan, masalah, scope, stakeholder, business rules, FR, NFR.
