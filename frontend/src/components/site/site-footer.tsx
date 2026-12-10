@@ -11,13 +11,15 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-ink text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-10">
         <div className="flex flex-col gap-4">
-          <Image
-            src="/brand/logo.png"
-            alt="Diploma Corner"
-            width={1464}
-            height={1574}
-            className="h-12 w-auto"
-          />
+          <div className="relative h-40 w-40">
+            <Image
+              src="/brand/logo.png"
+              alt="Diploma Corner"
+              fill
+              className="object-contain"
+              sizes="1000px"
+            />
+          </div>
           <p className="max-w-sm font-body text-sm text-white/70">
             {footer.about}
           </p>
