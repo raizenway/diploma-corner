@@ -9,6 +9,7 @@
 | Versi | Tanggal     | Penulis | Perubahan                                            | Status  |
 | ----- | ----------- | ------- | ----------------------------------------------------- | ------- |
 | 1     | 10 Des 2026 | Hari    | Draf awal berdasarkan SRS versi 2 (Bab 6 lengkap)     | Draf    |
+| 2     | 10 Des 2026 | Hari    | Data CV (`cv_education_entries`, `cv_experience_entries`, `cv_skills`, `cv_summary`) dipindah ke level identitas Member (`member_profiles`), bukan per dokumen CV (AD-05 diperbarui); tambah field identitas opsional pada `event_registrations` untuk pendaftar Guest (AD-01 diperbarui) | Draf |
 
 ## 1. Ruang Lingkup
 
@@ -35,10 +36,10 @@ erDiagram
     LMS_TEST_QUESTIONS ||--o{ LMS_TEST_ANSWERS : "dijawab"
     USERS ||--o{ CV_TEMPLATES : "mengelola"
     CV_TEMPLATES ||--o{ MEMBER_CVS : "dipakai"
-    MEMBER_PROFILES ||--o{ MEMBER_CVS : "memiliki"
-    MEMBER_CVS ||--o{ CV_EDUCATION_ENTRIES : "riwayat pendidikan"
-    MEMBER_CVS ||--o{ CV_EXPERIENCE_ENTRIES : "pengalaman"
-    MEMBER_CVS ||--o{ CV_SKILLS : "keahlian"
+    MEMBER_PROFILES ||--o{ MEMBER_CVS : "generate dokumen"
+    MEMBER_PROFILES ||--o{ CV_EDUCATION_ENTRIES : "riwayat pendidikan"
+    MEMBER_PROFILES ||--o{ CV_EXPERIENCE_ENTRIES : "pengalaman"
+    MEMBER_PROFILES ||--o{ CV_SKILLS : "keahlian"
     USERS ||--o{ JOB_POSTINGS : "mempublikasikan"
     USERS ||--o{ ARTICLES : "menulis"
     MEMBER_PROFILES ||--o{ TESTIMONIALS : "mengirim"
@@ -90,6 +91,7 @@ Konvensi: `PK` = primary key, `FK` = foreign key, `UK` = unique key. Semua tabel
 | registration_reason  | text, null                                       | Alasan mendaftar                                |
 | gender               | enum('male','female'), null                      | Jenis kelamin — **\[ASUMSI\]** nilai pasti dikonfirmasi |
 | membership_tier      | enum('free','premium'), not null, default 'free' | Tier aktif saat ini (FR-005/FR-012)             |
+| cv_summary           | text, null                                       | Ringkasan profil untuk CV (lihat 3.4) — satu sumber dipakai ulang di semua CV yang digenerate |
 
 **`membership_tier_history`** — riwayat perubahan tier, disiapkan agar kompatibel dengan payment gateway di masa depan (lihat SRS §10, jawaban pertanyaan #2: *"Nantinya menggunakan payment gateway"*).
 
@@ -138,6 +140,12 @@ Konvensi: `PK` = primary key, `FK` = foreign key, `UK` = unique key. Semua tabel
 | guest_full_name  | text, null                                         | Diisi jika `registrant_type = 'guest'`                            |
 | guest_whatsapp   | text, null                                         | Diisi jika `registrant_type = 'guest'`                            |
 | guest_email      | text, null                                         | Diisi jika `registrant_type = 'guest'`                            |
+| guest_campus     | text, null                                         | Opsional, data tambahan pendaftar Guest                           |
+| guest_major      | text, null                                         | Opsional                                                          |
+| guest_instagram  | text, null                                         | Opsional                                                          |
+| guest_batch_year | int, null                                          | Opsional (angkatan)                                               |
+| guest_gender     | enum('male','female'), null                        | Opsional                                                          |
+| guest_domicile   | text, null                                         | Opsional                                                          |
 | status           | enum('registered','cancelled'), not null, default 'registered' | FR-009 pembatalan                             |
 | cancelled_at     | timestamptz, null                                  |                                                                    |
 
@@ -236,48 +244,50 @@ UK gabungan `(attempt_id, question_id)`.
 | is_active       | boolean, not null, default true  | Nonaktifkan tanpa hapus data lama (FR-016)      |
 | created_by      | uuid, FK → users.id, not null     |                                                 |
 
-**`member_cvs`**
+**`member_cvs`** — catatan dokumen CV yang pernah digenerate Member (bukan penyimpan data, hanya menautkan template + berkas hasil; isi datanya diambil langsung dari `member_profiles` dan tabel riwayat di bawah, FR-017/FR-018).
 
 | Kolom              | Tipe                                   | Keterangan                       |
 | -------------------- | -------------------------------------- | ----------------------------------- |
 | id                   | uuid, PK                               |                                     |
-| member_id            | uuid, FK → member_profiles.id, not null |                                     |
+| member_id            | uuid, FK → member_profiles.id, not null | Identitas Member — sumber data CV   |
 | template_id          | uuid, FK → cv_templates.id, not null    |                                     |
-| full_name            | text, not null                         |                                     |
-| summary              | text, null                             | Ringkasan profil                   |
 | generated_file_url   | text, null                             | Diisi setelah FR-018 (unduh)       |
 
-**`cv_education_entries`**
+**`cv_education_entries`** — riwayat pendidikan milik identitas Member, dipakai ulang untuk semua CV yang digenerate dari template manapun.
 
-| Kolom        | Tipe                                | Keterangan |
-| ------------- | -----------------------------------| ------------ |
-| id            | uuid, PK                           |              |
-| cv_id         | uuid, FK → member_cvs.id, not null  |              |
-| institution   | text, not null                     |              |
-| degree        | text, null                         |              |
-| major         | text, null                         |              |
-| start_year    | int, null                          |              |
-| end_year      | int, null                          |              |
+| Kolom        | Tipe                                       | Keterangan |
+| ------------- | --------------------------------------------| ------------ |
+| id            | uuid, PK                                   |              |
+| member_id     | uuid, FK → member_profiles.id, not null     |              |
+| institution   | text, not null                             |              |
+| degree        | text, null                                 |              |
+| major         | text, null                                 |              |
+| start_year    | int, null                                  |              |
+| end_year      | int, null                                  |              |
+| order_index   | int, not null, default 0                   | Urutan tampil di CV                |
 
-**`cv_experience_entries`**
+**`cv_experience_entries`** — pengalaman milik identitas Member.
 
-| Kolom         | Tipe                                 | Keterangan |
-| -------------- | -------------------------------------| ------------ |
-| id             | uuid, PK                            |              |
-| cv_id          | uuid, FK → member_cvs.id, not null   |              |
-| organization   | text, not null                      |              |
-| role_title     | text, null                          |              |
-| start_date     | date, null                          |              |
-| end_date       | date, null                          |              |
-| description    | text, null                          |              |
+| Kolom         | Tipe                                        | Keterangan |
+| -------------- | ---------------------------------------------| ------------ |
+| id             | uuid, PK                                    |              |
+| member_id      | uuid, FK → member_profiles.id, not null      |              |
+| organization   | text, not null                              |              |
+| role_title     | text, null                                  |              |
+| start_date     | date, null                                  |              |
+| end_date       | date, null                                  |              |
+| description    | text, null                                  |              |
+| order_index    | int, not null, default 0                    | Urutan tampil di CV                |
 
-**`cv_skills`**
+**`cv_skills`** — keahlian milik identitas Member.
 
-| Kolom      | Tipe                                | Keterangan |
-| ----------- | ------------------------------------- | ------------ |
-| id          | uuid, PK                             |              |
-| cv_id       | uuid, FK → member_cvs.id, not null    |              |
-| skill_name  | text, not null                       |              |
+| Kolom      | Tipe                                        | Keterangan |
+| ----------- | ----------------------------------------------| ------------ |
+| id          | uuid, PK                                     |              |
+| member_id   | uuid, FK → member_profiles.id, not null       |              |
+| skill_name  | text, not null                               |              |
+
+UK gabungan `(member_id, skill_name)` agar tidak ada keahlian duplikat per Member.
 
 ### 3.5 Info Loker/Magang (FR-019 s.d. FR-021)
 
@@ -359,11 +369,11 @@ Penyembunyian otomatis (FR-021) adalah **kondisi tampilan** (`WHERE application_
 
 | ID     | Keputusan / Asumsi                                                                                                   | Alasan                                                                 |
 | ------ | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| AD-01  | Guest tidak punya baris di `users`; pendaftaran event Guest disimpan sebagai data kontak lepas di `event_registrations` | FR-007 kini mengizinkan Guest mendaftar event tanpa akun                |
+| AD-01  | Guest tidak punya baris di `users`; pendaftaran event Guest disimpan sebagai data kontak lepas di `event_registrations`, dilengkapi field identitas opsional (`guest_campus`, `guest_major`, `guest_instagram`, `guest_batch_year`, `guest_gender`, `guest_domicile`) agar data demografi peserta non-Member tetap bisa direkap | FR-007 kini mengizinkan Guest mendaftar event tanpa akun                |
 | AD-02  | **\[ASUMSI\]** Tidak ada entitas "approval" terpisah untuk Membership — verifikasi sepenuhnya via kolom OTP WhatsApp di `member_profiles`, sesuai jawaban SRS §10 #3 ("Otomatis Melalui WhatsApp") | FR-003/FR-004 sudah diubah dari alur persetujuan manual Management ke OTP otomatis |
 | AD-03  | Tingkat keanggotaan (`membership_tier`) disimpan sebagai kolom aktif **dan** riwayat (`membership_tier_history`) dengan kolom `payment_reference` yang disiapkan kosong | SRS §10 #2 menyatakan versi berikutnya akan pakai payment gateway, walau versi ini manual (3.2 Out of Scope: Transaksi Digital) |
 | AD-04  | "Tes Persiapan Kerja" dimodelkan sebagai entitas terpisah dari `lms_modules` (bukan sub-bagian modul)                 | Hasil wawancara menyebut keduanya sebagai dua sub-fitur LMS yang berbeda (2.1 dan 2.2) |
-| AD-05  | Data CV dinormalisasi ke tabel anak (`cv_education_entries`, `cv_experience_entries`, `cv_skills`) alih-alih JSON tunggal | Member bisa punya banyak riwayat pendidikan/pengalaman; lebih mudah divalidasi & dikueri |
+| AD-05  | Data CV (`cv_education_entries`, `cv_experience_entries`, `cv_skills`, serta `cv_summary`) disimpan di level identitas (`member_profiles`), bukan per dokumen CV. `member_cvs` hanya mencatat template yang dipakai + berkas hasil generate | Permintaan user: satu data identitas dipakai ulang setiap kali Member generate CV dengan template manapun, tanpa duplikasi input |
 | AD-06  | Sisa kuota event dan status "lowongan kedaluwarsa" dihitung saat kueri (tidak disimpan sebagai kolom)                | Menghindari data tidak sinkron (FR-008, FR-021)                        |
 | AD-07  | **\[ASUMSI\]** `dashboard_stats` berisi angka yang dikurasi manual, bukan dihitung otomatis dari tabel lain           | Mengikuti pola desain `Stat Item` pada `draft_v1.pen`; perlu dikonfirmasi apakah Management mau angka live atau kurasi manual |
 | AD-08  | **\[ASUMSI\]** `gender` dibatasi ke `male`/`female`; `category` event dibatasi ke `seminar`/`workshop`/`olahraga`      | Mengikuti nilai yang tersurat di FR-006 dan data Membership; perlu dikonfirmasi apakah ada nilai lain |
@@ -376,6 +386,7 @@ Penyembunyian otomatis (FR-021) adalah **kondisi tampilan** (`WHERE application_
 | 2  | Apakah event bisa berbayar di masa depan (ikut tren LMS premium), atau selamanya gratis sesuai BR-01?        | Menentukan apakah `event_registrations` perlu kolom status pembayaran |
 | 3  | Apakah satu Member boleh mengerjakan satu `lms_test` lebih dari sekali (retake)?                              | Menentukan constraint unik pada `lms_test_attempts` |
 | 4  | Apakah `dashboard_stats` perlu dihitung otomatis (live count) untuk sebagian metrik, mis. jumlah Member aktif? | Menentukan apakah entitas ini tetap manual atau sebagian digabung dengan view agregat |
+| 5  | Dengan data CV di level identitas (AD-05), Member tidak bisa menyembunyikan sebagian riwayat pendidikan/pengalaman untuk template tertentu (mis. CV akademik vs CV kerja beda penekanan) — apakah ini dapat diterima untuk versi pertama? | Jika tidak, perlu kolom penanda per entri (mis. tag/kategori) atau tabel pivot `member_cv_items` yang memilih entri mana saja yang tampil di tiap `member_cvs` |
 
 ## 6. Traceability ke SRS
 

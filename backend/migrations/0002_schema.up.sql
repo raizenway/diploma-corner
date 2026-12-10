@@ -50,6 +50,7 @@ CREATE TABLE member_profiles (
     registration_reason TEXT,
     gender gender_type,
     membership_tier membership_tier NOT NULL DEFAULT 'free',
+    cv_summary TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -97,6 +98,12 @@ CREATE TABLE event_registrations (
     guest_full_name TEXT,
     guest_whatsapp TEXT,
     guest_email TEXT,
+    guest_campus TEXT,
+    guest_major TEXT,
+    guest_instagram TEXT,
+    guest_batch_year INT,
+    guest_gender gender_type,
+    guest_domicile TEXT,
     status registration_status NOT NULL DEFAULT 'registered',
     cancelled_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -192,8 +199,6 @@ CREATE TABLE member_cvs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
     template_id UUID NOT NULL REFERENCES cv_templates(id),
-    full_name TEXT NOT NULL,
-    summary TEXT,
     generated_file_url TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -201,28 +206,31 @@ CREATE TABLE member_cvs (
 
 CREATE TABLE cv_education_entries (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    cv_id UUID NOT NULL REFERENCES member_cvs(id) ON DELETE CASCADE,
+    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
     institution TEXT NOT NULL,
     degree TEXT,
     major TEXT,
     start_year INT,
-    end_year INT
+    end_year INT,
+    order_index INT NOT NULL DEFAULT 0
 );
 
 CREATE TABLE cv_experience_entries (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    cv_id UUID NOT NULL REFERENCES member_cvs(id) ON DELETE CASCADE,
+    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
     organization TEXT NOT NULL,
     role_title TEXT,
     start_date DATE,
     end_date DATE,
-    description TEXT
+    description TEXT,
+    order_index INT NOT NULL DEFAULT 0
 );
 
 CREATE TABLE cv_skills (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    cv_id UUID NOT NULL REFERENCES member_cvs(id) ON DELETE CASCADE,
-    skill_name TEXT NOT NULL
+    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    skill_name TEXT NOT NULL,
+    UNIQUE (member_id, skill_name)
 );
 
 -- 3.5 Info Loker/Magang
@@ -303,6 +311,9 @@ CREATE INDEX idx_event_registrations_member_id ON event_registrations(member_id)
 CREATE INDEX idx_lms_module_progress_member_id ON lms_module_progress(member_id);
 CREATE INDEX idx_lms_test_attempts_member_id ON lms_test_attempts(member_id);
 CREATE INDEX idx_member_cvs_member_id ON member_cvs(member_id);
+CREATE INDEX idx_cv_education_entries_member_id ON cv_education_entries(member_id);
+CREATE INDEX idx_cv_experience_entries_member_id ON cv_experience_entries(member_id);
+CREATE INDEX idx_cv_skills_member_id ON cv_skills(member_id);
 CREATE INDEX idx_job_postings_deadline ON job_postings(application_deadline);
 CREATE INDEX idx_articles_status_published_at ON articles(status, published_at DESC);
 CREATE INDEX idx_audit_logs_entity ON audit_logs(entity_type, entity_id);
