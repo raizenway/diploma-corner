@@ -11538,7 +11538,7 @@
           "type": "frame",
           "id": "screen_xq7d4d8c",
           "x": 11124,
-          "y": 7983,
+          "y": 6914,
           "name": "LMS Progress",
           "clip": true,
           "width": 1440,
@@ -17327,361 +17327,715 @@
             },
             {
               "type": "frame",
-              "id": "article_list_wrap_33hkrqsn",
-              "name": "Container",
+              "id": "CpyNq",
+              "name": "Frame 30",
               "width": "fill_container",
-              "layout": "vertical",
-              "gap": 24,
               "padding": [
-                32,
-                64,
-                64,
-                64
+                25,
+                100
               ],
+              "justifyContent": "space_between",
               "children": [
                 {
                   "type": "frame",
-                  "id": "article_list_grid_qc1orwb7",
-                  "name": "Article Grid",
-                  "width": "fill_container",
-                  "height": "fit_content(0)",
-                  "layout": "none",
+                  "id": "XVWgi",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "article_card_1_3q87qyd2",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Article Card 1",
-                      "width": 440,
-                      "height": 320,
-                      "fill": "#FFFFFF",
-                      "cornerRadius": 18,
-                      "stroke": "$border",
-                      "strokeWidth": 1,
+                      "id": "L0P3o",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q4chfu",
+                      "name": "Article Body",
+                      "width": "fill_container",
                       "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
                       "children": [
                         {
-                          "type": "frame",
-                          "id": "article_card1_cover_tlczcwb4",
-                          "name": "Article Cover",
+                          "type": "text",
+                          "id": "aS7eK",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "rZj6e",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "height": 180,
-                          "fill": "#F4F4F2",
-                          "cornerRadius": [
-                            18,
-                            18,
-                            0,
-                            0
-                          ],
-                          "layout": "none",
-                          "children": [
-                            {
-                              "type": "ellipse",
-                              "id": "article_card1_img_0x6po5ix",
-                              "x": 300,
-                              "y": 30,
-                              "name": "Article Image",
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "draft_v1-assets/speaker-b-bw.jpg",
-                                "mode": "cover"
-                              },
-                              "width": 100,
-                              "height": 100,
-                              "stroke": "$primary",
-                              "strokeWidth": 4,
-                              "strokeAlignment": "inner"
-                            }
-                          ]
+                          "content": "Jelajahi Kursus LMS Gratis untuk Lulusan Diploma",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u7N8O",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
-                          "id": "article_card1_body_7t6gzi2d",
-                          "name": "Article Body",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 12,
-                          "padding": [
-                            16,
-                            20,
-                            20,
-                            20
-                          ],
+                          "id": "A6yapL",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "article_card1_tag_44syy319",
-                              "name": "Article Tag",
-                              "fill": "$primary-strong",
-                              "content": "Tips Karir",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "700",
-                              "fontStyle": "italic"
-                            },
-                            {
-                              "type": "text",
-                              "id": "article_card1_title_be51lyxy",
-                              "name": "Article Title",
-                              "fill": "$ink",
-                              "content": "5 Tips Membuat CV yang Lolos Seleksi HRD",
-                              "lineHeight": 1.3,
-                              "fontFamily": "$font-body",
-                              "fontSize": 18,
-                              "fontWeight": "700",
-                              "fontStyle": "italic"
-                            },
-                            {
-                              "type": "text",
-                              "id": "article_card1_excerpt_ket7v8rr",
-                              "name": "Article Excerpt",
-                              "fill": "$ink-muted",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.",
-                              "lineHeight": 1.5,
-                              "fontFamily": "$font-body",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
-                            },
-                            {
                               "type": "frame",
-                              "id": "article_card1_meta_psbcu6kp",
-                              "name": "Article Meta",
-                              "gap": 16,
+                              "id": "H7LW26",
+                              "name": "Meta 2",
+                              "gap": 6,
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "frame",
-                                  "id": "article_card1_m1_qpj20l3j",
-                                  "name": "Meta 1",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "article_card1_i1_oi17med2",
-                                      "name": "Icon",
-                                      "width": 14,
-                                      "height": 14,
-                                      "icon": "user",
-                                      "library": "lucide",
-                                      "fill": "$ink-subtle"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "article_card1_t1_0rhksqe1",
-                                      "name": "Author",
-                                      "fill": "$ink-muted",
-                                      "content": "Redaksi Dipcor",
-                                      "fontFamily": "$font-body",
-                                      "fontSize": 12,
-                                      "fontWeight": "600"
-                                    }
-                                  ]
+                                  "type": "icon",
+                                  "id": "a2B4N",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
                                 },
                                 {
-                                  "type": "frame",
-                                  "id": "article_card1_m2_hxrl3n5w",
-                                  "name": "Meta 2",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "article_card1_i2_pz4fuj7w",
-                                      "name": "Icon",
-                                      "width": 14,
-                                      "height": 14,
-                                      "icon": "clock-3",
-                                      "library": "lucide",
-                                      "fill": "$ink-subtle"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "article_card1_t2_gukylhc8",
-                                      "name": "Date",
-                                      "fill": "$ink-muted",
-                                      "content": "15 Des 2026",
-                                      "fontFamily": "$font-body",
-                                      "fontSize": 12,
-                                      "fontWeight": "600"
-                                    }
-                                  ]
+                                  "type": "text",
+                                  "id": "D3Fzu",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
                                 }
                               ]
                             }
                           ]
                         }
                       ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e7AE71",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "o2MXt",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
                     },
                     {
                       "type": "frame",
-                      "id": "article_card_2_nubbawdr",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Article Card 2",
-                      "width": 440,
-                      "height": 320,
-                      "fill": "#FFFFFF",
-                      "cornerRadius": 18,
-                      "stroke": "$border",
-                      "strokeWidth": 1,
+                      "id": "H1qmy",
+                      "name": "Article Body",
+                      "width": "fill_container",
                       "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
                       "children": [
                         {
-                          "type": "frame",
-                          "id": "article_card2_cover_8ehycm28",
-                          "name": "Article Cover",
+                          "type": "text",
+                          "id": "Wn5cd",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "uDZI3",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "height": 180,
-                          "fill": "#F4F4F2",
-                          "cornerRadius": [
-                            18,
-                            18,
-                            0,
-                            0
-                          ],
-                          "layout": "none",
-                          "children": [
-                            {
-                              "type": "ellipse",
-                              "id": "article_card2_img_u0y4b3cv",
-                              "x": 300,
-                              "y": 30,
-                              "name": "Article Image",
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "draft_v1-assets/speaker-b-bw.jpg",
-                                "mode": "cover"
-                              },
-                              "width": 100,
-                              "height": 100,
-                              "stroke": "$primary",
-                              "strokeWidth": 4,
-                              "strokeAlignment": "inner"
-                            }
-                          ]
+                          "content": "Jelajahi Kursus LMS Gratis untuk Lulusan Diploma",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jMjTc",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
                         },
                         {
                           "type": "frame",
-                          "id": "article_card2_body_lmhf4vxx",
-                          "name": "Article Body",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 12,
-                          "padding": [
-                            16,
-                            20,
-                            20,
-                            20
-                          ],
+                          "id": "A4aQPi",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "article_card2_tag_ux8gdkum",
-                              "name": "Article Tag",
-                              "fill": "$primary-strong",
-                              "content": "Pendidikan",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "700",
-                              "fontStyle": "italic"
-                            },
-                            {
-                              "type": "text",
-                              "id": "article_card2_title_m7zj4vul",
-                              "name": "Article Title",
-                              "fill": "$ink",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Jelajahi Kursus LMS Gratis untuk Lulusan Diploma",
-                              "lineHeight": 1.3,
-                              "fontFamily": "$font-body",
-                              "fontSize": 18,
-                              "fontWeight": "700",
-                              "fontStyle": "italic"
-                            },
-                            {
-                              "type": "text",
-                              "id": "article_card2_excerpt_im7h7nue",
-                              "name": "Article Excerpt",
-                              "fill": "$ink-muted",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner.",
-                              "lineHeight": 1.5,
-                              "fontFamily": "$font-body",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
-                            },
-                            {
                               "type": "frame",
-                              "id": "article_card2_meta_gbwb8dl8",
-                              "name": "Article Meta",
-                              "gap": 16,
+                              "id": "W8Old",
+                              "name": "Meta 2",
+                              "gap": 6,
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "frame",
-                                  "id": "article_card2_m1_ykz50rnh",
-                                  "name": "Meta 1",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "article_card2_i1_fi8cdc0k",
-                                      "name": "Icon",
-                                      "width": 14,
-                                      "height": 14,
-                                      "icon": "user",
-                                      "library": "lucide",
-                                      "fill": "$ink-subtle"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "article_card2_t1_hnpeepqg",
-                                      "name": "Author",
-                                      "fill": "$ink-muted",
-                                      "content": "Tim LMS",
-                                      "fontFamily": "$font-body",
-                                      "fontSize": 12,
-                                      "fontWeight": "600"
-                                    }
-                                  ]
+                                  "type": "icon",
+                                  "id": "qiAd9",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
                                 },
                                 {
-                                  "type": "frame",
-                                  "id": "article_card2_m2_p6iq0f7e",
-                                  "name": "Meta 2",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "article_card2_i2_lpcis8tj",
-                                      "name": "Icon",
-                                      "width": 14,
-                                      "height": 14,
-                                      "icon": "clock-3",
-                                      "library": "lucide",
-                                      "fill": "$ink-subtle"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "article_card2_t2_5ro0cpb8",
-                                      "name": "Date",
-                                      "fill": "$ink-muted",
-                                      "content": "10 Des 2026",
-                                      "fontFamily": "$font-body",
-                                      "fontSize": 12,
-                                      "fontWeight": "600"
-                                    }
-                                  ]
+                                  "type": "text",
+                                  "id": "ZNOR9",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Wx0gM",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "t4FZ57",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CSFpK",
+                      "name": "Article Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Yge73",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "GLR4D",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "5 Tips Membuat CV yang Lolos Seleksi HRD",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "bNiEf",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gbuKt",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "c147X",
+                              "name": "Meta 2",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "WbRki",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lRq1Q",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SfHGG",
+              "name": "Frame 30",
+              "width": "fill_container",
+              "padding": [
+                25,
+                100
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yCbR0",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z7xqi",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I6exrY",
+                      "name": "Article Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "E6SoiU",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ahnIe",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jelajahi Kursus LMS Gratis untuk Lulusan Diploma",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "SpTYe",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Dm2O2",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Kkbm3",
+                              "name": "Meta 2",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "FbyIf",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "I1VBv",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FMsro",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "pcFo1",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "acSf2",
+                      "name": "Article Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xTPE3",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BXhpe",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jelajahi Kursus LMS Gratis untuk Lulusan Diploma",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NplIJ",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OIShz",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "kZQ46",
+                              "name": "Meta 2",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "rtYum",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "B8YUs",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vVJRk",
+                  "name": "Frame 29",
+                  "width": "fit_content(380)",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MSrtU",
+                      "name": "Article Cover",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": "#F4F4F2",
+                      "cornerRadius": [
+                        18,
+                        18,
+                        0,
+                        0
+                      ],
+                      "layout": "none"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YqA7p",
+                      "name": "Article Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        20,
+                        20,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t78BI0",
+                          "name": "Article Tag",
+                          "fill": "$primary-strong",
+                          "content": "Pendidikan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XapWq",
+                          "name": "Article Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "5 Tips Membuat CV yang Lolos Seleksi HRD",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ING6p",
+                          "name": "Article Excerpt",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aBVSY",
+                          "name": "Article Meta",
+                          "gap": 16,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "XrsiZ",
+                              "name": "Meta 2",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "P0n5YJ",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "clock-3",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Vohnd",
+                                  "name": "Date",
+                                  "fill": "$ink-muted",
+                                  "content": "10 Des 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
                                 }
                               ]
                             }
@@ -20262,7 +20616,7 @@
           "type": "frame",
           "id": "screen_sf4s5a1c",
           "x": 9199,
-          "y": 4613,
+          "y": 5413,
           "name": "FAQ",
           "clip": true,
           "width": 1440,
