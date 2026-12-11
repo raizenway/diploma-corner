@@ -1772,6 +1772,184 @@
               ]
             },
             {
+              "type": "variants",
+              "id": "J0ux5",
+              "name": "Button Icon Left",
+              "reusable": {
+                "style": [
+                  "primary",
+                  "dark",
+                  "outline",
+                  "link"
+                ]
+              },
+              "gap": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SWIsR",
+                  "name": "Button Icon Left primary",
+                  "reusable": {
+                    "style": "primary"
+                  },
+                  "fill": "$primary",
+                  "cornerRadius": "$radius-pill",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "v9OiDj",
+                      "name": "Button Icon Left primary Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "arrow-up-right",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PD9Tc",
+                      "name": "Button Icon Left primary Label",
+                      "fill": "$ink",
+                      "content": "Daftar Sekarang",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "fontStyle": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fOcjU",
+                  "name": "Button Icon Left dark",
+                  "reusable": {
+                    "style": "dark"
+                  },
+                  "fill": "$ink",
+                  "cornerRadius": "$radius-pill",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "z6SqJq",
+                      "name": "Button Icon Left dark Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "arrow-up-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IPJL8",
+                      "name": "Button Icon Left dark Label",
+                      "fill": "#FFFFFF",
+                      "content": "Daftar Sekarang",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "fontStyle": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BdTwy",
+                  "name": "Button Icon Left outline",
+                  "reusable": {
+                    "style": "outline"
+                  },
+                  "fill": "#FFFFFF",
+                  "cornerRadius": "$radius-pill",
+                  "stroke": "#000000ff",
+                  "strokeWidth": 1.5,
+                  "strokeAlignment": "inner",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "lctS1",
+                      "name": "Button Icon Left outline Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "arrow-up-right",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HGDtl",
+                      "name": "Button Icon Left outline Label",
+                      "fill": "$ink",
+                      "content": "Daftar Sekarang",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "fontStyle": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B6Zk9l",
+                  "name": "Button Icon Left link",
+                  "reusable": {
+                    "style": "link"
+                  },
+                  "fill": "#2D8CFF",
+                  "cornerRadius": "$radius-pill",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "PiBvZ",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Button Icon Left link Icon",
+                      "enabled": false,
+                      "width": 18,
+                      "height": 18,
+                      "icon": "arrow-up-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zyICr",
+                      "name": "Button Icon Left link Label",
+                      "fill": "#FFFFFF",
+                      "content": "https://tinyurl.com/PojokNgopi-1",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "frame",
               "id": "wv2AC",
               "name": "HASHTAG TITLE & ROLE TAG Group",
@@ -20235,6 +20413,8 @@
                 0,
                 64
               ],
+              "justifyContent": "center",
+              "alignItems": "center",
               "children": [
                 {
                   "type": "text",
@@ -20283,6 +20463,8 @@
                 64,
                 64
               ],
+              "justifyContent": "center",
+              "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
@@ -22415,6 +22597,2345 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "screen_ffxij4ym",
+          "x": 11124,
+          "y": 7976,
+          "name": "LMS Test Persiapan Kerja",
+          "clip": true,
+          "width": 1440,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "hw_onxph7bb",
+              "name": "Header Wrap",
+              "width": "fill_container",
+              "padding": [
+                0,
+                64
+              ],
+              "children": [
+                {
+                  "id": "hw_ref_qlgmnd1j",
+                  "type": "ref",
+                  "ref": "H7IBUx",
+                  "name": "Header",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pt_asv2aacn",
+              "name": "Page Title Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                48,
+                64,
+                0,
+                64
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pt_eyebrow_791hx9ck",
+                  "name": "Page Eyebrow",
+                  "fill": "$primary-strong",
+                  "content": "UJIAN PERSIAPAN KERJA",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                  "letterSpacing": 2
+                },
+                {
+                  "type": "text",
+                  "id": "pt_title_n1qitlko",
+                  "name": "Page Title",
+                  "fill": "$ink",
+                  "content": "LMS Test Persiapan Kerja",
+                  "fontFamily": "$font-display",
+                  "fontSize": 40,
+                  "fontWeight": "800",
+                  "fontStyle": "italic"
+                },
+                {
+                  "type": "text",
+                  "id": "pt_desc_y9wrpwo0",
+                  "name": "Page Desc",
+                  "fill": "$ink-muted",
+                  "content": "Ujian untuk mengukur kesiapan Anda dalam menghadapi dunia kerja. Luluskan ujian ini untuk mendapatkan sertifikat Persiapan Kerja.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 17,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lms_test_wrap_wv6p8poj",
+              "name": "Container",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                32,
+                64,
+                64,
+                64
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lt_header_i5ayh36i",
+                  "name": "Test Info Header",
+                  "width": "fill_container",
+                  "fill": "#F4F4F2",
+                  "cornerRadius": "$radius-l",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "lt_meta_row_36jw55ov",
+                      "name": "Test Meta Row",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lt_meta_item_1_ytfuv4ok",
+                          "name": "Meta Item 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "lt_ic1_afgrd1lt",
+                              "name": "Icon 1",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "clock-3",
+                              "library": "lucide",
+                              "fill": "$primary-strong"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lt_val1_s2ffo1iz",
+                              "name": "Value 1",
+                              "fill": "$ink",
+                              "content": "30 menit",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lt_meta_item_2_lz440ajo",
+                          "name": "Meta Item 2",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "lt_ic2_cs1xoa3u",
+                              "name": "Icon 2",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "list-checks",
+                              "library": "lucide",
+                              "fill": "$primary-strong"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lt_val2_cyop37g0",
+                              "name": "Value 2",
+                              "fill": "$ink",
+                              "content": "20 soal",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lt_meta_item_3_u638bx4k",
+                          "name": "Meta Item 3",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "lt_ic3_ov3m1etm",
+                              "name": "Icon 3",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "award",
+                              "library": "lucide",
+                              "fill": "$primary-strong"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lt_val3_tqvn9y6v",
+                              "name": "Value 3",
+                              "fill": "$ink",
+                              "content": "Sertifikat tersedia",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "lt_desc_j9j4jdxb",
+                      "name": "Test Description",
+                      "fill": "$ink-muted",
+                      "content": "Ujian ini mencakup materi tentang membuat CV, wawancara kerja, personal branding, dan strategi pencarian lowongan. Pastikan Anda telah mempelajari semua modul terkait sebelum memulai ujian.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zd9Jx",
+                  "name": "Question Workspace",
+                  "width": "fill_container",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "lt_question_27ebpboo",
+                      "name": "Question Card",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$radius-l",
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lt_q_header_6ve2uxcn",
+                          "name": "Question Header",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "lt_q_num_9217gzf3",
+                              "name": "Question Number",
+                              "fill": "$primary-strong",
+                              "content": "Soal 1 dari 20",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "700",
+                              "fontStyle": "italic"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lt_q_spacer_0ouvmjgw",
+                              "name": "Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lt_q_flag_up5dyanh",
+                              "name": "Flag Button",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#F4F4F2",
+                              "cornerRadius": "$radius-pill",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "lt_q_flag_ic_jpyxncdg",
+                                  "name": "Flag Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "flag",
+                                  "library": "lucide",
+                                  "fill": "$ink-subtle"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "lt_q_text_qq3i3u4f",
+                          "name": "Question Text",
+                          "fill": "$ink",
+                          "content": "Apa elemen paling penting dalam sebuah CV yang menarik perhatian HRD?",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lt_q_options_awg0jpnj",
+                          "name": "Question Options",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "lt_q_opt_a_srk8cy1w",
+                              "name": "Option A",
+                              "width": "fill_container",
+                              "fill": "#F4F4F2",
+                              "cornerRadius": "$radius-m",
+                              "gap": 12,
+                              "padding": [
+                                14,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_a_radio_db42wp70",
+                                  "name": "Radio A",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "#FFFFFF",
+                                  "cornerRadius": "$radius-pill",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1.5,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lt_q_opt_a_radio_txt_f6k1b8xz",
+                                      "name": "Radio Text A",
+                                      "fill": "$ink",
+                                      "content": "A",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lt_q_opt_a_label_ycblinpe",
+                                  "name": "Option A Label",
+                                  "fill": "$ink",
+                                  "content": "Desain yang warna-warni dan menarik",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_a_spacer_lz2ucfk3",
+                                  "name": "Spacer A",
+                                  "width": "fill_container",
+                                  "height": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lt_q_opt_b_j3m7hvai",
+                              "name": "Option B",
+                              "width": "fill_container",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": "$radius-m",
+                              "stroke": "$border",
+                              "strokeWidth": 1,
+                              "gap": 12,
+                              "padding": [
+                                14,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_b_radio_q437a4o4",
+                                  "name": "Radio B",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "#FFFFFF",
+                                  "cornerRadius": "$radius-pill",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1.5,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lt_q_opt_b_radio_txt_x9h0jlpv",
+                                      "name": "Radio Text B",
+                                      "fill": "$ink",
+                                      "content": "B",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lt_q_opt_b_label_xeuc6907",
+                                  "name": "Option B Label",
+                                  "fill": "$ink",
+                                  "content": "Ringkasan profesional yang singkat dan relevan",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_b_spacer_z5chsdgj",
+                                  "name": "Spacer B",
+                                  "width": "fill_container",
+                                  "height": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lt_q_opt_c_avz9fqi7",
+                              "name": "Option C",
+                              "width": "fill_container",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": "$radius-m",
+                              "stroke": "$border",
+                              "strokeWidth": 1,
+                              "gap": 12,
+                              "padding": [
+                                14,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_c_radio_glz0mitx",
+                                  "name": "Radio C",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "#FFFFFF",
+                                  "cornerRadius": "$radius-pill",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1.5,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lt_q_opt_c_radio_txt_tex81grd",
+                                      "name": "Radio Text C",
+                                      "fill": "$ink",
+                                      "content": "C",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lt_q_opt_c_label_ahtj20uk",
+                                  "name": "Option C Label",
+                                  "fill": "$ink",
+                                  "content": "Daftar hobi dan minat pribadi yang panjang",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_c_spacer_ywjymama",
+                                  "name": "Spacer C",
+                                  "width": "fill_container",
+                                  "height": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lt_q_opt_d_7jyofwy0",
+                              "name": "Option D",
+                              "width": "fill_container",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": "$radius-m",
+                              "stroke": "$border",
+                              "strokeWidth": 1,
+                              "gap": 12,
+                              "padding": [
+                                14,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_d_radio_y6z6sxkk",
+                                  "name": "Radio D",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "#FFFFFF",
+                                  "cornerRadius": "$radius-pill",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1.5,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lt_q_opt_d_radio_txt_wb426koy",
+                                      "name": "Radio Text D",
+                                      "fill": "$ink",
+                                      "content": "D",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lt_q_opt_d_label_ugsbyrqy",
+                                  "name": "Option D Label",
+                                  "fill": "$ink",
+                                  "content": "Foto diri dalam ukuran besar",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lt_q_opt_d_spacer_d03lplhb",
+                                  "name": "Spacer D",
+                                  "width": "fill_container",
+                                  "height": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "us3ng",
+                      "name": "Frame 31",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FHktn",
+                          "name": "Test Timer",
+                          "width": "fill_container",
+                          "fill": "$danger-soft",
+                          "cornerRadius": "$radius-m",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xgnhX",
+                              "name": "Timer Label",
+                              "fill": "$danger",
+                              "content": "Waktu tersisa",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "700",
+                              "letterSpacing": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "C64yS",
+                              "name": "Timer Value",
+                              "fill": "$danger",
+                              "content": "29:58",
+                              "fontFamily": "$font-display",
+                              "fontSize": 24,
+                              "fontWeight": "800",
+                              "fontStyle": "italic"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NsWow",
+                          "name": "Question Navigator",
+                          "width": 280,
+                          "fill": "#FFFDF8",
+                          "cornerRadius": "$radius-l",
+                          "stroke": "$border",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "gap": 16,
+                          "padding": 20,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KPYpg",
+                              "name": "Navigator Title",
+                              "fill": "$ink",
+                              "content": "Daftar Soal",
+                              "fontFamily": "$font-display",
+                              "fontSize": 20,
+                              "fontWeight": "800",
+                              "fontStyle": "italic"
+                            },
+                            {
+                              "type": "text",
+                              "id": "aKg9Q",
+                              "name": "Navigator Progress",
+                              "fill": "$ink-muted",
+                              "content": "1 dari 20 soal",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cDpWt",
+                              "name": "Question Number Grid",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "TGsei",
+                                  "name": "Question Row 1",
+                                  "width": "fill_container",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "zhXq4",
+                                      "name": "Question 1",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "$primary",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$primary-strong",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "ekxJo",
+                                          "name": "Question Number 1",
+                                          "fill": "$ink",
+                                          "content": "1",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "k41Ce",
+                                      "name": "Question 2",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Yzxzo",
+                                          "name": "Question Number 2",
+                                          "fill": "$ink-muted",
+                                          "content": "2",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "QZQiJ",
+                                      "name": "Question 3",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "AR95h",
+                                          "name": "Question Number 3",
+                                          "fill": "$ink-muted",
+                                          "content": "3",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "nnxgb",
+                                      "name": "Question 4",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "vz5Eg",
+                                          "name": "Question Number 4",
+                                          "fill": "$ink-muted",
+                                          "content": "4",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "T1RCSD",
+                                      "name": "Question 5",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "QQTes",
+                                          "name": "Question Number 5",
+                                          "fill": "$ink-muted",
+                                          "content": "5",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "wWF66",
+                                  "name": "Question Row 2",
+                                  "width": "fill_container",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "gRB23",
+                                      "name": "Question 6",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "P2Gaa",
+                                          "name": "Question Number 6",
+                                          "fill": "$ink-muted",
+                                          "content": "6",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "rknF6",
+                                      "name": "Question 7",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Z8mA8u",
+                                          "name": "Question Number 7",
+                                          "fill": "$ink-muted",
+                                          "content": "7",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "eGRAO",
+                                      "name": "Question 8",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "WsKNT",
+                                          "name": "Question Number 8",
+                                          "fill": "$ink-muted",
+                                          "content": "8",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "TptPz",
+                                      "name": "Question 9",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "zvzPy",
+                                          "name": "Question Number 9",
+                                          "fill": "$ink-muted",
+                                          "content": "9",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "B1PFJ",
+                                      "name": "Question 10",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "l0KSE",
+                                          "name": "Question Number 10",
+                                          "fill": "$ink-muted",
+                                          "content": "10",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "X7lvQ",
+                                  "name": "Question Row 3",
+                                  "width": "fill_container",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "uQPPS",
+                                      "name": "Question 11",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "oyoaR",
+                                          "name": "Question Number 11",
+                                          "fill": "$ink-muted",
+                                          "content": "11",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "m3ckKT",
+                                      "name": "Question 12",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "v9dvqm",
+                                          "name": "Question Number 12",
+                                          "fill": "$ink-muted",
+                                          "content": "12",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "oWkzG",
+                                      "name": "Question 13",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Fiykk",
+                                          "name": "Question Number 13",
+                                          "fill": "$ink-muted",
+                                          "content": "13",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "bHMHt",
+                                      "name": "Question 14",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "yeFBZ",
+                                          "name": "Question Number 14",
+                                          "fill": "$ink-muted",
+                                          "content": "14",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "GoKNs",
+                                      "name": "Question 15",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "nZpMQ",
+                                          "name": "Question Number 15",
+                                          "fill": "$ink-muted",
+                                          "content": "15",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "V7xC9",
+                                  "name": "Question Row 4",
+                                  "width": "fill_container",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "PUEGq",
+                                      "name": "Question 16",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "NVfTr",
+                                          "name": "Question Number 16",
+                                          "fill": "$ink-muted",
+                                          "content": "16",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "XRyPE",
+                                      "name": "Question 17",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "wLsD4",
+                                          "name": "Question Number 17",
+                                          "fill": "$ink-muted",
+                                          "content": "17",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "SNY6T",
+                                      "name": "Question 18",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Q1wYun",
+                                          "name": "Question Number 18",
+                                          "fill": "$ink-muted",
+                                          "content": "18",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "KIjHp",
+                                      "name": "Question 19",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "jpwK6",
+                                          "name": "Question Number 19",
+                                          "fill": "$ink-muted",
+                                          "content": "19",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "C2jFbS",
+                                      "name": "Question 20",
+                                      "width": "fill_container",
+                                      "height": 36,
+                                      "fill": "#FFFFFF",
+                                      "cornerRadius": "$radius-s",
+                                      "stroke": "$border",
+                                      "strokeWidth": 1,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "G8olqe",
+                                          "name": "Question Number 20",
+                                          "fill": "$ink-muted",
+                                          "content": "20",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mIeD7",
+                              "name": "Question Legend",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "padding": [
+                                8,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "ZfR71",
+                                  "name": "Soal aktif Legend",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 5,
+                                      "id": "C13sj",
+                                      "name": "Soal aktif Dot",
+                                      "fill": "$primary",
+                                      "width": 10,
+                                      "height": 10,
+                                      "stroke": "$primary",
+                                      "strokeWidth": 1
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "I4rFxQ",
+                                      "name": "Soal aktif Label",
+                                      "fill": "$ink-muted",
+                                      "content": "Soal aktif",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Gm4GB",
+                                  "name": "Belum dijawab Legend",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 5,
+                                      "id": "GcurQ",
+                                      "name": "Belum dijawab Dot",
+                                      "fill": "#FFFFFF",
+                                      "width": 10,
+                                      "height": 10,
+                                      "stroke": "$border",
+                                      "strokeWidth": 1
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "NK4sF",
+                                      "name": "Belum dijawab Label",
+                                      "fill": "$ink-muted",
+                                      "content": "Belum dijawab",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lt_nav_zo9u5j3d",
+                  "name": "Test Navigation",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fUFdO",
+                      "name": "Frame 32",
+                      "rotation": -0.05479878429615167,
+                      "gap": 15,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "o6Emj",
+                          "type": "ref",
+                          "ref": "J0ux5",
+                          "variant": {
+                            "style": "outline"
+                          },
+                          "layoutPosition": "auto",
+                          "descendants": {
+                            "lctS1": {
+                              "library": "lucide",
+                              "icon": "chevron-left"
+                            },
+                            "HGDtl": {
+                              "content": "Sebelumnya"
+                            }
+                          }
+                        },
+                        {
+                          "id": "lt_next_ik8dlttg",
+                          "type": "ref",
+                          "ref": "sINAy",
+                          "name": "Next Button",
+                          "variant": {
+                            "style": "dark"
+                          },
+                          "width": 172,
+                          "layoutPosition": "auto",
+                          "height": 45,
+                          "descendants": {
+                            "Wrf8L": {
+                              "content": "Selanjutnya",
+                              "fontSize": 14
+                            },
+                            "PlJyU": {
+                              "icon": "chevron-right",
+                              "width": 16,
+                              "height": 16
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bKov3",
+                      "name": "Button Selesai",
+                      "fill": "$ink",
+                      "cornerRadius": "$radius-pill",
+                      "gap": 8,
+                      "padding": [
+                        12,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i88vty",
+                          "name": "Button Label",
+                          "fill": "#FFFFFF",
+                          "content": "Selesai dan Kumpulkan",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "ygLYx",
+                          "name": "Button Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lt_warning_fxkf5flg",
+                  "name": "Warning",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "lt_warning_ic_n8ix2uyi",
+                      "name": "Warning Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "alert-triangle",
+                      "library": "lucide",
+                      "fill": "$danger"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lt_warning_txt_42cs3616",
+                      "name": "Warning Text",
+                      "fill": "$ink-muted",
+                      "content": "Pastikan semua soal telah dijawab sebelum mengumpulkan. Ujian tidak dapat diulang setelah diselesaikan.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fw_gy3cqp1p",
+              "name": "Footer Wrap",
+              "width": "fill_container",
+              "padding": [
+                24,
+                64,
+                0,
+                64
+              ],
+              "children": [
+                {
+                  "id": "fw_ref_32creal7",
+                  "type": "ref",
+                  "ref": "UvA7P",
+                  "name": "Footer",
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "x2kjhq",
+          "x": 12684,
+          "y": 0,
+          "name": "Prototype Flow",
+          "clip": true,
+          "width": 1800,
+          "height": 1080,
+          "fill": "#FFFDF8",
+          "cornerRadius": 24,
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 48,
+          "children": [
+            {
+              "type": "text",
+              "id": "dduLe",
+              "name": "Prototype Flow Eyebrow",
+              "fill": "$primary-strong",
+              "content": "PROTOTYPE MAP",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "700",
+              "letterSpacing": 2
+            },
+            {
+              "type": "text",
+              "id": "LWD9T",
+              "name": "Prototype Flow Title",
+              "fill": "$ink",
+              "content": "Alur fitur Diploma Corner",
+              "fontFamily": "$font-display",
+              "fontSize": 40,
+              "fontWeight": "800",
+              "fontStyle": "italic"
+            },
+            {
+              "type": "text",
+              "id": "V78WYH",
+              "name": "Prototype Flow Description",
+              "fill": "$ink-muted",
+              "content": "Peta navigasi tingkat tinggi untuk menggambarkan struktur halaman dan perpindahan pengguna antar fitur.",
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "Kk6HC",
+              "name": "Guest Flow Section",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "g6dbFI",
+                  "name": "Guest Flow Label",
+                  "fill": "$ink-muted",
+                  "content": "GUEST FLOW  ·  eksplorasi & registrasi",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "eEzo7",
+                  "name": "Guest Flow Row",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TuDbF",
+                      "name": "Flow Beranda",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "$primary-soft",
+                      "cornerRadius": 16,
+                      "stroke": "$primary",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wL3uI",
+                          "name": "Flow Beranda Title",
+                          "fill": "$ink",
+                          "content": "Beranda",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LzxKK",
+                          "name": "Flow Beranda Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "CTA agenda, LMS, komunitas",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ej3JN",
+                      "name": "Arrow Beranda to Event",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cflg1",
+                      "name": "Flow Event Detail",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IA0Jk",
+                          "name": "Flow Event Detail Title",
+                          "fill": "$ink",
+                          "content": "Event Detail",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wtCzZ",
+                          "name": "Flow Event Detail Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Lihat detail dan daftar acara",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "boVlt",
+                      "name": "Arrow Event to Registration",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GXGeu",
+                      "name": "Flow Registration",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "P9x7WK",
+                          "name": "Flow Registration Title",
+                          "fill": "$ink",
+                          "content": "Registration",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "faPrm",
+                          "name": "Flow Registration Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Isi data peserta",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Q3ETG",
+                      "name": "Arrow Registration to OTP",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WZmfF",
+                      "name": "Flow OTP",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ptrfV",
+                          "name": "Flow OTP Title",
+                          "fill": "$ink",
+                          "content": "WA OTP Verification",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "g1rUZ",
+                          "name": "Flow OTP Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Verifikasi nomor WhatsApp",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BZF8s",
+              "name": "Member Learning Flow Section",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "dYouI",
+                  "name": "Member Learning Flow Label",
+                  "fill": "$ink-muted",
+                  "content": "MEMBER FLOW  ·  belajar, membangun karier, dan mengukur kesiapan",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "s8BEs",
+                  "name": "Member Learning Flow Row",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "I1jba5",
+                      "name": "Flow Login",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QKmHS",
+                          "name": "Flow Login Title",
+                          "fill": "$ink",
+                          "content": "Login",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "I36qN",
+                          "name": "Flow Login Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Masuk ke akun member",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "EbCyR",
+                      "name": "Arrow Login to Dashboard",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OATZk",
+                      "name": "Flow Dashboard",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "j7kAr",
+                          "name": "Flow Dashboard Title",
+                          "fill": "$ink",
+                          "content": "Dashboard Member",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Zr5BD",
+                          "name": "Flow Dashboard Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Ringkasan aktivitas",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "IAX3r",
+                      "name": "Arrow Dashboard to Catalog",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o3lq1R",
+                      "name": "Flow LMS Catalog",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QzPwz",
+                          "name": "Flow LMS Catalog Title",
+                          "fill": "$ink",
+                          "content": "LMS Catalog",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "lMbuA",
+                          "name": "Flow LMS Catalog Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Pilih kelas dan modul",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Cr5PW",
+                      "name": "Arrow Catalog to Course",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "K7ufC2",
+                      "name": "Flow Course Detail",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MU3yk",
+                          "name": "Flow Course Detail Title",
+                          "fill": "$ink",
+                          "content": "Course Detail",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RXJLx",
+                          "name": "Flow Course Detail Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Mulai atau lanjutkan kursus",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZlFGh",
+                      "name": "Arrow Course to Learning",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u1pvxz",
+                      "name": "Flow Learning",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w0YqT9",
+                          "name": "Flow Learning Title",
+                          "fill": "$ink",
+                          "content": "LMS Learning",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Sp8Oa",
+                          "name": "Flow Learning Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Baca materi dan tandai selesai",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "M0M3x",
+                      "name": "Arrow Learning to Progress",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jXARl",
+                      "name": "Flow Progress",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "faguz",
+                          "name": "Flow Progress Title",
+                          "fill": "$ink",
+                          "content": "LMS Progress",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Sfzyz",
+                          "name": "Flow Progress Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Pantau progres belajar",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "TG2iO",
+                      "name": "Arrow Progress to Test",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gaOBB",
+                      "name": "Flow Test",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "$primary-soft",
+                      "cornerRadius": 16,
+                      "stroke": "$primary",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bELFF",
+                          "name": "Flow Test Title",
+                          "fill": "$ink",
+                          "content": "Test Persiapan Kerja",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nktVa",
+                          "name": "Flow Test Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jawab soal, lompat nomor, kumpulkan",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Bqr9j",
+              "name": "Career Tools Flow Section",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fDfXm",
+                  "name": "Career Tools Flow Label",
+                  "fill": "$ink-muted",
+                  "content": "CAREER TOOLS  ·  output karier dan peluang kerja",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "lKufE",
+                  "name": "Career Tools Flow Row",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gr8ll",
+                      "name": "Flow CV Builder",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "$primary-soft",
+                      "cornerRadius": 16,
+                      "stroke": "$primary",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JXjiO",
+                          "name": "Flow CV Builder Title",
+                          "fill": "$ink",
+                          "content": "CV Builder",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HEoCL",
+                          "name": "Flow CV Builder Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Isi data CV dan susun profil",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "xJUTw",
+                      "name": "Arrow CV to Preview",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TTkRG",
+                      "name": "Flow CV Preview",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ExNhY",
+                          "name": "Flow CV Preview Title",
+                          "fill": "$ink",
+                          "content": "CV Preview",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "C1EdG",
+                          "name": "Flow CV Preview Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Review hasil CV",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "j8r9r",
+                      "name": "Arrow Preview to Download",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QYexz",
+                      "name": "Flow CV Download",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o2cAHV",
+                          "name": "Flow CV Download Title",
+                          "fill": "$ink",
+                          "content": "CV Download",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XQ2ey",
+                          "name": "Flow CV Download Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Unduh dokumen CV",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ulWm3",
+                      "name": "Arrow Download to Jobs",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QEpk1",
+                      "name": "Flow Job List",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zpptR",
+                          "name": "Flow Job List Title",
+                          "fill": "$ink",
+                          "content": "Job Posting List",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QEWWQ",
+                          "name": "Flow Job List Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Jelajahi lowongan",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "a8CWR3",
+                      "name": "Arrow Jobs to Detail",
+                      "fill": "$primary-strong",
+                      "content": "→",
+                      "fontFamily": "$font-display",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ysBnD",
+                      "name": "Flow Job Detail",
+                      "width": 190,
+                      "height": 116,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 16,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hRDzd",
+                          "name": "Flow Job Detail Title",
+                          "fill": "$ink",
+                          "content": "Job Posting Detail",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "800",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "z3FgwL",
+                          "name": "Flow Job Detail Meta",
+                          "fill": "$ink-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Baca detail dan lamar",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Etz3W",
+              "name": "Prototype Flow Note",
+              "fill": "$ink-subtle",
+              "content": "Catatan: panah menunjukkan arah utama; tombol header, CTA, dan navigasi sekunder kembali ke Beranda atau Dashboard Member sesuai status pengguna.",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "browser",
+          "id": "O0wJD",
+          "x": 12644,
+          "y": 2170,
+          "name": "Prototype HTML · Desktop",
+          "width": 1280,
+          "height": 900,
+          "url": "http://localhost:4173/#lms"
         }
       ]
     }
