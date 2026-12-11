@@ -11,6 +11,7 @@
 | ----- | ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | 1     | 10 Des 2026 | Hari    | Draf awal berdasarkan wawancara 1                                                                                                                                                                                                            | Waiting for Approval |
 | 2     | 10 Des 2026 | Hari    | Lengkapi Bab 6 (Functional Requirement) secara menyeluruh berdasarkan daftar modul & stakeholder dari Wawancara 1; tambah Business Rule, Daftar Masalah, dan Pertanyaan Terbuka pendukung — seluruhnya usulan developer menunggu konfirmasi | Waiting for Approval |
+| 3     | 11 Des 2026 | Hari    | Selaraskan FR-017/FR-018 dan Bab 6.6 dengan keputusan desain ERD: data CV (riwayat pendidikan, pengalaman, keahlian) disimpan di level profil Member dan dipakai ulang lintas template, bukan diisi ulang per dokumen CV                    | Waiting for Approval |
 
 ## Daftar Istilah
 
@@ -175,8 +176,8 @@ Aplikasi ini bertujuan untuk memudahkan management Dipcor dalam mengelola layana
 | FR-014 | LMS               | Sistem harus memungkinkan Member mengerjakan Tes Persiapan Kerja dan menampilkan skor/hasil otomatis setelah selesai                                                                                                  | Member             | Must      | Indikator 2        |
 | FR-015 | LMS               | Sistem harus menampilkan riwayat progres pembelajaran dan hasil tes Member pada dashboard pribadinya                                                                                                                  | Member             | Should    |                    |
 | FR-016 | Template CV       | Sistem harus memungkinkan Management mengelola master template CV (tambah, ubah, hapus)                                                                                                                               | Management         | Must      | Indikator 3        |
-| FR-017 | Template CV       | Sistem harus memungkinkan Member memilih template dan mengisi formulir data diri untuk CV                                                                                                                             | Member             | Must      | Indikator 3        |
-| FR-018 | Template CV       | Sistem harus menghasilkan berkas CV sesuai template terpilih dan mengizinkan Member mengunduhnya                                                                                                                      | Member             | Must      | Indikator 3        |
+| FR-017 | Template CV       | Sistem harus memungkinkan Member melengkapi profil riwayat pendidikan, pengalaman, dan keahlian yang dapat dipakai ulang untuk membuat CV dengan template manapun                                                     | Member             | Must      | Indikator 3        |
+| FR-018 | Template CV       | Sistem harus memungkinkan Member memilih template CV dan menghasilkan berkas CV dari data profilnya (FR-017) untuk diunduh                                                                                            | Member             | Must      | Indikator 3        |
 | FR-019 | Info Loker/Magang | Sistem harus memungkinkan Management mempublikasikan info loker/magang (judul, deskripsi, kualifikasi, tenggat, tautan pendaftaran eksternal)                                                                         | Management         | Must      | Indikator 4        |
 | FR-020 | Info Loker/Magang | Sistem harus memungkinkan Member dan Guest mencari dan memfilter info loker/magang (mis. berdasarkan jurusan atau jenis)                                                                                              | Member, Guest      | Should    |                    |
 | FR-021 | Info Loker/Magang | Sistem harus menyembunyikan otomatis lowongan yang telah melewati tenggat pendaftaran                                                                                                                                 | Semua              | Could     |                    |
@@ -373,35 +374,35 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**. Seluruh kolom "Sta
 | Prioritas                   | Must                                                                                                                                          |
 | Status konfirmasi           | Asumsi developer — menunggu konfirmasi user                                                                                                  |
 
-**FR-017: Pengisian data diri untuk CV**
+**FR-017: Pelengkapan profil CV (riwayat pendidikan, pengalaman, keahlian)**
 
 
-| Atribut                     | Isi                                                                                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deskripsi                   | Sistem harus memungkinkan Member memilih template dan mengisi formulir data diri untuk CV                                                       |
-| Aktor                       | Member                                                                                                                                          |
-| Prakondisi                  | Member sudah login; minimal satu template tersedia                                                                                              |
-| Alur utama                  | 1) Member memilih template. 2) Mengisi data diri, riwayat pendidikan, pengalaman, dan keahlian sesuai field template. 3) Menyimpan sebagai draf |
-| Alur alternatif / kesalahan | Field wajib kosong: sistem menolak lanjut ke tahap unduh (FR-018)                                                                               |
-| Pascakondisi                | Data CV tersimpan dan siap diunduh                                                                                                              |
-| Kriteria penerimaan         | Diberikan field wajib terisi lengkap, ketika Member melanjutkan, maka sistem mengizinkan pratinjau CV                                           |
-| Prioritas                   | Must                                                                                                                                            |
-| Status konfirmasi           | Asumsi developer — menunggu konfirmasi user                                                                                                    |
+| Atribut                     | Isi                                                                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deskripsi                   | Sistem harus memungkinkan Member menambah, mengubah, dan menghapus riwayat pendidikan, pengalaman, serta keahlian pada profilnya sendiri                           |
+| Aktor                       | Member                                                                                                                                                              |
+| Prakondisi                  | Member sudah login                                                                                                                                                 |
+| Alur utama                  | 1) Member membuka halaman Profil/CV. 2) Menambah/mengubah/menghapus entri riwayat pendidikan, pengalaman kerja, dan keahlian. 3) Sistem menyimpan sebagai bagian profil Member (bukan tersimpan per dokumen CV) |
+| Alur alternatif / kesalahan | Field wajib kosong pada satu entri (mis. nama institusi/organisasi): sistem menolak menyimpan entri tersebut saja, entri lain tidak terpengaruh                    |
+| Pascakondisi                | Profil Member berisi riwayat pendidikan/pengalaman/keahlian terbaru, siap dipakai untuk membuat CV dengan template manapun (FR-018) tanpa mengisi ulang             |
+| Kriteria penerimaan         | Diberikan Member menambah satu entri pengalaman baru, ketika disimpan, maka entri tersebut langsung tersedia untuk seluruh CV yang digenerate berikutnya           |
+| Prioritas                   | Must                                                                                                                                                                |
+| Status konfirmasi           | Asumsi developer — menunggu konfirmasi user (mengikuti keputusan desain ERD AD-05: data CV disimpan di level profil Member, bukan per dokumen CV)                  |
 
-**FR-018: Pembuatan & pengunduhan berkas CV**
+**FR-018: Pembuatan & pengunduhan berkas CV dari profil Member**
 
 
-| Atribut                     | Isi                                                                                                                                                                                               |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deskripsi                   | Sistem harus menghasilkan berkas CV sesuai template terpilih dan data Member, serta mengizinkan Member mengunduhnya                                                                               |
-| Aktor                       | Member                                                                                                                                                                                            |
-| Prakondisi                  | Data CV (FR-017) sudah lengkap                                                                                                                                                                    |
-| Alur utama                  | 1) Member menekan "Buat CV". 2) Sistem merender data ke dalam template. 3) Member mengunduh berkas (mis. PDF)                                                                                     |
-| Alur alternatif / kesalahan | Proses rendering gagal: sistem menampilkan pesan galat dan tidak menghasilkan berkas rusak                                                                                                        |
-| Pascakondisi                | Berkas CV tersedia di perangkat Member                                                                                                                                                            |
-| Kriteria penerimaan         | Diberikan data CV lengkap, ketika Member menekan unduh, maka berkas CV terunduh sesuai template dan data yang diisi                                                                               |
-| Prioritas                   | Must                                                                                                                                                                                              |
-| Status konfirmasi           | Asumsi developer — menunggu konfirmasi user.**Catatan:** unduhan CV adalah fitur inti (bukan "fungsi ekspor data" administratif yang dinyatakan Out of Scope di 3.2); lihat 6.6 untuk batasannya |
+| Atribut                     | Isi                                                                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deskripsi                   | Sistem harus memungkinkan Member memilih template CV dan menghasilkan berkas CV dari data profilnya (FR-017) untuk diunduh                       |
+| Aktor                       | Member                                                                                                                                            |
+| Prakondisi                  | Member sudah login; minimal satu template tersedia                                                                                               |
+| Alur utama                  | 1) Member memilih template CV. 2) Sistem merender data profil (nama, ringkasan, riwayat pendidikan, pengalaman, keahlian) ke dalam template terpilih. 3) Member mengunduh berkas (mis. PDF) |
+| Alur alternatif / kesalahan | Proses rendering gagal: sistem menampilkan pesan galat dan tidak menghasilkan berkas rusak                                                       |
+| Pascakondisi                | Berkas CV tersedia untuk diunduh Member; dapat digenerate ulang kapan saja dengan template lain tanpa mengisi ulang data profil                   |
+| Kriteria penerimaan         | Diberikan profil Member sudah memiliki minimal satu entri pendidikan, ketika Member memilih template dan menekan unduh, maka berkas CV berisi data terbaru dari profil tersebut |
+| Prioritas                   | Must                                                                                                                                              |
+| Status konfirmasi           | Asumsi developer — menunggu konfirmasi user. **Catatan:** unduhan CV adalah fitur inti (bukan "fungsi ekspor data" administratif yang dinyatakan Out of Scope di 3.2); lihat 6.6 untuk batasannya |
 
 **FR-019: Publikasi Info Loker/Magang**
 
@@ -503,7 +504,8 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**. Seluruh kolom "Sta
 | Modul Pembelajaran       | Judul, materi, urutan, tingkat akses (free/premium)                                                                                                                                                     | Input Management (FR-011)                  | Permanen                                        | Tidak                                                                 |
 | Bank Soal & Hasil Tes    | Soal, kunci jawaban, jawaban Member, skor                                                                                                                                                               | Input Management (soal) & Member (jawaban) | Permanen (riwayat progres)                      | Ya (terhubung ke data Member)                                         |
 | Template CV              | Struktur/field template CV                                                                                                                                                                              | Input Management (FR-016)                  | Permanen                                        | Tidak                                                                 |
-| Data CV Member           | Isian data diri untuk CV (riwayat pendidikan, pengalaman, keahlian)                                                                                                                                     | Input Member (FR-017)                      | Selama Member aktif +\[x\] tahun                | Ya                                                                    |
+| Profil CV Member         | Riwayat pendidikan, pengalaman, keahlian, dan ringkasan profil — disimpan di level profil Member (bukan per dokumen CV), dipakai ulang untuk setiap CV yang digenerate dengan template manapun (lihat ERD §3.4, AD-05) | Input Member (FR-017)                      | Selama Member aktif +\[x\] tahun                | Ya                                                                    |
+| Dokumen CV Tergenerate   | Tautan template yang dipilih dan berkas CV hasil generate (tidak menyimpan ulang isi data, hanya referensi ke Profil CV Member saat digenerate)                                                          | Dihasilkan sistem (FR-018)                  | Selama Member aktif +\[x\] tahun                | Ya (berisi identitas Member)                                          |
 | Info Loker/Magang        | Judul, deskripsi, kualifikasi, tenggat, tautan eksternal                                                                                                                                                | Input Management (FR-019)                  | Sampai tenggat +\[x\] bulan arsip               | Tidak                                                                 |
 | Artikel                  | Judul, isi, status (draf/terbit), tanggal terbit                                                                                                                                                        | Input Management (FR-022)                  | Permanen                                        | Tidak                                                                 |
 | Testimoni                | Isi testimoni, pengirim (Member), status moderasi                                                                                                                                                       | Input Member (FR-026)                      | Permanen (jika disetujui)                       | Ya (terhubung ke data Member jika nama ditampilkan)                   |
