@@ -1,0 +1,2534 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diploma Corner â€” HTML Prototype (draft_v1.pen)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500;1,9..40,600;1,9..40,700;1,9..40,800&family=Gabarito:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffc045',
+        'primary-strong': '#f0a81e',
+        'primary-soft': '#fff3d6',
+        ink: '#1a1a1a',
+        'ink-muted': '#5c5a55',
+        'ink-subtle': '#8e8b84',
+        surface: '#ffffff',
+        canvas: '#ffffff',
+        borderc: '#e4e2dd',
+        success: '#2e8b57',
+        'success-soft': '#e3f3ea',
+        danger: '#d64532',
+        'danger-soft': '#fbe6e2',
+        info: '#2f6fd6',
+        'info-soft': '#e4edfb',
+      },
+      fontFamily: {
+        body: ['"DM Sans"', 'sans-serif'],
+        display: ['Gabarito', 'sans-serif'],
+      },
+      borderRadius: {
+        s: '6px',
+        m: '12px',
+        l: '20px',
+        pill: '999px',
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: #1a1a1a; background: #fff; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f4f4f2; }
+  ::-webkit-scrollbar-thumb { background: #d8d5cf; border-radius: 999px; border: 2px solid #f4f4f2; }
+  ::-webkit-scrollbar-thumb:hover { background: #ffc045; }
+
+  /* Prototype page sections */
+  .proto-page { display: none; }
+  .proto-page.active { display: block; animation: protoFade .25s ease; }
+  @keyframes protoFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Brand buttons (from pen Button component) */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-style: italic; transition: all .15s ease; cursor: pointer; white-space: nowrap; }
+  .btn svg, .btn .lucide { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-sm svg, .btn-sm .lucide { width: 16px; height: 16px; }
+  .btn-primary { background: #ffc045; color: #1a1a1a; }
+  .btn-primary:hover { background: #f0a81e; }
+  .btn-dark { background: #1a1a1a; color: #fff; }
+  .btn-dark:hover { background: rgba(26,26,26,.88); }
+  .btn-outline { background: transparent; color: #1a1a1a; border: 1.5px solid #1a1a1a; }
+  .btn-outline:hover { background: rgba(26,26,26,.05); }
+  .btn-outline-light { background: transparent; color: #fff; border: 1.5px solid #fff; }
+  .btn-outline-light:hover { background: rgba(255,255,255,.1); }
+  .btn-link { background: #2d8cff; color: #fff; font-style: normal; font-weight: 600; }
+  .btn-link:hover { background: rgba(45,140,255,.9); }
+  .btn-lg { padding: .75rem 1.5rem; font-size: 1rem; }
+  .btn-sm { padding: .5rem 1.25rem; font-size: .875rem; }
+  .btn-block { width: 100%; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+
+  /* Pill / badge / tag */
+  .pill { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .375rem 1rem; font-size: .875rem; font-weight: 700; font-style: italic; color: #fff; cursor: pointer; transition: all .15s; }
+  .pill-soft { background: #fff3d6; color: #f0a81e; }
+  .badge { display: inline-block; border-radius: 6px; padding: .25rem .625rem; font-size: .75rem; font-weight: 600; color: #fff; white-space: nowrap; }
+  .role-tag { display: inline-block; border-radius: 24px; border-bottom-left-radius: 4px; background: #ffc045; color: #fff; padding: .625rem 1.75rem; font-weight: 700; font-style: italic; font-size: 1rem; }
+
+  /* Inputs (from pen Input Field) */
+  .field-label { display: block; font-size: .875rem; font-weight: 700; font-style: italic; color: #1a1a1a; margin-bottom: .5rem; }
+  .input-box { display: flex; align-items: center; gap: .625rem; border: 1.5px solid #1a1a1a; border-radius: 999px; padding: .875rem 1.25rem; background: #fff; transition: all .15s; }
+  .input-box:focus-within { border-color: #ffc045; border-width: 2.5px; background: #fff3d6; }
+  .input-box.has-error { border-color: #d64532; }
+  .input-box textarea, .input-box input, .input-box select { width: 100%; background: transparent; outline: none; font-size: 1rem; color: #1a1a1a; }
+  .input-box ::placeholder { color: #8e8b84; }
+  .input-box svg { color: #8e8b84; flex-shrink: 0; }
+
+  /* Cards */
+  .card { background: #fff; border-radius: 20px; border: 1px solid #e4e2dd; box-shadow: 0 8px 24px rgba(0,0,0,.05); }
+  .card-yellow { background: #fff; border: 2px solid #ffc045; border-radius: 18px; box-shadow: 0 0 18px rgba(255,192,69,.33); overflow: hidden; }
+
+  /* Eyebrow */
+  .eyebrow { font-size: .8125rem; font-weight: 700; letter-spacing: .15em; color: #f0a81e; text-transform: uppercase; }
+
+  /* Progress bar */
+  .progress-track { height: 8px; border-radius: 4px; background: #e4e2dd; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: #ffc045; transition: width .4s ease; }
+
+  /* OTP digits */
+  .otp-digit { width: 56px; height: 56px; text-align: center; font-family: 'Gabarito', sans-serif; font-size: 1.5rem; font-weight: 700; font-style: italic; color: #1a1a1a; border: 1.5px solid #1a1a1a; border-radius: 12px; background: #f4f4f2; outline: none; transition: all .15s; }
+  .otp-digit:focus { border-color: #ffc045; border-width: 2.5px; background: #fff3d6; }
+
+  /* FAQ */
+  .faq-body { display: none; }
+  .faq-item.open .faq-body { display: block; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform .2s ease; }
+
+  /* Table */
+  .audit-row:hover { background: #fff9ea; }
+
+  /* Prototype bar */
+  #protoSelect { background: #2a2a28; color: #ffc045; border: 1px solid #4a4a47; border-radius: 999px; padding: .3rem .8rem; font-size: .78rem; font-weight: 600; outline: none; cursor: pointer; max-width: 46vw; }
+
+  /* Test options */
+  .test-opt { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; padding: .875rem 1rem; border-radius: 12px; border: 1px solid #e4e2dd; background: #fff; cursor: pointer; transition: all .15s; font-size: .875rem; color: #1a1a1a; }
+  .test-opt:hover { border-color: #ffc045; background: #fffbf2; }
+  .test-opt.selected { background: #f4f4f2; border-color: #1a1a1a; }
+  .test-opt .radio { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; background: #fff; }
+  .test-opt.selected .radio { background: #1a1a1a; color: #fff; }
+
+  .test-nav-btn { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #e4e2dd; background: #fff; font-weight: 700; font-size: .875rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s; color: #1a1a1a; }
+  .test-nav-btn:hover { border-color: #ffc045; }
+  .test-nav-btn.current { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .test-nav-btn.answered { background: #ffc045; border-color: #ffc045; color: #1a1a1a; }
+  .test-nav-btn.flagged::after { content: ''; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 999px; background: #d64532; border: 2px solid #fff; }
+
+  /* Dropzone */
+  .dropzone { border: 1.5px dashed #e4e2dd; border-radius: 20px; background: #f4f4f2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; cursor: pointer; transition: all .15s; }
+  .dropzone:hover { border-color: #ffc045; background: #fffbf2; }
+
+  /* Checkbox */
+  .checkbox { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #1a1a1a; background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .checkbox.checked { background: #1a1a1a; color: #fff; }
+
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+</style>
+</head>
+<body class="bg-canvas font-body text-ink antialiased">
+
+<!-- ============ PROTOTYPE NAV BAR (bukan bagian dari desain asli) ============ -->
+<div class="sticky top-0 z-50 flex items-center gap-3 bg-ink px-4 py-2 text-white shadow-md">
+  <span class="hidden items-center gap-1.5 text-[11px] font-bold tracking-widest text-primary sm:flex">
+    <i data-lucide="pen-tool" class="h-3.5 w-3.5"></i> PROTOTYPE Â· draft_v1.pen
+  </span>
+  <select id="protoSelect" onchange="gotoPage(this.value)">
+    <optgroup label="Publik">
+      <option value="beranda">Beranda</option>
+      <option value="dashboard-guest">Dashboard Guest</option>
+      <option value="faq">FAQ</option>
+      <option value="testimonial-list">Testimonial List</option>
+      <option value="testimonial-add">Testimonial Add</option>
+    </optgroup>
+    <optgroup label="Autentikasi">
+      <option value="login">Login (FR-001/002)</option>
+      <option value="registration">Registration (FR-003)</option>
+      <option value="otp">WA OTP Verification (FR-004)</option>
+    </optgroup>
+    <optgroup label="Anggota">
+      <option value="dashboard-member">Dashboard Member</option>
+      <option value="event-detail">Event Detail (FR-007/008)</option>
+      <option value="event-detail-member">Event Detail â€” Member</option>
+      <option value="lms-catalog">LMS Catalog (FR-011)</option>
+      <option value="lms-detail">LMS Course Detail (FR-012)</option>
+      <option value="lms-learning">LMS Learning (FR-014)</option>
+      <option value="lms-test">LMS Test Persiapan Kerja</option>
+      <option value="lms-progress">LMS Progress (FR-015)</option>
+      <option value="cv-builder">CV Builder (FR-016)</option>
+      <option value="cv-preview">CV Preview (FR-017)</option>
+      <option value="cv-download">CV Download (FR-018)</option>
+      <option value="job-list">Job Posting List (FR-019)</option>
+      <option value="job-detail">Job Posting Detail (FR-020)</option>
+    </optgroup>
+    <optgroup label="Manajemen">
+      <option value="member-management">Member Management (FR-005)</option>
+      <option value="event-create">Event Create (FR-006)</option>
+      <option value="job-create">Job Posting Create (FR-021)</option>
+      <option value="audit-log">Audit Log (FR-029)</option>
+    </optgroup>
+    <optgroup label="Konten">
+      <option value="article-list">Article List (FR-022)</option>
+      <option value="article-detail">Article Detail (FR-023)</option>
+    </optgroup>
+  </select>
+  <span class="hidden text-[11px] text-white/60 lg:inline">Pilih halaman untuk berpindah layar Â· klik elemen biru/CTA untuk navigasi antar halaman</span>
+  <span class="ml-auto hidden items-center gap-1 text-[11px] font-semibold text-white/70 md:flex">
+    <i data-lucide="mouse-pointer-click" class="h-3.5 w-3.5"></i> Halaman interaktif
+  </span>
+</div>
+
+<!-- ============ SITE HEADER (sesuai pen.dev Site Header) ============ -->
+<header class="sticky top-[37px] z-40 border-b border-borderc bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-10">
+    <a href="#" onclick="gotoPage('beranda');return false" class="flex items-center gap-3">
+      <img src="frontend/public/brand/logo-landscape.png" alt="Diploma Corner" class="h-9 w-auto" />
+    </a>
+    <nav class="hidden items-center gap-7 md:flex">
+      <a href="#" onclick="gotoPage('beranda');return false" class="font-body text-sm font-extrabold italic text-ink">Beranda</a>
+      <a href="#" onclick="gotoPage('event-detail');return false" class="font-body text-sm font-medium text-ink-muted transition-colors hover:text-ink">Agenda</a>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('routine');return false" class="font-body text-sm font-medium text-ink-muted transition-colors hover:text-ink">Weekly Routine</a>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('dokumentasi');return false" class="font-body text-sm font-medium text-ink-muted transition-colors hover:text-ink">Dokumentasi</a>
+      <a href="#" onclick="gotoPage('article-list');return false" class="font-body text-sm font-medium text-ink-muted transition-colors hover:text-ink">Tentang</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <span class="hidden font-display text-sm font-medium text-ink-subtle lg:inline">One Purpose, Zero Fear</span>
+      <button class="btn btn-dark btn-sm" onclick="gotoPage('login')">Masuk</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ PAGE: BERANDA ============ -->
+<section id="page-beranda" class="proto-page active">
+  <!-- Hero -->
+  <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-20 pt-16 text-center lg:px-10 lg:pt-24">
+    <div class="flex items-center gap-3">
+      <span class="role-tag text-sm">Softskill</span>
+      <span class="role-tag text-sm">Hardskill</span>
+    </div>
+    <p class="text-sm font-bold italic tracking-wide text-ink-muted">Komunitas Mahasiswa Diploma Polban</p>
+    <h1 class="max-w-4xl text-4xl font-extrabold italic leading-tight text-ink md:text-5xl">
+      Bertumbuh bareng, melangkah <span class="text-ink">#Siap</span><span class="text-primary">PascaKampus</span>
+    </h1>
+    <p class="font-display text-lg font-medium text-ink-subtle">One Purpose, Zero Fear</p>
+    <p class="max-w-2xl text-base italic text-ink-muted">Diploma Corner adalah media komunitas pendukung terdepan bagi pengembangan softskill &amp; hardskill mahasiswa diploma, untuk mempersiapkan diri menghadapi dunia kerja dan kehidupan pasca kampus.</p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <button class="btn btn-primary btn-lg" onclick="gotoPage('registration')">Gabung Komunitas <i data-lucide="arrow-up-right"></i></button>
+      <button class="btn btn-outline btn-lg" onclick="gotoPage('dashboard-guest')">Kenali Dipcor <i data-lucide="arrow-up-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Statistik -->
+  <div class="border-y border-borderc bg-primary-soft/40">
+    <div class="mx-auto flex max-w-7xl flex-wrap justify-center gap-10 px-6 py-14 lg:justify-between lg:px-10">
+      <div class="flex w-[260px] flex-col gap-1">
+        <div class="flex items-end"><span class="text-6xl font-extrabold italic tracking-tighter text-ink">1.200</span><span class="text-6xl font-extrabold italic text-primary">+</span></div>
+        <p class="text-base font-medium italic text-ink-muted">Mahasiswa &amp; alumni tergabung</p>
+      </div>
+      <div class="flex w-[260px] flex-col gap-1">
+        <div class="flex items-end"><span class="text-6xl font-extrabold italic tracking-tighter text-ink">38</span><span class="text-6xl font-extrabold italic text-primary">+</span></div>
+        <p class="text-base font-medium italic text-ink-muted">Sesi diskusi &amp; kajian terlaksana</p>
+      </div>
+      <div class="flex w-[260px] flex-col gap-1">
+        <div class="flex items-end"><span class="text-6xl font-extrabold italic tracking-tighter text-ink">4</span></div>
+        <p class="text-base font-medium italic text-ink-muted">Program rutin setiap pekan</p>
+      </div>
+      <div class="flex w-[260px] flex-col gap-1">
+        <div class="flex items-end"><span class="text-6xl font-extrabold italic tracking-tighter text-ink">15</span><span class="text-6xl font-extrabold italic text-primary">+</span></div>
+        <p class="text-base font-medium italic text-ink-muted">Mitra &amp; media partner</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Acara Mendatang -->
+  <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+    <div class="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+      <div>
+        <div class="flex flex-col items-start gap-1.5">
+          <span class="text-4xl font-extrabold italic tracking-tight md:text-5xl"><span class="text-ink">#Acara</span><span class="text-primary">Mendatang</span></span>
+          <span class="text-sm font-semibold italic text-ink-muted">Desember 2026</span>
+        </div>
+        <p class="mt-4 max-w-xl text-base text-ink-muted">Daftar sekarang sebelum kursinya habis. Semua acara gratis untuk mahasiswa diploma.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="gotoPage('event-detail')">Lihat semua agenda <i data-lucide="arrow-up-right"></i></button>
+    </div>
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <!-- Event Card 1 -->
+      <article class="card-yellow flex w-full flex-col">
+        <div class="relative h-[220px] w-full bg-white">
+          <div class="absolute left-6 top-7 flex flex-col gap-0.5">
+            <span class="text-2xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span>
+            <span class="text-sm font-semibold italic text-ink-muted">Eps. 2</span>
+          </div>
+          <div class="absolute bottom-[52px] left-6 rounded-[16px] rounded-bl-[3px] bg-primary px-4 py-1.5"><span class="text-[13px] font-bold italic text-white">Online</span></div>
+          <div class="absolute bottom-[14px] right-6 h-[124px] w-[124px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 6px #ffc045"><img src="frontend/public/brand/speaker-b-bw.jpg" alt="Event" class="h-full w-full object-cover" /></div>
+        </div>
+        <div class="flex flex-col gap-3.5 border-t-2 border-primary-soft px-6 pb-6 pt-5">
+          <h3 class="text-xl font-bold italic leading-[1.25] text-ink">Personal Branding di LinkedIn untuk Fresh Graduate</h3>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="calendar-days" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Sabtu, 19 Desember 2026</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="clock-3" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">15.30 - 17.30 WIB</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="video" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Live melalui Zoom</span></div>
+          </div>
+          <div class="flex items-center justify-between pt-1.5">
+            <span class="text-sm italic text-ink-muted">42 kursi tersisa</span>
+            <button class="btn btn-dark btn-sm" onclick="gotoPage('event-detail')">Daftar <i data-lucide="arrow-up-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <!-- Event Card 2 -->
+      <article class="card-yellow flex w-full flex-col">
+        <div class="relative h-[220px] w-full bg-white">
+          <div class="absolute left-6 top-7 flex flex-col gap-0.5">
+            <span class="text-2xl font-extrabold italic"><span class="text-ink">#Safari</span><span class="text-primary">Kajian</span></span>
+            <span class="text-sm font-semibold italic text-ink-muted">Pekan ke-3</span>
+          </div>
+          <div class="absolute bottom-[52px] left-6 rounded-[16px] rounded-bl-[3px] bg-primary px-4 py-1.5"><span class="text-[13px] font-bold italic text-white">Offline</span></div>
+          <div class="absolute bottom-[14px] right-6 h-[124px] w-[124px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 6px #ffc045"><img src="frontend/public/brand/photo-6.jpg" alt="Event" class="h-full w-full object-cover" /></div>
+        </div>
+        <div class="flex flex-col gap-3.5 border-t-2 border-primary-soft px-6 pb-6 pt-5">
+          <h3 class="text-xl font-bold italic leading-[1.25] text-ink">Menjaga Niat di Tengah Ambisi Karier</h3>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="calendar-days" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Sabtu, 12 Desember 2026</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="clock-3" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Ba'da Maghrib</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="map-pin" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Masjid Al-Assalam</span></div>
+          </div>
+          <div class="flex items-center justify-between pt-1.5">
+            <span class="text-sm italic text-ink-muted">Terbuka untuk umum</span>
+            <button class="btn btn-dark btn-sm" onclick="gotoPage('event-detail')">Daftar <i data-lucide="arrow-up-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <!-- Event Card 3 -->
+      <article class="card-yellow flex w-full flex-col">
+        <div class="relative h-[220px] w-full bg-white">
+          <div class="absolute left-6 top-7 flex flex-col gap-0.5">
+            <span class="text-2xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Sehat</span></span>
+            <span class="text-sm font-semibold italic text-ink-muted">Dipcor Muncak #2</span>
+          </div>
+          <div class="absolute bottom-[52px] left-6 rounded-[16px] rounded-bl-[3px] bg-primary px-4 py-1.5"><span class="text-[13px] font-bold italic text-white">Outdoor</span></div>
+          <div class="absolute bottom-[14px] right-6 h-[124px] w-[124px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 6px #ffc045"><img src="frontend/public/brand/photo-1.jpg" alt="Event" class="h-full w-full object-cover" /></div>
+        </div>
+        <div class="flex flex-col gap-3.5 border-t-2 border-primary-soft px-6 pb-6 pt-5">
+          <h3 class="text-xl font-bold italic leading-[1.25] text-ink">Hiking Santai ke Tebing Keraton</h3>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="calendar-days" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Minggu, 20 Desember 2026</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="clock-3" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">05.30 WIB Â· Kumpul</span></div>
+            <div class="flex items-center gap-3.5"><span class="flex h-[17px] w-[17px] items-center justify-center text-primary-strong"><i data-lucide="map-pin" class="h-[17px] w-[17px]"></i></span><span class="font-display text-[15px] text-ink">Gerbang Depan Polban</span></div>
+          </div>
+          <div class="flex items-center justify-between pt-1.5">
+            <span class="text-sm italic text-ink-muted">18 kursi tersisa</span>
+            <button class="btn btn-dark btn-sm" onclick="gotoPage('event-detail')">Daftar <i data-lucide="arrow-up-right"></i></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Weekly Routine -->
+  <div id="routine" class="bg-ink/[0.03] py-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <h2 class="mb-10 text-2xl font-extrabold italic text-ink md:text-3xl">Weekly Routine</h2>
+      <div class="flex flex-wrap justify-center gap-8">
+        <article class="card-yellow relative flex h-[240px] w-[360px] max-w-full flex-col gap-4 p-8">
+          <i data-lucide="coffee" class="absolute right-10 top-10 h-20 w-20 text-primary-soft"></i>
+          <span class="text-[32px] font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2.5"><i data-lucide="calendar-days" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Jumat Sore</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="clock-3" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">16.00 WIB</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Via Zoom</span></div>
+          </div>
+        </article>
+        <article class="card-yellow relative flex h-[240px] w-[360px] max-w-full flex-col gap-4 p-8">
+          <i data-lucide="book-open" class="absolute right-10 top-10 h-20 w-20 text-primary-soft"></i>
+          <span class="text-[32px] font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngaji</span></span>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2.5"><i data-lucide="calendar-days" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Kamis Malam</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="clock-3" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">19.15 WIB</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Via Google Meet</span></div>
+          </div>
+        </article>
+        <article class="card-yellow relative flex h-[240px] w-[360px] max-w-full flex-col gap-4 p-8">
+          <i data-lucide="mountain" class="absolute right-10 top-10 h-20 w-20 text-primary-soft"></i>
+          <span class="text-[32px] font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Sehat</span></span>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2.5"><i data-lucide="calendar-days" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Minggu Pagi</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="clock-3" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">05.30 WIB</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Titik kumpul Polban</span></div>
+          </div>
+        </article>
+        <article class="card-yellow relative flex h-[240px] w-[360px] max-w-full flex-col gap-4 p-8">
+          <i data-lucide="moon-star" class="absolute right-10 top-10 h-20 w-20 text-primary-soft"></i>
+          <span class="text-[32px] font-extrabold italic"><span class="text-ink">#Safari</span><span class="text-primary">Kajian</span></span>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2.5"><i data-lucide="calendar-days" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Pekan ke-3</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="clock-3" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Ba'da Maghrib</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-[18px] w-[18px] text-primary-strong"></i><span class="text-lg font-medium italic text-ink">Masjid sekitar Polban</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dokumentasi -->
+  <div id="dokumentasi" class="relative overflow-hidden py-24">
+    <img src="frontend/public/brand/photo-3.jpg" alt="" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-ink/[0.78]"></div>
+    <div class="relative mx-auto flex max-w-7xl flex-col gap-12 px-6 lg:px-10">
+      <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <span class="text-4xl font-extrabold italic tracking-tight md:text-5xl"><span class="text-white">#</span><span class="text-primary">Dokumentasi</span></span>
+          <p class="mt-4 max-w-xl text-base text-white/80">Dari diskusi online sampai puncak gunung. Begini serunya bertumbuh bareng Diploma Corner.</p>
+        </div>
+        <button class="btn btn-outline-light btn-sm">Buka galeri <i data-lucide="arrow-up-right"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-3">
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-1.jpg" alt="Dipcor Muncak #1" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">Dipcor Muncak #1</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-9.jpg" alt="#PojokNgopi Eps. 1" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">#PojokNgopi Eps. 1</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-4.jpg" alt="Wisuda Bareng" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">Wisuda Bareng</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-6.jpg" alt="#SafariKajian" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">#SafariKajian</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-8.jpg" alt="Buka Bersama" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">Buka Bersama</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center gap-3">
+          <div class="relative h-40 w-full overflow-hidden rounded-2xl border-4 border-white shadow-xl"><img src="frontend/public/brand/photo-13.jpg" alt="#PojokNgaji Offline" class="h-full w-full object-cover" /></div>
+          <figcaption class="rounded-2xl rounded-bl-[3px] bg-primary px-4 py-1.5 text-xs font-bold italic text-white">#PojokNgaji Offline</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ajakan Bergabung -->
+  <div class="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 py-24 text-center lg:px-10">
+    <p class="text-sm font-bold italic tracking-[0.2em] text-ink-muted">AJAKAN BERGABUNG</p>
+    <h2 class="text-3xl font-extrabold italic text-ink md:text-4xl">Satu tujuan, tanpa takut. Yuk jadi bagian dari Dipcor!</h2>
+    <p class="max-w-xl text-base text-ink-muted">Gratis, terbuka untuk semua jurusan diploma. Dapatkan info acara, relasi, dan teman seperjuangan.</p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <button class="btn btn-primary btn-lg" onclick="gotoPage('registration')"><i data-lucide="message-circle"></i> Gabung via WhatsApp</button>
+      <button class="btn btn-outline btn-lg"><img src="frontend/public/brand/ic-instagram.png" alt="" class="h-[18px] w-[18px]" /> Follow @diplomacorner</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: LOGIN (FR-001, FR-002) ============ -->
+<section id="page-login" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">MASUK KE AKUN ANDA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Masuk</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Masuk dengan email dan kata sandi untuk mengakses fitur komunitas Diploma Corner.</p>
+
+    <div class="card mt-8 w-full max-w-[480px] p-8">
+      <h2 class="font-display text-2xl font-bold italic text-ink">Selamat Datang Kembali</h2>
+      <p class="mt-1 text-ink-muted">Masuk ke akun Diploma Corner Anda</p>
+
+      <form onsubmit="event.preventDefault();loginSubmit()" class="mt-6 flex flex-col gap-5">
+        <div>
+          <label class="field-label" for="loginEmail">Email</label>
+          <div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input id="loginEmail" type="email" placeholder="nama@google.com" /></div>
+        </div>
+        <div>
+          <label class="field-label" for="loginPass">Kata Sandi</label>
+          <div class="input-box"><i data-lucide="lock" class="h-[18px] w-[18px]"></i><input id="loginPass" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" /><button type="button" onclick="togglePass('loginPass',this)" class="text-ink-subtle hover:text-ink"><i data-lucide="eye" class="h-[18px] w-[18px]"></i></button></div>
+        </div>
+
+        <div>
+          <label class="field-label">Masuk sebagai</label>
+          <div class="flex gap-3">
+            <button type="button" class="pill role-pill" data-role="management" style="background:#ffc045" onclick="selectRole(this)">Management</button>
+            <button type="button" class="pill role-pill" data-role="member" style="background:#8e8b84" onclick="selectRole(this)">Member</button>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <a href="#" class="text-sm font-semibold italic text-primary-strong hover:underline" onclick="alert('Fitur lupa kata sandi â€” prototype');return false">Lupa kata sandi?</a>
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Masuk <i data-lucide="log-in"></i></button>
+      </form>
+
+      <div class="my-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-borderc"></div>
+        <span class="text-[13px] text-ink-subtle">Atau lanjutkan dengan</span>
+        <div class="h-px flex-1 bg-borderc"></div>
+      </div>
+
+      <button class="btn btn-lg btn-block" style="background:#25d366;color:#fff" onclick="gotoPage('otp')"><i data-lucide="message-circle"></i> Masuk via WhatsApp</button>
+
+      <p class="mt-6 text-center text-sm text-ink-muted">Belum punya akun? <a href="#" class="font-bold italic text-primary-strong hover:underline" onclick="gotoPage('registration');return false">Daftar sekarang</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: REGISTRATION (FR-003) ============ -->
+<section id="page-registration" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">DAFTAR MEMBER BARU</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Daftar</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Isi formulir pendaftaran untuk menjadi bagian dari komunitas Diploma Corner.</p>
+
+    <div class="card mt-8 w-full max-w-[720px] p-8">
+      <form onsubmit="event.preventDefault();gotoPage('otp')" class="flex flex-col gap-5">
+        <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Hafsah Tisnasari" /></div></div>
+        <div><label class="field-label">Nomor WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" placeholder="Contoh: 08123456789" /></div></div>
+        <div><label class="field-label">Email</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" placeholder="nama@polban.ac.id" /></div></div>
+        <div><label class="field-label">Instagram</label><div class="input-box"><i data-lucide="instagram" class="h-[18px] w-[18px]"></i><input type="text" placeholder="@username" /></div></div>
+        <div><label class="field-label">Tempat Lahir</label><div class="input-box"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Bandung" /></div></div>
+        <div><label class="field-label">Tanggal Lahir</label><div class="input-box"><i data-lucide="calendar-days" class="h-[18px] w-[18px]"></i><input type="date" /></div></div>
+        <div><label class="field-label">Domisili</label><div class="input-box"><i data-lucide="home" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Bandung, Jawa Barat" /></div></div>
+        <div><label class="field-label">Alamat Asal</label><div class="input-box"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Alamat lengkap domisili asal" /></div></div>
+        <div><label class="field-label">Kampus</label><div class="input-box"><i data-lucide="building-2" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Politeknik Negeri Bandung" /></div></div>
+        <div><label class="field-label">Jurusan</label><div class="input-box"><i data-lucide="book-open" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Teknik Informatika" /></div></div>
+        <div><label class="field-label">Angkatan</label><div class="input-box"><i data-lucide="graduation-cap" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: 2023" /></div></div>
+        <div><label class="field-label">Alasan Mendaftar</label><div class="input-box items-start rounded-[20px]"><i data-lucide="message-circle" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="3" placeholder="Ceritakan mengapa Anda ingin bergabung..."></textarea></div></div>
+        <div>
+          <label class="field-label">Jenis Kelamin</label>
+          <div class="flex gap-3">
+            <button type="button" class="pill gender-pill" style="background:#8e8b84" onclick="selectGender(this)">Laki-laki</button>
+            <button type="button" class="pill gender-pill" style="background:#8e8b84" onclick="selectGender(this)">Perempuan</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Daftar Sekarang <i data-lucide="arrow-right"></i></button>
+      </form>
+      <p class="mt-6 text-center text-sm text-ink-muted">Sudah punya akun? <a href="#" class="font-bold italic text-primary-strong hover:underline" onclick="gotoPage('login');return false">Masuk</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: WA OTP (FR-004) ============ -->
+<section id="page-otp" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">VERIFIKASI WHATSAPP</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Verifikasi Nomor</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Masukkan kode OTP 6 digit yang telah dikirim ke nomor WhatsApp Anda.</p>
+
+    <div class="card mt-8 w-full max-w-[480px] p-8">
+      <p class="text-base font-bold italic text-ink">+62 812-3456-7890</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-muted">Kode verifikasi telah dikirim via WhatsApp. Masukkan 6 digit kode di bawah.</p>
+
+      <div class="mt-6 flex justify-between gap-2" id="otpBoxes">
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+      </div>
+
+      <p class="mt-4 text-center text-sm text-ink-muted">Kode tidak diterima? <button class="font-bold italic text-primary-strong hover:underline" onclick="resendOtp(this)">Kirim ulang</button> <span id="otpTimer" class="font-semibold text-ink-subtle">(00:30)</span></p>
+
+      <button class="btn btn-dark btn-lg btn-block mt-6" onclick="gotoPage('dashboard-member')">Verifikasi Kode <i data-lucide="check"></i></button>
+
+      <p class="mt-5 text-center text-sm text-ink-muted">Ubah nomor telepon? <a href="#" class="font-bold italic text-primary-strong hover:underline" onclick="gotoPage('registration');return false">Edit nomor</a></p>
+    </div>
+  </div>
+</section>
+<!-- ============ PAGE: EVENT CREATE (FR-006) ============ -->
+<section id="page-event-create" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">MANAJEMEN ACARA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Buat Acara Baru</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Isi detail acara yang akan dipublish untuk komunitas Diploma Corner.</p>
+
+    <div class="mt-8 w-full max-w-[720px]">
+      <form onsubmit="event.preventDefault();alert('Acara dipublish (prototype)');gotoPage('event-detail')" class="flex flex-col gap-8">
+        <!-- Dasar -->
+        <div class="flex flex-col gap-4">
+          <h2 class="text-xl font-bold italic text-ink">Detail Dasar Acara</h2>
+          <div><label class="field-label">Judul Acara</label><div class="input-box"><i data-lucide="pen-line" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Personal Branding di LinkedIn" /></div></div>
+          <div><label class="field-label">Deskripsi Singkat</label><div class="input-box"><i data-lucide="align-left" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Pelatihan personal branding untuk fresh graduate" /></div></div>
+          <div class="flex gap-3">
+            <button type="button" class="pill event-mode-pill" style="background:#ffc045" onclick="selectPillGroup(this)">Online</button>
+            <button type="button" class="pill event-mode-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Offline</button>
+            <button type="button" class="pill event-mode-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Hybrid</button>
+          </div>
+          <div>
+            <label class="field-label">Kategori / Tag</label>
+            <div class="input-box flex-wrap" id="tagBox">
+              <span class="pill pill-soft cursor-default">#PojokNgopi <button type="button" class="ml-1" onclick="this.parentElement.remove()"><i data-lucide="x" class="h-3.5 w-3.5"></i></button></span>
+              <span class="pill pill-soft cursor-default">#Softskill <button type="button" class="ml-1" onclick="this.parentElement.remove()"><i data-lucide="x" class="h-3.5 w-3.5"></i></button></span>
+              <input id="tagInput" type="text" placeholder="Tambah tag..." class="!w-32" onkeydown="if(event.key==='Enter'){event.preventDefault();addTag()}" />
+              <button type="button" class="text-primary-strong" onclick="addTag()"><i data-lucide="plus-circle" class="h-5 w-5"></i></button>
+            </div>
+          </div>
+        </div>
+        <!-- Jadwal -->
+        <div class="flex flex-col gap-4">
+          <h2 class="text-xl font-bold italic text-ink">Jadwal &amp; Lokasi</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label class="field-label">Tanggal</label><div class="input-box"><i data-lucide="calendar-days" class="h-[18px] w-[18px]"></i><input type="date" /></div></div>
+            <div><label class="field-label">Waktu</label><div class="input-box"><i data-lucide="clock-3" class="h-[18px] w-[18px]"></i><input type="text" placeholder="--:-- WIB" /></div></div>
+          </div>
+          <div><label class="field-label">Lokasi / Meeting Link</label><div class="input-box"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Zoom link atau Gedung Polban Lantai 3" /></div></div>
+        </div>
+        <!-- Kuota & Foto -->
+        <div class="flex flex-col gap-4">
+          <h2 class="text-xl font-bold italic text-ink">Kuota &amp; Foto Sampul</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label class="field-label">Kuota Peserta</label><div class="input-box"><i data-lucide="users" class="h-[18px] w-[18px]"></i><input type="number" placeholder="Contoh: 50" /></div></div>
+            <div>
+              <label class="field-label">Foto Sampul</label>
+              <div class="dropzone h-[120px]" onclick="document.getElementById('coverInput').click()">
+                <i data-lucide="image" class="h-8 w-8 text-ink-subtle"></i>
+                <span class="text-sm font-medium text-ink-muted">Klik untuk upload foto sampul</span>
+                <input type="file" id="coverInput" accept="image/*" class="hidden" onchange="previewImage(this,'coverPreview')" />
+              </div>
+              <img id="coverPreview" class="mt-2 hidden h-24 w-full rounded-m object-cover" alt="Cover preview" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Publish Acara <i data-lucide="send"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: EVENT DETAIL (FR-007, FR-008) ============ -->
+<section id="page-event-detail" class="proto-page">
+  <div class="relative h-[320px] w-full overflow-hidden bg-[#f4f4f2]">
+    <img src="frontend/public/brand/photo-6.jpg" alt="Event" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+    <div class="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-10 lg:px-10">
+      <div class="flex flex-col gap-3">
+        <span class="role-tag w-fit text-sm">Online</span>
+        <h1 class="max-w-2xl font-display text-4xl font-bold italic leading-tight text-ink">Personal Branding di LinkedIn untuk Fresh Graduate</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+    <div class="flex flex-wrap gap-5 text-sm text-ink">
+      <span class="flex items-center gap-2"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> Sabtu, 19 Desember 2026</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> 15.30 - 17.30 WIB</span>
+      <span class="flex items-center gap-2"><i data-lucide="video" class="h-4 w-4 text-primary-strong"></i> Live melalui Zoom</span>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Tentang Acara</h2>
+          <p class="mt-2 leading-relaxed text-ink-muted">Pelatihan intensif personal branding khusus fresh graduate yang ingin membangun identitas profesional di LinkedIn. Materi mencakup optimasi profil, strategi konten, dan jaringan profesional.</p>
+        </div>
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Pembicara</h2>
+          <div class="mt-4 flex w-fit max-w-[280px] flex-col items-center gap-4">
+            <div class="relative h-[240px] w-[240px]">
+              <div class="h-full w-full overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 10px #ffc045"><img src="frontend/public/brand/speaker-b-bw.jpg" alt="Pembicara" class="h-full w-full object-cover grayscale" /></div>
+              <span class="role-tag absolute -bottom-2 -left-6 text-sm">Narasumber</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 text-center">
+              <p class="text-[22px] font-bold italic text-ink">Kang Habiburrohman</p>
+              <p class="text-lg font-semibold italic text-primary">Professional HR &amp; Personal Branding Coach</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card h-fit p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold italic text-ink">Daftar Peserta</h2>
+          <span class="text-sm text-ink-muted">42 kursi tersisa</span>
+        </div>
+        <form onsubmit="event.preventDefault();alert('Pendaftaran berhasil (prototype)');gotoPage('event-detail-member')" class="mt-4 flex flex-col gap-4">
+          <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Hafsah Tisnasari" /></div></div>
+          <div><label class="field-label">Email</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" placeholder="nama@polban.ac.id" /></div></div>
+          <div><label class="field-label">Nomor WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" placeholder="Contoh: 08123456789" /></div></div>
+          <div><label class="field-label">Kampus</label><div class="input-box"><i data-lucide="building-2" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Politeknik Negeri Bandung" /></div></div>
+          <div><label class="field-label">Jurusan</label><div class="input-box"><i data-lucide="book-open" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: D3 Teknik Informatika" /></div></div>
+          <div><label class="field-label">Instagram</label><div class="input-box"><i data-lucide="instagram" class="h-[18px] w-[18px]"></i><input type="text" placeholder="@username" /></div></div>
+          <div><label class="field-label">Tahun Angkatan</label><div class="input-box"><i data-lucide="graduation-cap" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: 2024" /></div></div>
+          <div><label class="field-label">Jenis Kelamin</label><div class="input-box"><i data-lucide="user-check" class="h-[18px] w-[18px]"></i><select><option>Pilih jenis kelamin</option><option>Laki-laki</option><option>Perempuan</option></select><i data-lucide="chevron-down" class="h-4 w-4"></i></div></div>
+          <div><label class="field-label">Domisili</label><div class="input-box"><i data-lucide="home" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Bandung" /></div></div>
+          <button type="submit" class="btn btn-dark btn-lg btn-block">Daftar Sekarang <i data-lucide="arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: EVENT DETAIL â€” MEMBER ============ -->
+<section id="page-event-detail-member" class="proto-page">
+  <div class="relative h-[320px] w-full overflow-hidden bg-[#f4f4f2]">
+    <img src="frontend/public/brand/photo-6.jpg" alt="Event" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+    <div class="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-10 lg:px-10">
+      <div class="flex flex-col gap-3">
+        <span class="role-tag w-fit text-sm">Online</span>
+        <h1 class="max-w-2xl font-display text-4xl font-bold italic leading-tight text-ink">Personal Branding di LinkedIn untuk Fresh Graduate</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+    <div class="flex flex-wrap gap-5 text-sm text-ink">
+      <span class="flex items-center gap-2"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> Sabtu, 19 Desember 2026</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> 15.30 - 17.30 WIB</span>
+      <span class="flex items-center gap-2"><i data-lucide="video" class="h-4 w-4 text-primary-strong"></i> Live melalui Zoom</span>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Tentang Acara</h2>
+          <p class="mt-2 leading-relaxed text-ink-muted">Pelatihan intensif personal branding khusus fresh graduate yang ingin membangun identitas profesional di LinkedIn. Materi mencakup optimasi profil, strategi konten, dan jaringan profesional.</p>
+        </div>
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Pembicara</h2>
+          <div class="mt-4 flex w-fit max-w-[280px] flex-col items-center gap-4">
+            <div class="relative h-[240px] w-[240px]">
+              <div class="h-full w-full overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 10px #ffc045"><img src="frontend/public/brand/speaker-b-bw.jpg" alt="Pembicara" class="h-full w-full object-cover grayscale" /></div>
+              <span class="role-tag absolute -bottom-2 -left-6 text-sm">Narasumber</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 text-center">
+              <p class="text-[22px] font-bold italic text-ink">Kang Habiburrohman</p>
+              <p class="text-lg font-semibold italic text-primary">Professional HR &amp; Personal Branding Coach</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card h-fit p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold italic text-ink">Daftar Peserta</h2>
+          <span class="text-sm text-ink-muted">42 kursi tersisa</span>
+        </div>
+        <div class="mt-4 flex items-start gap-3 rounded-m bg-success-soft p-4">
+          <i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-success"></i>
+          <div>
+            <p class="text-sm font-bold text-ink">Data profil siap digunakan</p>
+            <p class="mt-0.5 text-sm text-ink-muted">Pendaftaran akan menggunakan data dari profil Anda.</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-col gap-2 text-sm">
+          <div class="flex justify-between"><span class="text-ink-subtle">Nama</span><span class="font-semibold text-ink">Hafsah Tisnasari</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Email</span><span class="font-semibold text-ink">hafsah@polban.ac.id</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">WhatsApp</span><span class="font-semibold text-ink">0812-3456-7890</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Kampus</span><span class="font-semibold text-ink">Politeknik Negeri Bandung</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Tier</span><span class="badge" style="background:#ffc045;color:#1a1a1a">Premium</span></div>
+        </div>
+        <button class="btn btn-dark btn-lg btn-block mt-5" onclick="alert('Pendaftaran berhasil (prototype)')">Daftar Sekarang <i data-lucide="arrow-right"></i></button>
+        <p class="mt-3 text-center text-xs text-ink-muted">Butuh perubahan data? <a href="#" class="font-semibold italic text-primary-strong hover:underline" onclick="gotoPage('dashboard-member');return false">Edit profil</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: MEMBER MANAGEMENT (FR-005) ============ -->
+<section id="page-member-management" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">KELOLA ANGGOTA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Manajemen Anggota</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Kelola data anggota komunitas, tingkatkan tier, atau suspend akun yang melanggar ketentuan.</p>
+
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="w-full max-w-[320px]">
+        <label class="field-label" for="memberSearch">Cari anggota</label>
+        <div class="input-box"><i data-lucide="search" class="h-4 w-4"></i><input id="memberSearch" type="text" placeholder="Ketik nama atau email..." oninput="filterMembers()" /></div>
+      </div>
+      <div class="flex gap-3">
+        <button class="pill member-filter-pill" style="background:#ffc045" onclick="filterTier(this,'all')">Semua</button>
+        <button class="pill member-filter-pill" style="background:#8e8b84" onclick="filterTier(this,'Premium')">Premium</button>
+        <button class="pill member-filter-pill" style="background:#8e8b84" onclick="filterTier(this,'Free')">Free</button>
+        <button class="btn btn-dark btn-sm" onclick="alert('Tambah anggota â€” prototype')"><i data-lucide="plus"></i> Tambah Anggota</button>
+      </div>
+    </div>
+
+    <div class="card mt-6 overflow-hidden">
+      <div class="grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 border-b border-borderc bg-[#f4f4f2] px-5 py-3.5 text-[13px] font-bold text-ink-subtle">
+        <span>Nama</span><span>Email</span><span>Tier</span><span>Status</span><span class="text-right">Aksi</span>
+      </div>
+      <div id="memberRows">
+        <div class="member-row grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 border-b border-borderc px-5 py-4" data-tier="Premium" data-name="Hafsah Tisnasari hafsah@polban.ac.id">
+          <div class="flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-lg font-extrabold italic text-primary-strong">H</span><div><p class="font-bold italic text-ink">Hafsah Tisnasari</p><p class="text-xs text-ink-subtle">Mahasiswa</p></div></div>
+          <span class="text-sm text-ink-muted">hafsah@polban.ac.id</span>
+          <span><span class="badge" style="background:#ffc045;color:#1a1a1a">Premium</span></span>
+          <span><span class="badge" style="background:#2e8b57">Aktif</span></span>
+          <div class="flex justify-end gap-2">
+            <button class="btn btn-outline btn-sm" onclick="alert('Edit anggota â€” prototype')"><i data-lucide="edit-2"></i> Edit</button>
+            <button class="btn btn-sm" style="background:#d64532;color:#fff" onclick="toggleMemberStatus(this)">Nonaktifkan</button>
+          </div>
+        </div>
+        <div class="member-row grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 border-b border-borderc px-5 py-4" data-tier="Free" data-name="Bambang Pamungkas bambang@polban.ac.id">
+          <div class="flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-lg font-extrabold italic text-primary-strong">B</span><div><p class="font-bold italic text-ink">Bambang Pamungkas</p><p class="text-xs text-ink-subtle">Mahasiswa</p></div></div>
+          <span class="text-sm text-ink-muted">bambang@polban.ac.id</span>
+          <span><span class="badge" style="background:#8e8b84">Free</span></span>
+          <span><span class="badge member-status" style="background:#d64532">Suspended</span></span>
+          <div class="flex justify-end gap-2">
+            <button class="btn btn-outline btn-sm" onclick="alert('Edit anggota â€” prototype')"><i data-lucide="edit-2"></i> Edit</button>
+            <button class="btn btn-sm" style="background:#2e8b57;color:#fff" onclick="toggleMemberStatus(this)">Aktifkan</button>
+          </div>
+        </div>
+        <div class="member-row grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 border-b border-borderc px-5 py-4" data-tier="Free" data-name="Siti Rahayu siti@polban.ac.id">
+          <div class="flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-lg font-extrabold italic text-primary-strong">S</span><div><p class="font-bold italic text-ink">Siti Rahayu</p><p class="text-xs text-ink-subtle">Alumni</p></div></div>
+          <span class="text-sm text-ink-muted">siti@polban.ac.id</span>
+          <span><span class="badge" style="background:#8e8b84">Free</span></span>
+          <span><span class="badge" style="background:#2f6fd6">Pending</span></span>
+          <div class="flex justify-end gap-2">
+            <button class="btn btn-outline btn-sm" onclick="alert('Edit anggota â€” prototype')"><i data-lucide="edit-2"></i> Edit</button>
+            <button class="btn btn-sm" style="background:#2f6fd6;color:#fff" onclick="alert('Verifikasi anggota â€” prototype')">Verifikasi</button>
+          </div>
+        </div>
+        <div class="member-row grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 border-b border-borderc px-5 py-4" data-tier="Premium" data-name="Dedi Setiadi dedi@polban.ac.id">
+          <div class="flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-lg font-extrabold italic text-primary-strong">D</span><div><p class="font-bold italic text-ink">Dedi Setiadi</p><p class="text-xs text-ink-subtle">Mahasiswa</p></div></div>
+          <span class="text-sm text-ink-muted">dedi@polban.ac.id</span>
+          <span><span class="badge" style="background:#ffc045;color:#1a1a1a">Premium</span></span>
+          <span><span class="badge member-status" style="background:#2e8b57">Aktif</span></span>
+          <div class="flex justify-end gap-2">
+            <button class="btn btn-outline btn-sm" onclick="alert('Edit anggota â€” prototype')"><i data-lucide="edit-2"></i> Edit</button>
+            <button class="btn btn-sm" style="background:#d64532;color:#fff" onclick="toggleMemberStatus(this)">Nonaktifkan</button>
+          </div>
+        </div>
+        <div class="member-row grid grid-cols-[2fr_2fr_1fr_1fr_1.4fr] items-center gap-4 px-5 py-4" data-tier="Free" data-name="Lina Marlina lina@polban.ac.id">
+          <div class="flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-lg font-extrabold italic text-primary-strong">L</span><div><p class="font-bold italic text-ink">Lina Marlina</p><p class="text-xs text-ink-subtle">Alumni</p></div></div>
+          <span class="text-sm text-ink-muted">lina@polban.ac.id</span>
+          <span><span class="badge" style="background:#8e8b84">Free</span></span>
+          <span><span class="badge member-status" style="background:#2e8b57">Aktif</span></span>
+          <div class="flex justify-end gap-2">
+            <button class="btn btn-outline btn-sm" onclick="alert('Edit anggota â€” prototype')"><i data-lucide="edit-2"></i> Edit</button>
+            <button class="btn btn-sm" style="background:#d64532;color:#fff" onclick="toggleMemberStatus(this)">Nonaktifkan</button>
+          </div>
+        </div>
+      </div>
+      <p id="memberEmpty" class="hidden px-5 py-8 text-center text-sm text-ink-muted">Tidak ada anggota yang cocok dengan pencarian.</p>
+    </div>
+  </div>
+</section>
+<!-- ============ PAGE: LMS CATALOG (FR-011) ============ -->
+<section id="page-lms-catalog" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">PERPUSTAKAAN KURSUS</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Katalog LMS</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Jelajahi berbagai kursus dan modul pembelajaran yang tersedia untuk anggota Diploma Corner.</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <button class="pill lms-cat-pill" style="background:#ffc045" onclick="filterCourses(this,'all')">Semua</button>
+      <button class="pill lms-cat-pill" style="background:#8e8b84" onclick="filterCourses(this,'Softskill')">Softskill</button>
+      <button class="pill lms-cat-pill" style="background:#8e8b84" onclick="filterCourses(this,'Hardskill')">Hardskill</button>
+      <button class="pill lms-cat-pill" style="background:#8e8b84" onclick="filterCourses(this,'Sertifikasi')">Sertifikasi</button>
+      <div class="flex-1"></div>
+      <button class="btn btn-dark btn-sm" onclick="gotoPage('lms-detail')"><i data-lucide="plus"></i> Tambah Kursus</button>
+    </div>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <article class="course-card" data-cat="Softskill">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 2</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/speaker-b-bw.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Personal Branding di LinkedIn</h3>
+            <p class="text-sm text-ink-muted">Khusus fresh graduate yang ingin membangun identitas profesional</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 4 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 12 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 50 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-detail')">Lihat Detail <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="course-card" data-cat="Softskill">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 1</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-4.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Public Speaking untuk Mahasiswa</h3>
+            <p class="text-sm text-ink-muted">Teknik berbicara di depan umum dengan percaya diri</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 3 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 9 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 40 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-detail')">Lihat Detail <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="course-card" data-cat="Hardskill">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 3</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-9.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Dasar Pemrograman Web</h3>
+            <p class="text-sm text-ink-muted">Belajar HTML, CSS, dan JavaScript dari nol untuk pemula</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 6 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 20 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 80 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-detail')">Lihat Detail <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="course-card" data-cat="Sertifikasi">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 4</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-8.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Persiapan Kerja &amp; Sertifikasi</h3>
+            <p class="text-sm text-ink-muted">Paket lengkap kesiapan kerja termasuk ujian sertifikasi internal</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 5 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 15 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 65 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-test')">Ikuti Ujian <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="course-card" data-cat="Hardskill">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 5</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-13.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Desain UI/UX dengan Figma</h3>
+            <p class="text-sm text-ink-muted">Pelajari dasar desain antarmuka dan prototipe dengan Figma</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 4 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 14 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 45 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-detail')">Lihat Detail <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="course-card" data-cat="Softskill">
+        <div class="card-yellow flex flex-col">
+          <div class="relative h-[160px] bg-[#f4f4f2]">
+            <div class="absolute left-6 top-6"><span class="text-xl font-extrabold italic"><span class="text-ink">#Pojok</span><span class="text-primary">Ngopi</span></span><p class="text-xs font-semibold italic text-ink-muted">Eps. 6</p></div>
+            <div class="absolute bottom-[14px] right-6 h-[72px] w-[72px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-3.jpg" class="h-full w-full object-cover" alt="Course" /></div>
+          </div>
+          <div class="flex flex-col gap-2 border-t-2 border-primary-soft px-6 pb-5 pt-4">
+            <h3 class="text-lg font-bold italic leading-snug text-ink">Manajemen Waktu &amp; Produktivitas</h3>
+            <p class="text-sm text-ink-muted">Strategi mengelola waktu sebagai mahasiswa aktif</p>
+            <div class="mt-1 flex flex-wrap gap-4 text-xs font-semibold text-ink-subtle">
+              <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-3.5 w-3.5 text-primary-strong"></i> 3 minggu</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 8 jam</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="users" class="h-3.5 w-3.5 text-primary-strong"></i> 55 peserta</span>
+            </div>
+            <button class="btn btn-dark btn-sm mt-2 w-fit" onclick="gotoPage('lms-detail')">Lihat Detail <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p id="courseEmpty" class="hidden py-8 text-center text-sm text-ink-muted">Tidak ada kursus pada kategori ini.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE: LMS COURSE DETAIL (FR-012) ============ -->
+<section id="page-lms-detail" class="proto-page">
+  <div class="relative h-[300px] w-full overflow-hidden bg-[#f4f4f2]">
+    <img src="frontend/public/brand/photo-6.jpg" alt="Course" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+    <div class="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-10 lg:px-10">
+      <div class="flex flex-col gap-3">
+        <span class="role-tag w-fit text-sm">Softskill</span>
+        <h1 class="max-w-2xl font-display text-4xl font-bold italic leading-tight text-ink">Personal Branding di LinkedIn untuk Fresh Graduate</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+    <div class="flex flex-wrap gap-5 text-sm text-ink">
+      <span class="flex items-center gap-2"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> 4 minggu</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> 12 jam materi</span>
+      <span class="flex items-center gap-2"><i data-lucide="award" class="h-4 w-4 text-primary-strong"></i> Sertifikat tersedia</span>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Deskripsi Kursus</h2>
+          <p class="mt-2 leading-relaxed text-ink-muted">Kursus ini dirancang khusus untuk fresh graduate yang ingin membangun personal branding yang kuat di LinkedIn. Materi mencakup optimasi profil, strategi konten, networking profesional, dan cara menarik perhatian recruiter.</p>
+        </div>
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Materi Pembelajaran</h2>
+          <div class="mt-3 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3 rounded-m bg-primary-soft px-4 py-3"><span class="font-display text-lg font-bold text-primary-strong">01</span><span class="font-bold text-ink">Pengantar Personal Branding</span><span class="ml-auto text-xs text-ink-subtle">4 video Â· 45 menit</span></div>
+            <div class="flex items-center gap-3 rounded-m border border-borderc bg-white px-4 py-3"><span class="font-display text-lg font-bold text-ink-muted">02</span><span class="font-bold text-ink">Optimasi Profil LinkedIn</span><span class="ml-auto text-xs text-ink-subtle">5 video Â· 60 menit</span></div>
+            <div class="flex items-center gap-3 rounded-m bg-primary-soft px-4 py-3"><span class="font-display text-lg font-bold text-primary-strong">03</span><span class="font-bold text-ink">Strategi Konten dan Networking</span><span class="ml-auto text-xs text-ink-subtle">4 video Â· 50 menit</span></div>
+            <div class="flex items-center gap-3 rounded-m border border-borderc bg-white px-4 py-3"><span class="font-display text-lg font-bold text-ink-muted">04</span><span class="font-bold text-ink">Ujian Akhir</span><span class="ml-auto text-xs text-ink-subtle">20 soal Â· 30 menit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card h-fit p-6">
+        <h2 class="text-base font-bold italic text-ink">Ikuti Kursus Ini</h2>
+        <div class="mt-3 flex flex-col gap-2 text-sm">
+          <div class="flex justify-between"><span class="text-ink-subtle">Durasi</span><span class="font-semibold">4 minggu</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Total materi</span><span class="font-semibold">13 video</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Level</span><span class="font-semibold">Pemula</span></div>
+          <div class="flex justify-between"><span class="text-ink-subtle">Harga</span><span class="font-bold text-primary-strong">Gratis</span></div>
+        </div>
+        <form onsubmit="event.preventDefault();gotoPage('lms-learning')" class="mt-4 flex flex-col gap-4">
+          <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Hafsah Tisnasari" /></div></div>
+          <div><label class="field-label">Email Kampus</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" placeholder="nama@polban.ac.id" /></div></div>
+          <div><label class="field-label">Nomor WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" placeholder="Contoh: 08123456789" /></div></div>
+          <label class="flex items-center gap-2.5 text-[13px] text-ink">
+            <span class="checkbox" onclick="this.classList.toggle('checked');this.querySelector('svg')?.remove()"><i data-lucide="check" class="h-3.5 w-3.5"></i></span>
+            Saya setuju dengan syarat dan ketentuan kursus
+          </label>
+          <button type="submit" class="btn btn-dark btn-lg btn-block">Mulai Belajar <i data-lucide="play"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: LMS LEARNING (FR-014) ============ -->
+<section id="page-lms-learning" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">KELAS PEMBELAJARAN</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Ruang Belajar</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Akses materi pembelajaran, tonton video, dan kerjakan tugas untuk kursus yang diikuti.</p>
+
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold text-ink-subtle">Kemajuan Belajar</p>
+        <p class="font-display text-2xl font-bold italic text-ink">65%</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="markModuleDone(this)"><i data-lucide="check-circle-2"></i> Tandai Selesai</button>
+    </div>
+    <div class="progress-track mt-3"><div class="progress-fill" style="width:65%"></div></div>
+
+    <div class="mt-8 flex flex-col gap-4">
+      <!-- Module 1 -->
+      <div class="card p-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">1</span>
+          <h3 class="font-bold italic text-ink">Pengantar Personal Branding</h3>
+          <span class="ml-auto text-xs font-semibold text-success">Selesai</span>
+        </div>
+        <div class="mt-3 flex flex-col gap-2">
+          <button class="flex items-center gap-3 rounded-m bg-[#f4f4f2] px-4 py-2.5 text-left text-sm hover:bg-primary-soft" onclick="playLesson(this,'Apa Itu Personal Branding?')"><i data-lucide="play-circle" class="h-4 w-4 text-primary-strong"></i> Video: Apa Itu Personal Branding? <span class="ml-auto text-xs font-semibold text-ink-subtle">12:30</span></button>
+          <button class="flex items-center gap-3 rounded-m border border-borderc px-4 py-2.5 text-left text-sm hover:bg-primary-soft" onclick="playLesson(this,'Panduan Optimasi Profil')"><i data-lucide="file-text" class="h-4 w-4 text-ink-subtle"></i> Baca: Panduan Optimasi Profil <span class="ml-auto text-xs font-semibold text-ink-subtle">10 menit</span></button>
+        </div>
+      </div>
+      <!-- Module 2 -->
+      <div class="card p-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink-muted text-xs font-bold text-white">2</span>
+          <h3 class="font-bold italic text-ink">Optimasi Profil LinkedIn</h3>
+          <span class="ml-auto text-xs font-semibold text-ink-muted">Belum dimulai</span>
+        </div>
+        <div class="mt-3 flex flex-col gap-2">
+          <button class="flex items-center gap-3 rounded-m bg-[#f4f4f2] px-4 py-2.5 text-left text-sm hover:bg-primary-soft" onclick="playLesson(this,'Membuat Headline yang Menarik')"><i data-lucide="play-circle" class="h-4 w-4 text-primary-strong"></i> Video: Membuat Headline yang Menarik <span class="ml-auto text-xs font-semibold text-ink-subtle">15:45</span></button>
+          <button class="flex items-center gap-3 rounded-m border border-borderc px-4 py-2.5 text-left text-sm hover:bg-primary-soft" onclick="playLesson(this,'Foto Profil yang Profesional')"><i data-lucide="file-text" class="h-4 w-4 text-ink-subtle"></i> Baca: Foto Profil yang Profesional <span class="ml-auto text-xs font-semibold text-ink-subtle">8 menit</span></button>
+        </div>
+      </div>
+      <!-- Module 3 -->
+      <div class="card p-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink-muted text-xs font-bold text-white">3</span>
+          <h3 class="font-bold italic text-ink">Strategi Konten dan Networking</h3>
+          <span class="ml-auto text-xs font-semibold text-ink-muted">Belum dimulai</span>
+        </div>
+        <div class="mt-3 flex flex-col gap-2">
+          <button class="flex items-center gap-3 rounded-m border border-borderc px-4 py-2.5 text-left text-sm hover:bg-primary-soft" onclick="playLesson(this,'Jenis Konten yang Menarik')"><i data-lucide="play-circle" class="h-4 w-4 text-ink-subtle"></i> Video: Jenis Konten yang Menarik <span class="ml-auto text-xs font-semibold text-ink-subtle">18:20</span></button>
+        </div>
+      </div>
+      <!-- Test module -->
+      <div class="card p-5" style="border-color:#ffc045;border-width:2px">
+        <div class="flex items-center gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-danger text-white"><i data-lucide="file-question" class="h-3.5 w-3.5"></i></span>
+          <h3 class="font-bold italic text-ink">Ujian Akhir â€” Persiapan Kerja</h3>
+          <span class="ml-auto text-xs font-semibold text-danger">20 soal Â· 30 menit</span>
+        </div>
+        <div class="mt-3 flex flex-col gap-2">
+          <button class="flex items-center gap-3 rounded-m bg-danger-soft px-4 py-2.5 text-left text-sm hover:bg-[#fbe6e2]" onclick="gotoPage('lms-test')"><i data-lucide="play-circle" class="h-4 w-4 text-danger"></i> Mulai Ujian Persiapan Kerja <span class="ml-auto text-xs font-semibold text-danger">Lulus untuk sertifikat</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: LMS PROGRESS (FR-015) ============ -->
+<section id="page-lms-progress" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">KEMAJUAN PEMBELAJARAN</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Progress Belajar</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Pantau perkembangan pembelajaran, sertifikat yang diperoleh, dan riwayat kursus yang telah diselesaikan.</p>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-3">
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Kursus Diikuti</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-ink">3</p>
+      </div>
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Selesai</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-success">1</p>
+      </div>
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Sertifikat</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-primary-strong">1</p>
+      </div>
+    </div>
+
+    <h2 class="mt-10 text-base font-bold italic text-ink">Riwayat Kursus</h2>
+    <div class="mt-4 flex flex-col gap-3">
+      <div class="card flex flex-wrap items-center gap-4 p-5">
+        <div class="flex h-[60px] w-[60px] items-center justify-center rounded-m bg-[#f4f4f2]"><i data-lucide="play-circle" class="h-6 w-6 text-primary-strong"></i></div>
+        <div>
+          <p class="font-bold italic text-ink">Personal Branding di LinkedIn</p>
+          <p class="text-[13px] text-ink-muted">Selesai: 15 Desember 2026</p>
+        </div>
+        <span class="ml-auto text-[13px] font-bold text-success">Lulus</span>
+        <button class="btn btn-outline btn-sm" onclick="alert('Sertifikat diunduh (prototype)')"><i data-lucide="download"></i> Unduh Sertifikat</button>
+      </div>
+      <div class="card flex flex-wrap items-center gap-4 p-5">
+        <div class="flex h-[60px] w-[60px] items-center justify-center rounded-m bg-[#f4f4f2]"><i data-lucide="mic" class="h-6 w-6 text-primary-strong"></i></div>
+        <div>
+          <p class="font-bold italic text-ink">Public Speaking untuk Mahasiswa</p>
+          <p class="text-[13px] text-ink-muted">Didaftarkan: 10 Desember 2026</p>
+        </div>
+        <span class="ml-auto text-[13px] font-bold text-ink-muted">Berlangsung</span>
+        <button class="btn btn-dark btn-sm" onclick="gotoPage('lms-learning')"><i data-lucide="play"></i> Lanjutkan</button>
+      </div>
+      <div class="card flex flex-wrap items-center gap-4 p-5">
+        <div class="flex h-[60px] w-[60px] items-center justify-center rounded-m bg-[#f4f4f2]"><i data-lucide="award" class="h-6 w-6 text-danger"></i></div>
+        <div>
+          <p class="font-bold italic text-ink">Ujian Persiapan Kerja</p>
+          <p class="text-[13px] text-ink-muted">Sertifikasi internal Diploma Corner</p>
+        </div>
+        <span class="ml-auto text-[13px] font-bold text-danger">Belum diikuti</span>
+        <button class="btn btn-sm" style="background:#d64532;color:#fff" onclick="gotoPage('lms-test')"><i data-lucide="file-question"></i> Ikuti Ujian</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: LMS TEST PERSIAPAN KERJA ============ -->
+<section id="page-lms-test" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">UJIAN PERSIAPAN KERJA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">LMS Test Persiapan Kerja</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Ujian untuk mengukur kesiapan Anda dalam menghadapi dunia kerja. Luluskan ujian ini untuk mendapatkan sertifikat Persiapan Kerja.</p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div class="flex flex-col gap-5">
+        <!-- Info -->
+        <div class="rounded-l bg-[#f4f4f2] p-6">
+          <div class="flex flex-wrap gap-5 text-sm font-semibold text-ink">
+            <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> 30 menit</span>
+            <span class="flex items-center gap-2"><i data-lucide="list-checks" class="h-4 w-4 text-primary-strong"></i> 20 soal</span>
+            <span class="flex items-center gap-2"><i data-lucide="award" class="h-4 w-4 text-primary-strong"></i> Sertifikat tersedia</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">Ujian ini mencakup materi tentang membuat CV, wawancara kerja, personal branding, dan strategi pencarian lowongan. Pastikan Anda telah mempelajari semua modul terkait sebelum memulai ujian.</p>
+        </div>
+
+        <!-- Timer -->
+        <div class="flex flex-col items-center gap-1 rounded-m bg-danger-soft px-5 py-4">
+          <span class="text-xs font-bold tracking-widest text-danger">WAKTU TERSISA</span>
+          <span id="testTimer" class="font-display text-2xl font-bold italic text-danger">29:58</span>
+        </div>
+
+        <!-- Question -->
+        <div class="card p-6">
+          <div class="flex items-center justify-between">
+            <span id="testQLabel" class="text-sm font-bold italic text-primary-strong">Soal 1 dari 20</span>
+            <button id="testFlagBtn" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#f4f4f2] hover:bg-danger-soft" onclick="toggleFlag()" title="Tandai ragu-ragu">
+              <i data-lucide="flag" class="h-4 w-4 text-ink-subtle"></i>
+            </button>
+          </div>
+          <p id="testQText" class="mt-4 text-base font-bold italic leading-relaxed text-ink">Apa elemen paling penting dalam sebuah CV yang menarik perhatian HRD?</p>
+          <div id="testQOptions" class="mt-5 flex flex-col gap-2.5"></div>
+        </div>
+
+        <!-- Nav -->
+        <div class="flex items-center gap-3">
+          <button class="btn btn-outline btn-lg flex-1" onclick="testPrev()"><i data-lucide="chevron-left"></i> Sebelumnya</button>
+          <button class="btn btn-dark btn-lg flex-1" onclick="testNext()">Selanjutnya <i data-lucide="chevron-right"></i></button>
+        </div>
+
+        <button class="btn btn-lg btn-block" style="background:#d64532;color:#fff" onclick="submitTest()">Selesai dan Kumpulkan <i data-lucide="check"></i></button>
+        <p class="flex items-start gap-2 text-[13px] text-ink-muted">
+          <i data-lucide="alert-triangle" class="mt-0.5 h-4 w-4 shrink-0 text-danger"></i>
+          Pastikan semua soal telah dijawab sebelum mengumpulkan. Ujian tidak dapat diulang setelah diselesaikan.
+        </p>
+      </div>
+
+      <!-- Question navigator -->
+      <div class="h-fit">
+        <div class="card p-5">
+          <h3 class="text-sm font-bold italic text-ink">Daftar Soal</h3>
+          <p id="testNavInfo" class="mt-0.5 text-xs text-ink-subtle">1 dari 20 soal</p>
+          <div id="testNavGrid" class="mt-4 grid grid-cols-5 gap-2"></div>
+          <div class="mt-4 flex flex-col gap-2 text-xs text-ink-muted">
+            <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded bg-ink"></span> Soal aktif</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded bg-primary"></span> Sudah dijawab</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded border border-borderc bg-white"></span> Belum dijawab</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full bg-danger"></span> Ditandai ragu-ragu</span>
+          </div>
+          <div class="mt-4 border-t border-borderc pt-4">
+            <p class="text-xs text-ink-subtle">Nilai kelulusan minimal: <span class="font-bold text-ink">70</span></p>
+            <p class="mt-1 text-xs text-ink-subtle">Peserta yang lulus akan menerima <span class="font-bold text-ink">Sertifikat Persiapan Kerja</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: CV BUILDER (FR-016) ============ -->
+<section id="page-cv-builder" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">BUAT CV ANDA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">CV Builder</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Buat dan sesuaikan CV profesional Anda dengan mudah. Hasil akhir dapat diunduh dalam format PDF.</p>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <!-- Preview -->
+      <div>
+        <div class="card overflow-hidden" style="min-height:640px">
+          <div class="bg-primary px-10 py-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="cvPrevName" class="font-display text-[28px] font-bold italic text-white">Hafsah Tisnasari</h2>
+                <p id="cvPrevTitle" class="mt-1 text-[15px] font-medium text-primary-soft">Mahasiswa Teknik Informatika | Fresh Graduate</p>
+                <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-white">
+                  <span class="flex items-center gap-1.5"><i data-lucide="mail" class="h-3.5 w-3.5"></i><span id="cvPrevEmail">hafsah@polban.ac.id</span></span>
+                  <span class="flex items-center gap-1.5"><i data-lucide="phone" class="h-3.5 w-3.5"></i><span id="cvPrevPhone">08123456789</span></span>
+                  <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5"></i><span id="cvPrevLoc">Bandung, Jawa Barat</span></span>
+                </div>
+              </div>
+              <img id="cvPrevPhoto" src="frontend/public/brand/speaker-b-bw.jpg" alt="Foto CV" class="h-20 w-20 shrink-0 rounded-full object-cover grayscale ring-4 ring-white/60" />
+            </div>
+            <p id="cvPrevBio" class="mt-4 text-sm leading-relaxed text-white/90">Lulusan Teknik Informatika Politeknik Negeri Bandung dengan pengalaman magang sebagai Backend Developer. Terampil dalam JavaScript, React, dan Node.js.</p>
+          </div>
+          <div class="flex flex-col gap-6 px-10 py-8">
+            <div>
+              <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="graduation-cap" class="h-4 w-4 text-primary-strong"></i> Pendidikan</h3>
+              <div class="mt-2 rounded-m bg-[#f4f4f2] p-4">
+                <p class="text-sm font-bold text-ink">Politeknik Negeri Bandung</p>
+                <p class="text-[13px] font-semibold text-primary">Diploma III - Teknik Informatika</p>
+                <p class="text-xs text-ink-muted">2021 - 2024</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="briefcase" class="h-4 w-4 text-primary-strong"></i> Pengalaman</h3>
+              <div class="mt-2 rounded-m bg-[#f4f4f2] p-4">
+                <p class="text-sm font-bold text-ink">Magang Backend Developer</p>
+                <p class="text-[13px] font-semibold text-primary">PT Teknologi Nusantara</p>
+                <p class="text-xs text-ink-muted">2023 - 2024</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="zap" class="h-4 w-4 text-primary-strong"></i> Keahlian</h3>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <span class="badge" style="background:#8e8b84">JavaScript</span>
+                <span class="badge" style="background:#8e8b84">React</span>
+                <span class="badge" style="background:#8e8b84">Node.js</span>
+                <span class="badge" style="background:#8e8b84">PostgreSQL</span>
+                <span class="badge" style="background:#8e8b84">Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editor -->
+      <div class="card h-fit p-8">
+        <form class="flex flex-col gap-4" onsubmit="event.preventDefault();gotoPage('cv-preview')">
+          <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" value="Hafsah Tisnasari" oninput="syncCv('cvPrevName',this.value)" /></div></div>
+          <div><label class="field-label">Judul Pekerjaan</label><div class="input-box"><i data-lucide="briefcase" class="h-[18px] w-[18px]"></i><input type="text" value="Mahasiswa Teknik Informatika" oninput="syncCv('cvPrevTitle',this.value)" /></div></div>
+          <div><label class="field-label">Email</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" value="hafsah@polban.ac.id" oninput="syncCv('cvPrevEmail',this.value)" /></div></div>
+          <div><label class="field-label">Nomor WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" value="08123456789" oninput="syncCv('cvPrevPhone',this.value)" /></div></div>
+          <div><label class="field-label">Domisili</label><div class="input-box"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i><input type="text" value="Bandung, Jawa Barat" oninput="syncCv('cvPrevLoc',this.value)" /></div></div>
+          <div>
+            <label class="field-label">Ringkasan Diri</label>
+            <div class="input-box items-start rounded-[20px]"><i data-lucide="align-left" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="3" oninput="syncCv('cvPrevBio',this.value)">Lulusan Teknik Informatika Politeknik Negeri Bandung dengan pengalaman magang sebagai Backend Developer. Terampil dalam JavaScript, React, dan Node.js.</textarea></div>
+          </div>
+          <div>
+            <label class="field-label">Pas Foto</label>
+            <div class="dropzone h-[110px]" onclick="document.getElementById('cvPhotoInput').click()">
+              <i data-lucide="image" class="h-7 w-7 text-ink-subtle"></i>
+              <span class="text-sm font-medium text-ink-muted">Upload pas foto <span class="text-xs text-ink-subtle">(PNG/JPG)</span></span>
+              <input type="file" id="cvPhotoInput" accept="image/*" class="hidden" onchange="previewImage(this,'cvPrevPhoto')" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-dark btn-lg btn-block">Simpan Perubahan <i data-lucide="save"></i></button>
+        </form>
+        <div class="mt-4 flex gap-3">
+          <button class="btn btn-outline btn-sm flex-1" onclick="alert('Kembalikan â€” prototype')"><i data-lucide="undo-2"></i> Kembalikan</button>
+          <button class="btn btn-outline btn-sm flex-1" onclick="alert('Ulangi â€” prototype')"><i data-lucide="redo-2"></i> Ulangi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: CV PREVIEW (FR-017) ============ -->
+<section id="page-cv-preview" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">PRATINJAU CV</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Pratinjau CV</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Periksa tampilan CV Anda sebelum diunduh. Pastikan semua informasi sudah benar dan lengkap.</p>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <div class="card overflow-hidden" style="box-shadow:0 12px 32px rgba(0,0,0,.15)">
+        <div class="bg-primary px-10 py-8">
+          <h2 class="font-display text-[28px] font-bold italic text-white">Hafsah Tisnasari</h2>
+          <p class="mt-1 text-[15px] font-medium text-primary-soft">Mahasiswa Teknik Informatika | Fresh Graduate</p>
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-white">
+            <span class="flex items-center gap-1.5"><i data-lucide="mail" class="h-3.5 w-3.5"></i> hafsah@polban.ac.id</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="phone" class="h-3.5 w-3.5"></i> 08123456789</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-6 px-10 py-8">
+          <div>
+            <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="graduation-cap" class="h-4 w-4 text-primary-strong"></i> Pendidikan</h3>
+            <div class="mt-2 rounded-m bg-[#f4f4f2] p-4">
+              <p class="text-sm font-bold text-ink">Politeknik Negeri Bandung</p>
+              <p class="text-[13px] font-semibold text-primary">Diploma III - Teknik Informatika</p>
+              <p class="text-xs text-ink-muted">2021 - 2024</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="briefcase" class="h-4 w-4 text-primary-strong"></i> Pengalaman</h3>
+            <div class="mt-2 rounded-m bg-[#f4f4f2] p-4">
+              <p class="text-sm font-bold text-ink">Magang Backend Developer</p>
+              <p class="text-[13px] font-semibold text-primary">PT Teknologi Nusantara</p>
+              <p class="text-xs text-ink-muted">2023 - 2024</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="flex items-center gap-2 text-base font-bold italic text-ink"><i data-lucide="zap" class="h-4 w-4 text-primary-strong"></i> Keahlian</h3>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="badge" style="background:#8e8b84">JavaScript</span>
+              <span class="badge" style="background:#8e8b84">React</span>
+              <span class="badge" style="background:#8e8b84">Node.js</span>
+              <span class="badge" style="background:#8e8b84">PostgreSQL</span>
+              <span class="badge" style="background:#8e8b84">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="rounded-l bg-[#f4f4f2] p-6">
+          <p class="text-xs font-bold tracking-widest text-ink-subtle">INFO PRATINJAU</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink">CV Anda akan ditampilkan dalam format A4. Semua bidang yang diisi akan muncul dalam dokumen akhir.</p>
+        </div>
+        <button class="btn btn-outline btn-lg btn-block" onclick="gotoPage('cv-builder')"><i data-lucide="edit-2"></i> Kembali ke Editor</button>
+        <button class="btn btn-dark btn-lg btn-block" onclick="gotoPage('cv-download')">Unduh CV sebagai PDF <i data-lucide="download"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: CV DOWNLOAD (FR-018) ============ -->
+<section id="page-cv-download" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">UNDUH CV</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Unduh CV</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">CV Anda siap diunduh. Pilih format dan klik tombol unduh untuk menyimpan dokumen.</p>
+
+    <div class="card mt-8 flex w-full max-w-[480px] flex-col items-center gap-5 p-10 text-center">
+      <div class="flex h-20 w-20 items-center justify-center rounded-full bg-primary-soft">
+        <i data-lucide="download" class="h-8 w-8 text-primary-strong"></i>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold italic text-ink">CV Siap Diunduh</h2>
+        <p class="mt-1 text-ink-muted">CV Hafsah Tisnasari telah selesai dibuat dan siap untuk diunduh.</p>
+      </div>
+      <div class="w-full text-left">
+        <label class="field-label">Pilih Format</label>
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <button class="pill flex-1 justify-center" id="fmtPdf" style="background:#ffc045;color:#fff" onclick="selectFormat(this,'PDF')"><i data-lucide="file-text" class="h-4 w-4"></i> PDF (Direkomendasikan)</button>
+          <button class="pill flex-1 justify-center" id="fmtDocx" style="background:#fff;color:#1a1a1a;border:1.5px solid #1a1a1a" onclick="selectFormat(this,'DOCX')"><i data-lucide="file-text" class="h-4 w-4"></i> DOCX (Microsoft Word)</button>
+        </div>
+      </div>
+      <div class="w-full rounded-m bg-[#f4f4f2] px-4 py-3 text-left">
+        <p id="cvFileName" class="text-[13px] font-semibold text-ink">CV_Hafsah_Tisnasari.pdf</p>
+        <p class="text-xs text-ink-subtle">245 KB â€¢ Halaman: 1</p>
+      </div>
+      <div id="cvDownloadBar" class="w-full"></div>
+      <button id="cvDownloadBtn" class="btn btn-dark btn-lg btn-block" onclick="downloadCv()">Unduh CV Sekarang <i data-lucide="download"></i></button>
+      <button class="text-[13px] font-semibold italic text-primary-strong hover:underline" onclick="alert('Bagikan CV â€” prototype')">Bagikan CV</button>
+    </div>
+  </div>
+</section>
+<!-- ============ PAGE: JOB POSTING LIST (FR-019) ============ -->
+<section id="page-job-list" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">LOWOKAN KERJA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Lowongan Kerja</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Jelajahi berbagai lowongan kerja dan magang yang tersedia untuk anggota Diploma Corner.</p>
+
+    <div class="mt-8 flex flex-wrap items-end gap-4">
+      <div class="w-full max-w-[320px]">
+        <label class="field-label" for="jobSearch">Cari lowongan</label>
+        <div class="input-box"><i data-lucide="search" class="h-4 w-4"></i><input id="jobSearch" type="text" placeholder="Ketik posisi atau perusahaan..." oninput="filterJobs()" /></div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="pill job-filter-pill" style="background:#ffc045" onclick="filterJobsType(this,'all')">Semua</button>
+        <button class="pill job-filter-pill" style="background:#8e8b84" onclick="filterJobsType(this,'Magang')">Magang</button>
+        <button class="pill job-filter-pill" style="background:#8e8b84" onclick="filterJobsType(this,'Full-time')">Full-time</button>
+        <button class="pill job-filter-pill" style="background:#8e8b84" onclick="filterJobsType(this,'Part-Time')">Part-time</button>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-5" id="jobCards">
+      <!-- Job 1 -->
+      <article class="job-card card-yellow p-6" data-type="Magang" data-name="PT Teknologi Nusantara Magang Backend Developer Bandung">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-m bg-[#f4f4f2] text-sm font-extrabold text-primary-strong">PT</span>
+          <div>
+            <p class="font-bold text-ink">PT Teknologi Nusantara</p>
+            <p class="text-[13px] text-ink-muted">Bandung, Jawa Barat</p>
+          </div>
+          <span class="badge ml-auto" style="background:#ffc045;color:#1a1a1a">Magang</span>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-bold italic text-ink">Magang Backend Developer</h3>
+        <div class="mt-2 flex flex-wrap gap-4 text-[13px] font-semibold text-ink">
+          <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> Full-time</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="dollar-sign" class="h-4 w-4 text-primary-strong"></i> Rp 3.000.000/bln</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> 3 bulan</span>
+        </div>
+        <p class="mt-3 text-[13px] leading-relaxed text-ink-muted">Membantu tim backend dalam pengembangan API, manajemen database, dan optimasi performa sistem. Diperlukan pemahaman tentang Node.js dan PostgreSQL.</p>
+        <p class="mt-2 flex items-center gap-1.5 text-xs font-semibold text-danger"><i data-lucide="alert-circle" class="h-3.5 w-3.5"></i> Pendaftaran ditutup 30 Juni 2026</p>
+        <div class="mt-4 flex gap-3">
+          <button class="btn btn-sm" style="background:#fff3d6;color:#f0a81e" onclick="this.innerHTML='<i data-lucide=&quot;bookmark-check&quot;></i> Tersimpan';lucide.createIcons()"><i data-lucide="bookmark"></i> Simpan Lowongan</button>
+          <button class="btn btn-dark btn-sm flex-1" onclick="gotoPage('job-detail')">Lamar Sekarang <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <!-- Job 2 -->
+      <article class="job-card card-yellow p-6" data-type="Full-time" data-name="CV Kreatif Indonesia UI UX Designer Junior Bandung">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-m bg-[#f4f4f2] text-sm font-extrabold text-primary-strong">CV</span>
+          <div>
+            <p class="font-bold text-ink">CV. Kreatif Indonesia</p>
+            <p class="text-[13px] text-ink-muted">Bandung, Jawa Barat</p>
+          </div>
+          <span class="badge ml-auto" style="background:#8e8b84">Full-time</span>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-bold italic text-ink">UI/UX Designer Junior</h3>
+        <div class="mt-2 flex flex-wrap gap-4 text-[13px] font-semibold text-ink">
+          <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> Full-time</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="dollar-sign" class="h-4 w-4 text-primary-strong"></i> Rp 5.000.000/bln</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> 3 bulan</span>
+        </div>
+        <p class="mt-3 text-[13px] leading-relaxed text-ink-muted">Membuat desain antarmuka yang menarik dan user-friendly untuk aplikasi web dan mobile. Diperlukan keterampilan Figma dan pemahaman tentang desain responsif.</p>
+        <p class="mt-2 flex items-center gap-1.5 text-xs font-semibold text-danger"><i data-lucide="alert-circle" class="h-3.5 w-3.5"></i> Pendaftaran ditutup 30 Juni 2026</p>
+        <div class="mt-4 flex gap-3">
+          <button class="btn btn-sm" style="background:#fff3d6;color:#f0a81e" onclick="this.innerHTML='<i data-lucide=&quot;bookmark-check&quot;></i> Tersimpan';lucide.createIcons()"><i data-lucide="bookmark"></i> Simpan Lowongan</button>
+          <button class="btn btn-dark btn-sm flex-1" onclick="gotoPage('job-detail')">Lamar Sekarang <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <!-- Job 3 -->
+      <article class="job-card card-yellow p-6" data-type="Part-Time" data-name="CV Kreatif Indonesia UI UX Designer Junior Remote">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-m bg-[#f4f4f2] text-sm font-extrabold text-primary-strong">CV</span>
+          <div>
+            <p class="font-bold text-ink">CV. Kreatif Indonesia</p>
+            <p class="text-[13px] text-ink-muted">Bandung, Jawa Barat</p>
+          </div>
+          <span class="badge ml-auto" style="background:#8e8b84">Part-Time</span>
+        </div>
+        <h3 class="mt-3 font-display text-xl font-bold italic text-ink">UI/UX Designer Junior</h3>
+        <div class="mt-2 flex flex-wrap gap-4 text-[13px] font-semibold text-ink">
+          <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> Full-time</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="dollar-sign" class="h-4 w-4 text-primary-strong"></i> Rp 5.000.000/bln</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> 3 bulan</span>
+        </div>
+        <p class="mt-3 text-[13px] leading-relaxed text-ink-muted">Membuat desain antarmuka yang menarik dan user-friendly untuk aplikasi web dan mobile. Diperlukan keterampilan Figma dan pemahaman tentang desain responsif.</p>
+        <p class="mt-2 flex items-center gap-1.5 text-xs font-semibold text-danger"><i data-lucide="alert-circle" class="h-3.5 w-3.5"></i> Pendaftaran ditutup 30 Juni 2026</p>
+        <div class="mt-4 flex gap-3">
+          <button class="btn btn-sm" style="background:#fff3d6;color:#f0a81e" onclick="this.innerHTML='<i data-lucide=&quot;bookmark-check&quot;></i> Tersimpan';lucide.createIcons()"><i data-lucide="bookmark"></i> Simpan Lowongan</button>
+          <button class="btn btn-dark btn-sm flex-1" onclick="gotoPage('job-detail')">Lamar Sekarang <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+    </div>
+    <p id="jobEmpty" class="hidden py-8 text-center text-sm text-ink-muted">Tidak ada lowongan yang cocok.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE: JOB POSTING DETAIL (FR-020) ============ -->
+<section id="page-job-detail" class="proto-page">
+  <div class="relative h-[280px] w-full overflow-hidden bg-[#f4f4f2]">
+    <img src="frontend/public/brand/photo-9.jpg" alt="Company" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+    <div class="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-10 lg:px-10">
+      <div class="flex flex-col gap-3">
+        <span class="role-tag w-fit text-sm">Magang</span>
+        <h1 class="font-display text-4xl font-bold italic text-ink">Magang Backend Developer</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="flex h-8 w-8 items-center justify-center rounded-m bg-[#f4f4f2] text-xs font-extrabold text-primary-strong">PT</span>
+      <div>
+        <p class="text-[15px] font-bold text-ink">PT Teknologi Nusantara</p>
+        <p class="text-[13px] text-ink-muted">Bandung, Jawa Barat â€¢ On-site</p>
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-5 text-sm text-ink">
+      <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> Magang</span>
+      <span class="flex items-center gap-2"><i data-lucide="dollar-sign" class="h-4 w-4 text-primary-strong"></i> Rp 3.000.000 - 5.000.000</span>
+      <span class="flex items-center gap-2"><i data-lucide="calendar-days" class="h-4 w-4 text-primary-strong"></i> 3 bulan</span>
+      <span class="flex items-center gap-2 font-semibold text-danger"><i data-lucide="alert-circle" class="h-4 w-4"></i> Pendaftaran ditutup 30 Juni 2026</span>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Deskripsi Pekerjaan</h2>
+          <p class="mt-2 leading-relaxed text-ink-muted">Membantu tim backend dalam pengembangan API REST, manajemen database PostgreSQL, dan optimasi performa sistem. Bekerja bersama tim frontend untuk integrasi layanan backend.</p>
+        </div>
+        <div>
+          <h2 class="text-base font-bold italic text-ink">Kualifikasi</h2>
+          <div class="mt-3 flex flex-col gap-2.5">
+            <p class="flex items-start gap-2.5 text-sm text-ink"><span class="font-bold text-success">âœ“</span> Mahasiswa atau lulusan Teknik Informatika / Sistem Informasi</p>
+            <p class="flex items-start gap-2.5 text-sm text-ink"><span class="font-bold text-success">âœ“</span> Pemahaman tentang Node.js, Express, dan PostgreSQL</p>
+            <p class="flex items-start gap-2.5 text-sm text-ink"><span class="font-bold text-success">âœ“</span> Familiar dengan Git dan version control</p>
+          </div>
+        </div>
+        <div class="rounded-l bg-[#f4f4f2] p-5">
+          <h2 class="text-sm font-bold italic text-ink">Kontak Lowongan</h2>
+          <p class="mt-2 flex items-center gap-2 text-sm text-ink-muted"><i data-lucide="mail" class="h-4 w-4 text-primary-strong"></i> karir@teknologinusantara.co.id</p>
+          <p class="mt-1 flex items-center gap-2 text-sm text-ink-muted"><i data-lucide="phone" class="h-4 w-4 text-primary-strong"></i> 0812-3456-7890</p>
+        </div>
+      </div>
+
+      <div class="card h-fit p-6">
+        <h2 class="text-base font-bold italic text-ink">Lamar Pekerjaan</h2>
+        <form onsubmit="event.preventDefault();alert('Lamaran terkirim (prototype)');gotoPage('dashboard-member')" class="mt-4 flex flex-col gap-4">
+          <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Hafsah Tisnasari" required /></div></div>
+          <div><label class="field-label">Email</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" placeholder="nama@polban.ac.id" required /></div></div>
+          <div><label class="field-label">Nomor WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" placeholder="Contoh: 08123456789" required /></div></div>
+          <div>
+            <label class="field-label">Unggah CV (PDF)</label>
+            <div class="dropzone h-[100px]" onclick="document.getElementById('jobCvInput').click()">
+              <i data-lucide="upload" class="h-6 w-6 text-ink-subtle"></i>
+              <span id="jobCvName" class="text-sm font-medium text-ink-muted">Klik untuk unggah CV</span>
+              <input type="file" id="jobCvInput" accept=".pdf" class="hidden" onchange="document.getElementById('jobCvName').textContent=this.files[0]?.name||'Klik untuk unggah CV'" />
+            </div>
+          </div>
+          <div><label class="field-label">Pesan Lamaran (Opsional)</label><div class="input-box items-start rounded-[20px]"><i data-lucide="message-circle" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="3" placeholder="Ceritakan singkat mengapa Anda cocok untuk posisi ini..."></textarea></div></div>
+          <button type="submit" class="btn btn-dark btn-lg btn-block">Kirim Lamaran <i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: JOB POSTING CREATE (FR-021) ============ -->
+<section id="page-job-create" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">BUAT LOWONGAN</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Buat Lowongan Kerja</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Publish lowongan kerja atau magang baru untuk anggota Diploma Corner.</p>
+
+    <div class="card mt-8 w-full max-w-[720px] p-8">
+      <form onsubmit="event.preventDefault();alert('Lowongan dipublish (prototype)');gotoPage('job-list')" class="flex flex-col gap-5">
+        <div>
+          <label class="field-label">Logo Perusahaan</label>
+          <div class="dropzone h-[120px]" onclick="document.getElementById('jcLogoInput').click()">
+            <i data-lucide="image" class="h-8 w-8 text-ink-subtle"></i>
+            <span class="text-sm font-medium text-ink-muted">Klik untuk upload logo <span class="text-xs text-ink-subtle">(PNG/JPG)</span></span>
+            <input type="file" id="jcLogoInput" accept="image/*" class="hidden" onchange="previewImage(this,'jcLogoPreview')" />
+          </div>
+          <img id="jcLogoPreview" class="mt-2 hidden h-16 w-16 rounded-m object-cover" alt="Logo preview" />
+        </div>
+        <div><label class="field-label">Nama Perusahaan</label><div class="input-box"><i data-lucide="building" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: PT Teknologi Nusantara" /></div></div>
+        <div><label class="field-label">Lokasi</label><div class="input-box"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Bandung, Jawa Barat atau Remote" /></div></div>
+        <div><label class="field-label">Posisi Pekerjaan</label><div class="input-box"><i data-lucide="briefcase" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Backend Developer" /></div></div>
+        <div>
+          <label class="field-label">Kontrak Kerja</label>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="pill jc-contract-pill" style="background:#ffc045" onclick="selectPillGroup(this)">Full-time</button>
+            <button type="button" class="pill jc-contract-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Part-time</button>
+            <button type="button" class="pill jc-contract-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Magang</button>
+            <button type="button" class="pill jc-contract-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Kontrak</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Sistem Kerja</label>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="pill jc-system-pill" style="background:#ffc045" onclick="selectPillGroup(this)">On-Site</button>
+            <button type="button" class="pill jc-system-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Hybrid</button>
+            <button type="button" class="pill jc-system-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Remote</button>
+            <button type="button" class="pill jc-system-pill" style="background:#8e8b84" onclick="selectPillGroup(this)">Flexible</button>
+          </div>
+        </div>
+        <div><label class="field-label">Gaji</label><div class="input-box"><i data-lucide="dollar-sign" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Rp 3.000.000 - 5.000.000/bulan" /></div></div>
+        <div><label class="field-label">Durasi</label><div class="input-box"><i data-lucide="calendar-days" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: 3 bulan, 6 bulan, atau tidak ditetapkan" /></div></div>
+        <div><label class="field-label">Ditutup Tanggal</label><div class="input-box"><i data-lucide="calendar-x" class="h-[18px] w-[18px]"></i><input type="date" /></div></div>
+        <div><label class="field-label">Deskripsi Pekerjaan</label><div class="input-box items-start rounded-[20px]"><i data-lucide="align-left" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="4" placeholder="Jelaskan tanggung jawab pekerjaan, kualifikasi yang dibutuhkan, dan benefits yang ditawarkan..."></textarea></div></div>
+        <div><label class="field-label">Kualifikasi</label><div class="input-box items-start rounded-[20px]"><i data-lucide="list-checks" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="3" placeholder="Daftar kualifikasi minimal yang dibutuhkan calon pelamar..."></textarea></div></div>
+        <div>
+          <label class="field-label">Kontak Lowongan</label>
+          <div class="flex flex-col gap-4">
+            <div><label class="field-label !mb-2">Email</label><div class="input-box"><i data-lucide="mail" class="h-[18px] w-[18px]"></i><input type="email" placeholder="karir@perusahaan.com" /></div></div>
+            <div><label class="field-label !mb-2">WhatsApp</label><div class="input-box"><i data-lucide="phone" class="h-[18px] w-[18px]"></i><input type="tel" placeholder="Nomor WhatsApp" /></div></div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Publish Lowongan <i data-lucide="send"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: ARTICLE LIST (FR-022) ============ -->
+<section id="page-article-list" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">ARTIKEL &amp; BERITA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Artikel Terkini</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Baca artikel terbaru seputar karir, pendidikan, dan tips pengembangan diri untuk lulusan diploma.</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <button class="pill article-cat-pill" style="background:#ffc045" onclick="filterArticles(this,'all')">Semua</button>
+      <button class="pill article-cat-pill" style="background:#8e8b84" onclick="filterArticles(this,'Pendidikan')">Pendidikan</button>
+      <button class="pill article-cat-pill" style="background:#8e8b84" onclick="filterArticles(this,'Tips Karir')">Tips Karir</button>
+      <button class="pill article-cat-pill" style="background:#8e8b84" onclick="filterArticles(this,'Komunitas')">Komunitas</button>
+    </div>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3" id="articleGrid">
+      <article class="article-card card-yellow flex flex-col" data-cat="Pendidikan">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/speaker-b-bw.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Pendidikan</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">Jelajahi Kursus LMS Gratis untuk Lulusan Diploma</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Redaksi Dipcor</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 10 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <article class="article-card card-yellow flex flex-col" data-cat="Tips Karir">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-4.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Tips Karir</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">5 Tips Membuat CV yang Lolos Seleksi HRD</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Redaksi Dipcor</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 15 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <article class="article-card card-yellow flex flex-col" data-cat="Pendidikan">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-6.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Pendidikan</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">Jelajahi Kursus LMS Gratis untuk Lulusan Diploma</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Tim LMS</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 10 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <article class="article-card card-yellow flex flex-col" data-cat="Tips Karir">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-9.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Tips Karir</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">5 Tips Membuat CV yang Lolos Seleksi HRD</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Redaksi Dipcor</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 10 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <article class="article-card card-yellow flex flex-col" data-cat="Komunitas">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-13.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Komunitas</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">Jelajahi Kursus LMS Gratis untuk Lulusan Diploma</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">Tingkatkan keterampilan Anda dengan berbagai kursus gratis yang tersedia di platform LMS Diploma Corner. Jangan lewatkan kesempatan ini.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Tim Media</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 10 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+      <article class="article-card card-yellow flex flex-col" data-cat="Pendidikan">
+        <div class="relative h-[180px] bg-[#f4f4f2]">
+          <div class="absolute bottom-[14px] right-6 h-[100px] w-[100px] overflow-hidden rounded-full" style="box-shadow: inset 0 0 0 4px #ffc045"><img src="frontend/public/brand/photo-8.jpg" class="h-full w-full object-cover" alt="Article" /></div>
+        </div>
+        <div class="flex flex-col gap-3 border-t-2 border-primary-soft px-5 pb-5 pt-4">
+          <span class="text-xs font-bold italic text-primary-strong">Pendidikan</span>
+          <h3 class="text-lg font-bold italic leading-snug text-ink">5 Tips Membuat CV yang Lolos Seleksi HRD</h3>
+          <p class="text-[13px] leading-relaxed text-ink-muted">CV adalah pintu gerbang pertama Anda menuju wawancara kerja. Berikut tips praktis agar CV Anda menarik perhatian recruiter.</p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-ink-muted">
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="h-3.5 w-3.5 text-primary-strong"></i> Redaksi Dipcor</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary-strong"></i> 10 Des 2026</span>
+          </div>
+          <button class="btn btn-outline btn-sm w-fit" onclick="gotoPage('article-detail')">Baca Artikel <i data-lucide="arrow-right"></i></button>
+        </div>
+      </article>
+    </div>
+    <p id="articleEmpty" class="hidden py-8 text-center text-sm text-ink-muted">Tidak ada artikel pada kategori ini.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE: ARTICLE DETAIL (FR-023) ============ -->
+<section id="page-article-detail" class="proto-page">
+  <div class="relative h-[300px] w-full overflow-hidden bg-[#f4f4f2]">
+    <img src="frontend/public/brand/photo-4.jpg" alt="Article" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+    <div class="relative mx-auto flex h-full max-w-7xl items-end px-6 pb-10 lg:px-10">
+      <div class="flex flex-col gap-3">
+        <span class="role-tag w-fit text-sm">Tips Karir</span>
+        <h1 class="max-w-2xl font-display text-4xl font-bold italic leading-tight text-ink">5 Tips Membuat CV yang Lolos Seleksi HRD</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-3xl px-6 py-10 lg:px-10">
+    <div class="flex flex-wrap gap-5 text-sm text-ink">
+      <span class="flex items-center gap-2"><i data-lucide="user" class="h-4 w-4 text-primary-strong"></i> Redaksi Dipcor</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock-3" class="h-4 w-4 text-primary-strong"></i> 15 Desember 2026</span>
+      <span class="flex items-center gap-2"><i data-lucide="book-open" class="h-4 w-4 text-primary-strong"></i> 5 menit baca</span>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-5 text-base leading-[1.8] text-ink-muted">
+      <p>CV (Curriculum Vitae) adalah dokumen penting yang merupakan representasi diri Anda bagi recruiter. Dalam hitungan detik, recruiter akan memutuskan apakah CV Anda layak dilanjutkan ke tahap wawancara atau tidak.</p>
+      <p>Berikut adalah 5 tips praktis untuk membuat CV yang mampu menarik perhatian HRD dan meningkatkan peluang Anda untuk dipanggil wawancara:</p>
+      <p><strong class="text-ink">1. Gunakan format yang bersih dan profesional.</strong> Hindari desain yang berlebihan dan pilih font yang mudah dibaca seperti Arial, Calibri, atau Helvetica. Konsistensi ukuran dan jarak antar elemen sangat penting.</p>
+      <p><strong class="text-ink">2. Buat ringkasan profesional yang singkat dan padat di bagian atas CV.</strong> Sorot keahlian utama dan pengalaman terkait dengan posisi yang dilamar. Ringkasan ini adalah kesan pertama yang akan dibaca recruiter.</p>
+      <p><strong class="text-ink">3. Cantumkan pencapaian yang bisa diukur dengan angka,</strong> bukan hanya tanggung jawab pekerjaan. Contoh: "Meningkatkan efisiensi proses administrasi sebesar 30% melalui otomasi spreadsheet".</p>
+      <p><strong class="text-ink">4. Sesuaikan CV dengan deskripsi pekerjaan.</strong> Gunakan kata kunci yang relevan dengan posisi yang Anda lamar agar CV Anda mudah ditemukan oleh sistem ATS (Applicant Tracking System).</p>
+      <p><strong class="text-ink">5. Periksa kembali sebelum mengirim.</strong> Kesalahan ejaan dan tata bahasa dapat membuat CV Anda langsung tereliminasi. Minta teman atau mentor untuk meninjau CV Anda.</p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-borderc pt-6">
+      <span class="text-sm font-semibold text-ink-subtle">Bagikan artikel:</span>
+      <button class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f4f2] hover:bg-primary-soft" onclick="alert('Bagikan ke Instagram â€” prototype')"><i data-lucide="instagram" class="h-[18px] w-[18px] text-ink-muted"></i></button>
+      <button class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f4f2] hover:bg-primary-soft" onclick="alert('Bagikan ke WhatsApp â€” prototype')"><i data-lucide="message-circle" class="h-[18px] w-[18px] text-ink-muted"></i></button>
+      <button class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f4f2] hover:bg-primary-soft" onclick="alert('Bagikan ke Facebook â€” prototype')"><i data-lucide="facebook" class="h-[18px] w-[18px] text-ink-muted"></i></button>
+      <span class="flex-1"></span>
+      <button class="btn btn-outline btn-sm" onclick="this.innerHTML='<i data-lucide=&quot;bookmark-check&quot;></i> Tersimpan';lucide.createIcons()"><i data-lucide="bookmark"></i> Simpan Lowongan</button>
+    </div>
+  </div>
+</section>
+<!-- ============ PAGE: DASHBOARD GUEST (FR-024) ============ -->
+<section id="page-dashboard-guest" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">SELAMAT DATANG</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Beranda Tamu</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Jelajahi komunitas Diploma Corner. Daftar gratis untuk mengakses seluruh fitur.</p>
+
+    <div class="relative mt-8 overflow-hidden rounded-l bg-[#f4f4f2]">
+      <div class="grid lg:grid-cols-2">
+        <div class="flex flex-col items-start justify-center gap-5 p-10 lg:p-14">
+          <h2 class="font-display text-4xl font-bold italic leading-tight text-ink">Komunitas Mahasiswa &amp; Alumni Diploma</h2>
+          <p class="leading-relaxed text-ink-muted">Gabung dengan ribuan anggota, ikuti kursus gratis, cari lowongan kerja, dan jaringan dengan lulusan diploma dari berbagai jurusan.</p>
+          <div class="flex flex-wrap gap-3">
+            <button class="btn btn-dark btn-lg" onclick="gotoPage('registration')">Daftar Gratis <i data-lucide="user-plus"></i></button>
+            <button class="btn btn-outline btn-lg" onclick="gotoPage('login')"><i data-lucide="log-in"></i> Masuk</button>
+          </div>
+        </div>
+        <div class="relative min-h-[280px]">
+          <img src="frontend/public/brand/photo-1.jpg" alt="Komunitas" class="absolute inset-0 h-full w-full object-cover" />
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mt-12 text-lg font-bold italic text-ink">Apa yang bisa Anda lakukan?</h2>
+    <div class="mt-4 grid gap-5 md:grid-cols-3">
+      <div class="card-yellow p-6">
+        <i data-lucide="graduation-cap" class="h-6 w-6 text-primary-strong"></i>
+        <h3 class="mt-3 font-bold text-ink">Ikuti Kursus Gratis</h3>
+        <p class="mt-1 text-sm leading-relaxed text-ink-muted">Akses berbagai kursus dan sertifikat gratis untuk pengembangan diri.</p>
+        <button class="btn btn-outline btn-sm mt-4" onclick="gotoPage('lms-catalog')">Lihat Katalog <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="card-yellow p-6">
+        <i data-lucide="briefcase" class="h-6 w-6 text-primary-strong"></i>
+        <h3 class="mt-3 font-bold text-ink">Cari Lowongan Kerja</h3>
+        <p class="mt-1 text-sm leading-relaxed text-ink-muted">Telusuri lowongan kerja dan magang khusus untuk lulusan diploma.</p>
+        <button class="btn btn-outline btn-sm mt-4" onclick="gotoPage('job-list')">Lihat Lowongan <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="card-yellow p-6">
+        <i data-lucide="file-text" class="h-6 w-6 text-primary-strong"></i>
+        <h3 class="mt-3 font-bold text-ink">Buat CV Profesional</h3>
+        <p class="mt-1 text-sm leading-relaxed text-ink-muted">Buat dan unduh CV profesional dalam format PDF dalam hitungan menit.</p>
+        <button class="btn btn-outline btn-sm mt-4" onclick="gotoPage('cv-builder')">Buat CV <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center gap-4 rounded-l bg-primary-soft/50 px-6 py-10 text-center">
+      <h2 class="font-display text-2xl font-bold italic text-ink">Siap memulai perjalanan karir Anda?</h2>
+      <button class="btn btn-dark btn-lg" onclick="gotoPage('registration')">Daftar Sekarang <i data-lucide="arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: DASHBOARD MEMBER (FR-025) ============ -->
+<section id="page-dashboard-member" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">DASHBOARD ANGGOTA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Dashboard Member</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Kelola profil, lihat jadwal acara, dan pantau kemajuan pembelajaran Anda.</p>
+
+    <div class="mt-8">
+      <p class="text-base font-semibold text-ink-subtle">Halo, Hafsah</p>
+      <p class="font-display text-[32px] font-bold italic text-ink">Selamat datang kembali ke Dashboard Member</p>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Acara Terdekat</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-ink">2</p>
+      </div>
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Kursus Diikuti</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-ink">3</p>
+      </div>
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Sertifikat</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-primary-strong">1</p>
+      </div>
+      <div class="rounded-l bg-[#f4f4f2] p-5">
+        <p class="text-[13px] font-semibold text-ink-subtle">Lowongan Tersimpan</p>
+        <p class="mt-1 font-display text-[32px] font-bold italic text-ink">5</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-base font-bold italic text-ink">Acara Terdekat</h2>
+        <div class="mt-4 flex flex-col gap-3">
+          <div class="card flex items-center gap-4 p-4">
+            <img src="frontend/public/brand/photo-6.jpg" alt="Event" class="h-[60px] w-[60px] rounded-m object-cover" />
+            <div>
+              <p class="font-bold text-ink">Personal Branding di LinkedIn</p>
+              <p class="text-[13px] text-ink-muted">Sabtu, 19 Desember 2026 â€¢ 15.30 WIB</p>
+            </div>
+            <span class="ml-auto text-[13px] font-semibold text-success">Belum Hadir</span>
+            <button class="btn btn-outline btn-sm" onclick="gotoPage('event-detail-member')">Detail</button>
+          </div>
+          <div class="card flex items-center gap-4 p-4">
+            <img src="frontend/public/brand/photo-4.jpg" alt="Event" class="h-[60px] w-[60px] rounded-m object-cover" />
+            <div>
+              <p class="font-bold text-ink">Public Speaking Workshop</p>
+              <p class="text-[13px] text-ink-muted">Jumat, 5 Januari 2027 â€¢ 09.00 WIB</p>
+            </div>
+            <span class="ml-auto text-[13px] font-semibold text-success">Belum Hadir</span>
+            <button class="btn btn-outline btn-sm" onclick="gotoPage('event-detail')">Detail</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-base font-bold italic text-ink">Kursus Anda</h2>
+        <div class="mt-4 flex flex-col gap-3">
+          <div class="card p-4">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-ink">Personal Branding di LinkedIn</p>
+              <span class="text-[13px] font-bold text-primary-strong">65%</span>
+            </div>
+            <div class="progress-track mt-2.5"><div class="progress-fill" style="width:65%"></div></div>
+            <p class="mt-2 text-xs text-ink-muted">Selesai: 3 dari 4 modul</p>
+          </div>
+          <div class="card p-4">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-ink">Public Speaking untuk Mahasiswa</p>
+              <span class="text-[13px] font-bold text-ink-muted">0%</span>
+            </div>
+            <div class="progress-track mt-2.5"><div class="progress-fill" style="width:0%"></div></div>
+            <p class="mt-2 text-xs text-ink-muted">Belum dimulai</p>
+          </div>
+          <div class="card p-4" style="border-color:#ffc045;border-width:2px">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-ink">Ujian Persiapan Kerja</p>
+              <span class="text-[13px] font-bold text-danger">Belum diikuti</span>
+            </div>
+            <div class="progress-track mt-2.5"><div class="progress-fill" style="width:0%;background:#d64532"></div></div>
+            <p class="mt-2 text-xs text-ink-muted">Lulus untuk mendapatkan sertifikat Persiapan Kerja</p>
+            <button class="btn btn-sm mt-3" style="background:#d64532;color:#fff" onclick="gotoPage('lms-test')">Ikuti Ujian <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: TESTIMONIAL LIST (FR-026) ============ -->
+<section id="page-testimonial-list" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">TESTIMONI ANGGOTA</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Testimoni</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Baca pengalaman dan cerita sukses dari anggota komunitas Diploma Corner.</p>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-2">
+      <article class="card-yellow flex flex-col gap-4 p-6">
+        <span class="font-display text-5xl font-bold leading-none text-primary-soft" style="color:#fff3d6;text-shadow:0 0 0 #ffc045">"</span>
+        <p class="text-[15px] leading-[1.7] text-ink-muted">Platform LMS Diploma Corner sangat membantu saya mempersiapkan diri sebelum lulus. Materi mudah dipahami dan instruktur sangat kompetent.</p>
+        <div class="mt-auto flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary-strong">H</span>
+          <div>
+            <p class="text-sm font-bold text-ink">Hafsah Tisnasari</p>
+            <p class="text-xs text-ink-muted">Mahasiswa Teknik Informatika</p>
+          </div>
+          <span class="ml-auto text-primary">â˜…â˜…â˜…â˜…â˜…</span>
+        </div>
+      </article>
+      <article class="card-yellow flex flex-col gap-4 p-6">
+        <span class="font-display text-5xl font-bold leading-none" style="color:#fff3d6">"</span>
+        <p class="text-[15px] leading-[1.7] text-ink-muted">Melalui platform ini saya dapat magang di perusahaan terbaik. CV builder juga sangat membantu membuat CV yang profesional.</p>
+        <div class="mt-auto flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary-strong">B</span>
+          <div>
+            <p class="text-sm font-bold text-ink">Bambang Pamungkas</p>
+            <p class="text-xs text-ink-muted">Alumni Sistem Informasi</p>
+          </div>
+          <span class="ml-auto text-primary">â˜…â˜…â˜…â˜…<span class="text-ink-subtle">â˜…</span></span>
+        </div>
+      </article>
+      <article class="card-yellow flex flex-col gap-4 p-6">
+        <span class="font-display text-5xl font-bold leading-none" style="color:#fff3d6">"</span>
+        <p class="text-[15px] leading-[1.7] text-ink-muted">Sertifikat LMS dari Diploma Corner menjadi nilai plus saat melamar pekerjaan. Rekruter mengapresiasi sertifikat yang saya miliki.</p>
+        <div class="mt-auto flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary-strong">S</span>
+          <div>
+            <p class="text-sm font-bold text-ink">Siti Rahayu</p>
+            <p class="text-xs text-ink-muted">Alumni Manajemen Bisnis</p>
+          </div>
+          <span class="ml-auto text-primary">â˜…â˜…â˜…â˜…â˜…</span>
+        </div>
+      </article>
+      <div class="flex flex-col items-center justify-center gap-3 rounded-[18px] border-2 border-dashed border-borderc p-6 text-center" style="border-radius:18px">
+        <i data-lucide="pen-line" class="h-8 w-8 text-primary-strong"></i>
+        <p class="font-bold italic text-ink">Punya cerita sukses?</p>
+        <p class="max-w-[280px] text-sm text-ink-muted">Bagikan pengalaman Anda dan bantu menginspirasi anggota lainnya.</p>
+        <button class="btn btn-dark btn-sm" onclick="gotoPage('testimonial-add')">Tulis Testimoni <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: TESTIMONIAL ADD (FR-027) ============ -->
+<section id="page-testimonial-add" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">TULIS TESTIMONI</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Berikan Testimoni</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Bagikan pengalaman Anda sebagai anggota komunitas Diploma Corner dan bantu orang lain.</p>
+
+    <div class="card mt-8 w-full max-w-[600px] p-8">
+      <form onsubmit="event.preventDefault();alert('Testimoni terkirim (prototype)');gotoPage('testimonial-list')" class="flex flex-col gap-5">
+        <div><label class="field-label">Nama Lengkap</label><div class="input-box"><i data-lucide="user" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Hafsah Tisnasari" /></div></div>
+        <div><label class="field-label">Jurusan / Kampus</label><div class="input-box"><i data-lucide="graduation-cap" class="h-[18px] w-[18px]"></i><input type="text" placeholder="Contoh: Teknik Informatika, Polban" /></div></div>
+        <div>
+          <label class="field-label">Rating</label>
+          <div class="flex gap-1 text-3xl" id="ratingStars">
+            <button type="button" class="star-btn text-primary" onclick="setRating(1)">â˜…</button>
+            <button type="button" class="star-btn text-primary" onclick="setRating(2)">â˜…</button>
+            <button type="button" class="star-btn text-primary" onclick="setRating(3)">â˜…</button>
+            <button type="button" class="star-btn text-ink-subtle" onclick="setRating(4)">â˜…</button>
+            <button type="button" class="star-btn text-ink-subtle" onclick="setRating(5)">â˜…</button>
+          </div>
+        </div>
+        <div><label class="field-label">Testimoni</label><div class="input-box items-start rounded-[20px]"><i data-lucide="message-circle" class="mt-1 h-[18px] w-[18px]"></i><textarea rows="4" placeholder="Ceritakan pengalaman Anda bergabung di Diploma Corner..."></textarea></div></div>
+        <label class="flex items-center gap-2.5 text-[13px] text-ink">
+          <span class="checkbox" onclick="toggleCheck(this)"><i data-lucide="check" class="h-3.5 w-3.5"></i></span>
+          Saya setuju testimoni ini dapat dipublikasikan
+        </label>
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Kirim Testimoni <i data-lucide="send"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: FAQ (FR-028) ============ -->
+<section id="page-faq" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">PERTANYAAN UMUM</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">FAQ</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Temukan jawaban atas pertanyaan yang sering diajukan tentang komunitas Diploma Corner.</p>
+
+    <div class="mt-8 w-full max-w-[480px]">
+      <label class="field-label" for="faqSearch">Cari pertanyaan</label>
+      <div class="input-box"><i data-lucide="search" class="h-4 w-4"></i><input id="faqSearch" type="text" placeholder="Ketik kata kunci..." oninput="filterFaq()" /></div>
+    </div>
+
+    <div class="mt-6 flex w-full max-w-[820px] flex-col gap-3" id="faqList">
+      <div class="faq-item card p-5" data-q="Bagaimana cara mendaftar menjadi anggota?">
+        <button class="flex w-full items-center gap-3 text-left" onclick="this.parentElement.classList.toggle('open')">
+          <span class="text-[15px] font-bold italic text-ink">Bagaimana cara mendaftar menjadi anggota?</span>
+          <i data-lucide="chevron-down" class="faq-chevron ml-auto h-4 w-4 shrink-0 text-ink-subtle"></i>
+        </button>
+        <div class="faq-body border-t border-borderc pt-3">
+          <p class="text-[13px] leading-relaxed text-ink-muted">Anda dapat mendaftar melalui halaman registrasi dengan mengisi formulir pendaftaran yang terdiri dari 12 field. Setelah mendaftar, Anda akan menerima OTP via WhatsApp untuk verifikasi nomor telepon.</p>
+        </div>
+      </div>
+      <div class="faq-item card p-5" data-q="Apakah kursus LMS gratis bagi semua anggota?">
+        <button class="flex w-full items-center gap-3 text-left" onclick="this.parentElement.classList.toggle('open')">
+          <span class="text-[15px] font-bold italic text-ink">Apakah kursus LMS gratis bagi semua anggota?</span>
+          <i data-lucide="chevron-down" class="faq-chevron ml-auto h-4 w-4 shrink-0 text-ink-subtle"></i>
+        </button>
+        <div class="faq-body border-t border-borderc pt-3">
+          <p class="text-[13px] leading-relaxed text-ink-muted">Ya, semua kursus di platform LMS Diploma Corner dapat diakses secara gratis oleh seluruh anggota yang terverifikasi. Anda dapat memilih kursus yang ingin diikuti dan mendapatkan sertifikat setelah selesai.</p>
+        </div>
+      </div>
+      <div class="faq-item card p-5" data-q="Bagaimana cara mengunduh CV yang telah dibuat?">
+        <button class="flex w-full items-center gap-3 text-left" onclick="this.parentElement.classList.toggle('open')">
+          <span class="text-[15px] font-bold italic text-ink">Bagaimana cara mengunduh CV yang telah dibuat?</span>
+          <i data-lucide="chevron-down" class="faq-chevron ml-auto h-4 w-4 shrink-0 text-ink-subtle"></i>
+        </button>
+        <div class="faq-body border-t border-borderc pt-3">
+          <p class="text-[13px] leading-relaxed text-ink-muted">Setelah selesai membuat CV di halaman CV Builder, Anda dapat membuka halaman Pratinjau CV dan klik tombol Unduh CV sebagai PDF. File akan diunduh dalam format PDF siap pakai.</p>
+        </div>
+      </div>
+      <div class="faq-item card p-5" data-q="Bisakah saya melamar lowongan kerja secara langsung dari platform?">
+        <button class="flex w-full items-center gap-3 text-left" onclick="this.parentElement.classList.toggle('open')">
+          <span class="text-[15px] font-bold italic text-ink">Bisakah saya melamar lowongan kerja secara langsung dari platform?</span>
+          <i data-lucide="chevron-down" class="faq-chevron ml-auto h-4 w-4 shrink-0 text-ink-subtle"></i>
+        </button>
+        <div class="faq-body border-t border-borderc pt-3">
+          <p class="text-[13px] leading-relaxed text-ink-muted">Ya, Anda dapat melamar lowongan pekerjaan atau magang langsung melalui halaman detail lowongan. Klik tombol Lamar Sekarang dan isi formulir pelamaran yang tersedia.</p>
+        </div>
+      </div>
+    </div>
+    <p id="faqEmpty" class="hidden py-6 text-sm text-ink-muted">Tidak ada pertanyaan yang cocok dengan pencarian.</p>
+
+    <div class="mt-8 flex w-full max-w-[820px] flex-col gap-3 rounded-l bg-[#f4f4f2] p-6">
+      <p class="text-xs font-bold tracking-widest text-ink-subtle">MASIH MEMBUTUHKAN BANTUAN?</p>
+      <p class="text-[15px] text-ink">Hubungi kami melalui WhatsApp atau email.</p>
+      <div class="flex flex-wrap gap-4">
+        <button class="btn btn-sm" style="background:#25d366;color:#fff" onclick="alert('Buka WhatsApp â€” prototype')"><i data-lucide="message-circle"></i> WhatsApp</button>
+        <button class="btn btn-dark btn-sm" onclick="alert('Buka email â€” prototype')"><i data-lucide="mail"></i> support@diplomacorner.id</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: AUDIT LOG (FR-029) ============ -->
+<section id="page-audit-log" class="proto-page">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <p class="eyebrow">LOGAUDIT SISTEM</p>
+    <h1 class="mt-2 font-display text-4xl font-bold italic text-ink">Audit Log</h1>
+    <p class="mt-2 max-w-xl text-ink-muted">Pantau semua aktivitas sistem yang dilakukan oleh akun Manajemen. Hanya untuk pengurus.</p>
+
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="w-full max-w-[320px]">
+        <label class="field-label" for="auditFilter">Filter aktivitas</label>
+        <div class="input-box"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i><select id="auditFilter" onchange="filterAudit()"><option value="all">Semua aktivitas</option><option>Event Management</option><option>Job Posting</option><option>Member Management</option><option>Article</option></select><i data-lucide="chevron-down" class="h-4 w-4"></i></div>
+      </div>
+      <button class="btn btn-dark btn-sm" onclick="alert('Ekspor log â€” prototype')"><i data-lucide="download"></i> Ekspor Log</button>
+    </div>
+
+    <div class="card mt-6 overflow-x-auto">
+      <table class="w-full min-w-[820px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-borderc bg-[#f4f4f2] text-[13px] font-bold text-ink-subtle">
+            <th class="px-5 py-3.5">Tanggal &amp; Waktu</th>
+            <th class="px-5 py-3.5">Pelaku</th>
+            <th class="px-5 py-3.5">Aksi</th>
+            <th class="px-5 py-3.5">Modul</th>
+            <th class="px-5 py-3.5">Detail</th>
+            <th class="px-5 py-3.5 text-right">Status</th>
+          </tr>
+        </thead>
+        <tbody id="auditRows">
+          <tr class="audit-row border-b border-borderc" data-module="Event Management">
+            <td class="px-5 py-4 font-semibold text-ink">15 Des 2026, 14.30</td>
+            <td class="px-5 py-4 text-ink">admin@polban.ac.id</td>
+            <td class="px-5 py-4 font-semibold text-ink">Publish Acara</td>
+            <td class="px-5 py-4 text-ink-muted">Event Management</td>
+            <td class="px-5 py-4 text-xs text-ink-muted">Acara "Personal Branding" dipublish</td>
+            <td class="px-5 py-4 text-right"><span class="badge" style="background:#2e8b57">Sukses</span></td>
+          </tr>
+          <tr class="audit-row border-b border-borderc" data-module="Job Posting">
+            <td class="px-5 py-4 font-semibold text-ink">14 Des 2026, 09.15</td>
+            <td class="px-5 py-4 text-ink">admin@polban.ac.id</td>
+            <td class="px-5 py-4 font-semibold text-ink">Lowongan Dibuat</td>
+            <td class="px-5 py-4 text-ink-muted">Job Posting</td>
+            <td class="px-5 py-4 text-xs text-ink-muted">Lowongan "Backend Developer" dibuat</td>
+            <td class="px-5 py-4 text-right"><span class="badge" style="background:#2e8b57">Sukses</span></td>
+          </tr>
+          <tr class="audit-row border-b border-borderc" data-module="Member Management">
+            <td class="px-5 py-4 font-semibold text-ink">13 Des 2026, 16.45</td>
+            <td class="px-5 py-4 text-ink">admin@polban.ac.id</td>
+            <td class="px-5 py-4 font-semibold text-ink">Anggota Diubah</td>
+            <td class="px-5 py-4 text-ink-muted">Member Management</td>
+            <td class="px-5 py-4 text-xs text-ink-muted">Tier anggota diubah ke Premium</td>
+            <td class="px-5 py-4 text-right"><span class="badge" style="background:#2e8b57">Sukses</span></td>
+          </tr>
+          <tr class="audit-row" data-module="Article">
+            <td class="px-5 py-4 font-semibold text-ink">12 Des 2026, 11.20</td>
+            <td class="px-5 py-4 text-ink">admin@polban.ac.id</td>
+            <td class="px-5 py-4 font-semibold text-ink">Artikel Dipublish</td>
+            <td class="px-5 py-4 text-ink-muted">Article</td>
+            <td class="px-5 py-4 text-xs text-ink-muted">Artikel "5 Tips CV" dipublish</td>
+            <td class="px-5 py-4 text-right"><span class="badge" style="background:#2e8b57">Sukses</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="auditEmpty" class="hidden px-5 py-8 text-center text-sm text-ink-muted">Tidak ada log pada modul ini.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ SITE FOOTER (sesuai pen.dev Site Footer) ============ -->
+<footer class="border-t border-borderc bg-ink text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-10">
+    <div class="flex flex-col gap-4">
+      <img src="frontend/public/brand/logo.png" alt="Diploma Corner" class="h-40 w-40 object-contain" />
+      <p class="max-w-sm text-sm text-white/70">Komunitas mahasiswa &amp; lulusan diploma Polban.</p>
+      <a href="https://instagram.com/diplomacorner" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+        <img src="frontend/public/brand/ic-instagram.png" alt="" class="h-4 w-4" /> @diplomacorner
+      </a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-white/50">Program</h3>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('routine');return false" class="text-sm text-white/80 hover:text-white">#PojokNgopi</a>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('routine');return false" class="text-sm text-white/80 hover:text-white">#PojokNgaji</a>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('routine');return false" class="text-sm text-white/80 hover:text-white">#PojokSehat</a>
+      <a href="#" onclick="gotoPage('beranda');scrollToId('routine');return false" class="text-sm text-white/80 hover:text-white">#SafariKajian</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-white/50">Komunitas</h3>
+      <a href="#" onclick="gotoPage('article-list');return false" class="text-sm text-white/80 hover:text-white">Tentang</a>
+      <a href="#" onclick="gotoPage('testimonial-list');return false" class="text-sm text-white/80 hover:text-white">Pengurus</a>
+      <a href="#" onclick="gotoPage('faq');return false" class="text-sm text-white/80 hover:text-white">Kontak</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10 px-6 py-5 text-center text-xs text-white/50 lg:px-10">&copy; 2026 Diploma Corner &middot; One Purpose, Zero Fear</div>
+</footer>
+
+<script>
+// ---------- Page navigation ----------
+function gotoPage(id) {
+  document.querySelectorAll('.proto-page').forEach(function(p) { p.classList.remove('active'); });
+  var el = document.getElementById('page-' + id);
+  if (el) el.classList.add('active');
+  var sel = document.getElementById('protoSelect');
+  if (sel) sel.value = id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'lms-test') { startTestTimer(); }
+  if (id === 'otp') { startOtpTimer(); }
+  lucide.createIcons();
+}
+function scrollToId(id) {
+  setTimeout(function() {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+// ---------- Login ----------
+function togglePass(id, btn) {
+  var inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.innerHTML = '<i data-lucide="' + (inp.type === 'password' ? 'eye' : 'eye-off') + '" class="h-[18px] w-[18px]"></i>';
+  lucide.createIcons();
+}
+function selectRole(btn) {
+  document.querySelectorAll('.role-pill').forEach(function(b) { b.style.background = '#8e8b84'; b.style.color = '#fff'; });
+  btn.style.background = '#ffc045'; btn.style.color = '#fff';
+  window.__loginRole = btn.getAttribute('data-role');
+}
+function loginSubmit() {
+  var role = window.__loginRole || 'management';
+  if (role === 'management') gotoPage('member-management');
+  else gotoPage('dashboard-member');
+}
+function selectGender(btn) {
+  document.querySelectorAll('.gender-pill').forEach(function(b) { b.style.background = '#8e8b84'; });
+  btn.style.background = '#ffc045';
+}
+
+// ---------- OTP ----------
+var otpInterval = null;
+function startOtpTimer() {
+  var el = document.getElementById('otpTimer');
+  if (!el) return;
+  var secs = 30;
+  el.textContent = '(00:30)';
+  clearInterval(otpInterval);
+  otpInterval = setInterval(function() {
+    secs--;
+    if (secs < 0) { clearInterval(otpInterval); el.textContent = ''; return; }
+    el.textContent = '(00:' + String(secs).padStart(2, '0') + ')';
+  }, 1000);
+}
+function resendOtp(btn) {
+  alert('Kode OTP dikirim ulang (prototype)');
+  startOtpTimer();
+}
+document.addEventListener('input', function(e) {
+  if (e.target.classList && e.target.classList.contains('otp-digit')) {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 1);
+    if (e.target.value && e.target.nextElementSibling) e.target.nextElementSibling.focus();
+  }
+  if (e.target.classList && e.target.classList.contains('otp-digit') && !e.target.value && e.target.previousElementSibling) {
+    e.target.previousElementSibling.focus();
+  }
+});
+
+// ---------- Generic pill group ----------
+function selectPillGroup(btn) {
+  var cls = btn.className;
+  // find sibling pills sharing a class token
+  var siblings = btn.parentElement.querySelectorAll('button.pill');
+  siblings.forEach(function(b) { b.style.background = '#8e8b84'; b.style.color = '#fff'; b.style.border = 'none'; });
+  btn.style.background = '#ffc045'; btn.style.color = '#fff'; btn.style.border = 'none';
+}
+
+// ---------- Tags ----------
+function addTag() {
+  var input = document.getElementById('tagInput');
+  var val = input.value.trim();
+  if (!val) return;
+  if (val.charAt(0) !== '#') val = '#' + val;
+  var box = document.getElementById('tagBox');
+  var span = document.createElement('span');
+  span.className = 'pill pill-soft cursor-default';
+  span.innerHTML = val + ' <button type="button" class="ml-1" onclick="this.parentElement.remove()"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>';
+  box.insertBefore(span, input.parentElement === box ? input : box.lastChild);
+  input.value = '';
+  lucide.createIcons();
+}
+
+// ---------- Image preview ----------
+function previewImage(input, targetId) {
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = document.getElementById(targetId);
+    if (img) { img.src = e.target.result; img.classList.remove('hidden'); }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---------- Member management ----------
+var memberTierFilter = 'all';
+function filterTier(btn, tier) {
+  selectPillGroup(btn);
+  memberTierFilter = tier;
+  filterMembers();
+}
+function filterMembers() {
+  var q = (document.getElementById('memberSearch').value || '').toLowerCase();
+  var rows = document.querySelectorAll('.member-row');
+  var visible = 0;
+  rows.forEach(function(r) {
+    var matchName = r.getAttribute('data-name').toLowerCase().indexOf(q) !== -1;
+    var matchTier = memberTierFilter === 'all' || r.getAttribute('data-tier') === memberTierFilter;
+    var show = matchName && matchTier;
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('memberEmpty').classList.toggle('hidden', visible > 0);
+}
+function toggleMemberStatus(btn) {
+  var row = btn.closest('.member-row');
+  var badge = row.querySelector('.member-status');
+  if (!badge) return;
+  if (badge.textContent.trim() === 'Aktif') {
+    badge.textContent = 'Suspended'; badge.style.background = '#d64532';
+    btn.textContent = 'Aktifkan'; btn.style.background = '#2e8b57';
+  } else {
+    badge.textContent = 'Aktif'; badge.style.background = '#2e8b57';
+    btn.textContent = 'Nonaktifkan'; btn.style.background = '#d64532';
+  }
+}
+
+// ---------- LMS catalog ----------
+function filterCourses(btn, cat) {
+  selectPillGroup(btn);
+  var visible = 0;
+  document.querySelectorAll('.course-card').forEach(function(c) {
+    var show = cat === 'all' || c.getAttribute('data-cat') === cat;
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('courseEmpty').classList.toggle('hidden', visible > 0);
+}
+
+// ---------- LMS learning ----------
+function playLesson(btn, title) {
+  alert('Memutar materi: ' + title + ' (prototype)');
+}
+function markModuleDone(btn) {
+  btn.innerHTML = '<i data-lucide="check-circle-2"></i> Ditandai Selesai';
+  btn.style.background = '#e3f3ea'; btn.style.color = '#2e8b57'; btn.style.borderColor = '#2e8b57';
+  lucide.createIcons();
+}
+
+// ---------- LMS Test ----------
+var testQuestions = [
+  { q: 'Apa elemen paling penting dalam sebuah CV yang menarik perhatian HRD?', opts: ['Desain yang warna-warni dan menarik', 'Ringkasan profesional yang singkat dan relevan', 'Daftar hobi dan minat pribadi yang panjang', 'Foto diri dalam ukuran besar'], answer: 1 },
+  { q: 'Dalam wawancara kerja, sikap apa yang sebaiknya dihindari?', opts: ['Mendengarkan pertanyaan dengan baik', 'Datang terlambat 15 menit', 'Menjawab dengan jujur dan percaya diri', 'Berpakaian rapi dan profesional'], answer: 1 },
+  { q: 'Apa fungsi utama LinkedIn untuk fresh graduate?', opts: ['Mencari rekomendasi film', 'Membangun personal branding dan jaringan profesional', 'Bermain game online', 'Menjual barang bekas'], answer: 1 },
+  { q: 'Strategi terbaik saat mencari lowongan kerja adalah...', opts: ['Hanya melamar lewat kenalan', 'Membuat daftar target perusahaan dan melamar secara konsisten', 'Menunggu panggilan dari perusahaan', 'Mengirim lamaran ke semua perusahaan tanpa seleksi'], answer: 1 },
+  { q: 'Apa yang dimaksud dengan "softskill"?', opts: ['Kemampuan menggunakan komputer', 'Kemampuan interpersonal seperti komunikasi dan kerja sama tim', 'Kemampuan menulis kode', 'Kemampuan menganalisis data'], answer: 1 },
+  { q: 'Saat ditanya kelemahan dalam wawancara, jawaban terbaik adalah...', opts: ['Mengakui tidak punya kelemahan', 'Menyebutkan kelemahan yang tidak relevan', 'Menyebutkan kelemahan asli beserta upaya memperbaikinya', 'Mengalihkan topik pembicaraan'], answer: 2 },
+  { q: 'Headline LinkedIn yang baik berisi...', opts: ['Hanya nama kampus', 'Peran/jenis pekerjaan dan nilai yang ditawarkan', 'Kutipan motivasi favorit', 'Nama hobi pribadi'], answer: 1 },
+  { q: 'Email lamaran yang profesional sebaiknya...', opts: ['Menggunakan subjek kosong', 'Memiliki subjek jelas dan isi singkat terstruktur', 'Menggunakan bahasa tidak formal', 'Dilampiri foto selfie'], answer: 1 },
+  { q: 'Apa keuntungan memiliki sertifikat dari LMS?', opts: ['Tidak ada keuntungan', 'Menambah kredibilitas keterampilan di mata rekruter', 'Menggantikan ijazah', 'Menjamin diterima kerja'], answer: 1 },
+  { q: 'Dalam kerja tim, kontribusi terbaik adalah...', opts: ['Mengerjakan semua tugas sendiri', 'Berkomunikasi aktif dan menyelesaikan bagian sendiri tepat waktu', 'Menghindari rapat tim', 'Menunggu diperintah terus-menerus'], answer: 1 },
+  { q: 'Negosiasikan gaji sebaiknya dilakukan...', opts: ['Di awal proses lamaran', 'Setelah menerima penawaran resmi', 'Saat wawancara pertama', 'Tidak perlu dibahas sama sekali'], answer: 1 },
+  { q: 'Profil LinkedIn tanpa foto profil sebaiknya...', opts: ['Dibiarkan saja', 'Diisi foto profesional yang jelas', 'Diisi logo favorit', 'Dikosongkan selamanya'], answer: 1 },
+  { q: 'Manajemen waktu yang efektif untuk fresh graduate berarti...', opts: ['Bekerja lembur setiap hari', 'Memprioritaskan tugas dan menetapkan tenggat realistis', 'Menghindari semua tenggat', 'Fokus pada satu tugas tanpa jeda'], answer: 1 },
+  { q: 'Pertanyaan yang baik untuk diajukan ke pewawancara di akhir sesi adalah...', opts: ['"Berapa gaji lembur?"', '"Apa tantangan utama di posisi ini dan bagaimana tim mengatasinya?"', '"Bolehkah pulang cepat?"', '"Kapan saya mulai cuti?"'], answer: 1 },
+  { q: 'CV satu halaman umumnya cocok untuk...', opts: ['Semua orang tanpa kecuali', 'Fresh graduate dengan pengalaman terbatas', 'Direktur dengan 20 tahun pengalaman', 'Tidak ada yang cocok'], answer: 1 },
+  { q: 'Networking profesional paling efektif dibangun melalui...', opts: ['Mengumpulkan kartu nama sebanyak mungkin', 'Membangun relasi yang tulus dan saling membantu', 'Menghubungi orang asing tanpa konteks', 'Hanya mengikuti acara besar'], answer: 1 },
+  { q: 'Referensi dalam CV sebaiknya...', opts: ['Dicantumkan kontak pribadi semua teman', 'Dicanantumkan bila diminta atau dari pihak yang relevan', 'Dikosongkan tanpa penjelasan', 'Menggunakan nama orang terkenal'], answer: 1 },
+  { q: 'Keterampilan hardskill adalah...', opts: ['Kemampuan berempati', 'Kemampuan teknis yang dapat diukur seperti pemrograman', 'Kemampuan memimpin tim', 'Kemampuan berkomunikasi'], answer: 1 },
+  { q: 'Setelah lulus, langkah pertama membangun karir adalah...', opts: ['Menunggu tawaran datang', 'Memperbarui CV dan LinkedIn, aktif melamar', 'Berhenti belajar', 'Menghindari semua lowongan'], answer: 1 },
+  { q: 'Feedback negatif dalam wawancara sebaiknya disikapi dengan...', opts: ['Meninggalkan ruangan', 'Mendengarkan dan bertanya cara memperbaiki untuk kesempatan berikutnya', 'Membantah pewawancara', 'Mengabaikannya sama sekali'], answer: 1 }
+];
+var testCurrent = 0;
+var testAnswers = new Array(testQuestions.length).fill(null);
+var testFlagged = new Array(testQuestions.length).fill(false);
+var testTimerInterval = null;
+
+function renderTestQuestion() {
+  var q = testQuestions[testCurrent];
+  document.getElementById('testQLabel').textContent = 'Soal ' + (testCurrent + 1) + ' dari ' + testQuestions.length;
+  document.getElementById('testQText').textContent = q.q;
+  var wrap = document.getElementById('testQOptions');
+  wrap.innerHTML = '';
+  q.opts.forEach(function(opt, i) {
+    var letters = ['A', 'B', 'C', 'D'];
+    var sel = testAnswers[testCurrent] === i;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'test-opt' + (sel ? ' selected' : '');
+    btn.innerHTML = '<span class="radio">' + letters[i] + '</span><span>' + opt + '</span>';
+    btn.onclick = function() { selectTestOption(i); };
+    wrap.appendChild(btn);
+  });
+  renderTestNav();
+  updateFlagBtn();
+}
+function selectTestOption(i) {
+  testAnswers[testCurrent] = i;
+  renderTestQuestion();
+}
+function renderTestNav() {
+  var grid = document.getElementById('testNavGrid');
+  grid.innerHTML = '';
+  testQuestions.forEach(function(_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'test-nav-btn relative' + (i === testCurrent ? ' current' : '') + (testAnswers[i] !== null ? ' answered' : '') + (testFlagged[i] ? ' flagged' : '');
+    b.textContent = i + 1;
+    b.onclick = (function(idx) { return function() { testCurrent = idx; renderTestQuestion(); }; })(i);
+    grid.appendChild(b);
+  });
+  var answered = testAnswers.filter(function(a) { return a !== null; }).length;
+  document.getElementById('testNavInfo').textContent = answered + ' dari ' + testQuestions.length + ' soal dijawab';
+}
+function updateFlagBtn() {
+  var btn = document.getElementById('testFlagBtn');
+  btn.style.background = testFlagged[testCurrent] ? '#fbe6e2' : '#f4f4f2';
+  btn.querySelector('svg').style.color = testFlagged[testCurrent] ? '#d64532' : '';
+}
+function toggleFlag() {
+  testFlagged[testCurrent] = !testFlagged[testCurrent];
+  renderTestQuestion();
+}
+function testPrev() { if (testCurrent > 0) { testCurrent--; renderTestQuestion(); } }
+function testNext() { if (testCurrent < testQuestions.length - 1) { testCurrent++; renderTestQuestion(); } }
+function startTestTimer() {
+  var el = document.getElementById('testTimer');
+  if (!el) return;
+  var secs = 29 * 60 + 58;
+  clearInterval(testTimerInterval);
+  testTimerInterval = setInterval(function() {
+    secs = Math.max(0, secs - 1);
+    var m = Math.floor(secs / 60), s = secs % 60;
+    el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    if (secs === 0) { clearInterval(testTimerInterval); submitTest(true); }
+  }, 1000);
+}
+function submitTest(auto) {
+  var answered = testAnswers.filter(function(a) { return a !== null; }).length;
+  if (!auto && answered < testQuestions.length) {
+    if (!confirm('Baru ' + answered + ' dari ' + testQuestions.length + ' soal yang dijawab. Kumpulkan sekarang juga?')) return;
+  }
+  var correct = 0;
+  testQuestions.forEach(function(q, i) { if (testAnswers[i] === q.answer) correct++; });
+  var score = Math.round((correct / testQuestions.length) * 100);
+  clearInterval(testTimerInterval);
+  alert('Ujian selesai dikumpulkan!\n\nSkor Anda: ' + score + '\nJawaban benar: ' + correct + ' dari ' + testQuestions.length + '\nStatus: ' + (score >= 70 ? 'LULUS â€” Sertifikat Persiapan Kerja diterbitkan' : 'BELUM LULUS â€” silakan pelajari ulang materi') + (auto ? '\n\nWaktu habis â€” jawaban otomatis dikumpulkan.' : ''));
+  gotoPage('lms-progress');
+}
+
+// ---------- CV ----------
+function syncCv(targetId, value) {
+  var el = document.getElementById(targetId);
+  if (el) el.textContent = value || 'â€”';
+}
+function selectFormat(btn, fmt) {
+  document.getElementById('fmtPdf').style.background = '#fff';
+  document.getElementById('fmtPdf').style.color = '#1a1a1a';
+  document.getElementById('fmtPdf').style.border = '1.5px solid #1a1a1a';
+  document.getElementById('fmtDocx').style.background = '#fff';
+  document.getElementById('fmtDocx').style.color = '#1a1a1a';
+  document.getElementById('fmtDocx').style.border = '1.5px solid #1a1a1a';
+  btn.style.background = '#ffc045'; btn.style.color = '#fff'; btn.style.border = 'none';
+  document.getElementById('cvFileName').textContent = fmt === 'PDF' ? 'CV_Hafsah_Tisnasari.pdf' : 'CV_Hafsah_Tisnasari.docx';
+}
+var cvDownloading = false;
+function downloadCv() {
+  if (cvDownloading) return;
+  cvDownloading = true;
+  var btn = document.getElementById('cvDownloadBtn');
+  var bar = document.getElementById('cvDownloadBar');
+  btn.setAttribute('disabled', '');
+  btn.innerHTML = 'Mengunduh...';
+  bar.innerHTML = '<div class="progress-track"><div id="cvProgressFill" class="progress-fill" style="width:0%"></div></div>';
+  var pct = 0;
+  var iv = setInterval(function() {
+    pct += Math.random() * 18 + 6;
+    if (pct >= 100) {
+      pct = 100;
+      clearInterval(iv);
+      var fill = document.getElementById('cvProgressFill');
+      if (fill) fill.style.width = '100%';
+      setTimeout(function() {
+        bar.innerHTML = '<p class="flex items-center justify-center gap-2 text-sm font-semibold text-success"><i data-lucide="check-circle-2" class="h-4 w-4"></i> CV berhasil diunduh</p>';
+        btn.removeAttribute('disabled');
+        btn.innerHTML = 'Unduh Lagi <i data-lucide="download"></i>';
+        lucide.createIcons();
+        cvDownloading = false;
+      }, 350);
+    }
+    var f = document.getElementById('cvProgressFill');
+    if (f) f.style.width = pct + '%';
+  }, 180);
+}
+
+// ---------- Jobs ----------
+var jobTypeFilter = 'all';
+function filterJobsType(btn, type) {
+  selectPillGroup(btn);
+  jobTypeFilter = type;
+  filterJobs();
+}
+function filterJobs() {
+  var q = (document.getElementById('jobSearch').value || '').toLowerCase();
+  var visible = 0;
+  document.querySelectorAll('.job-card').forEach(function(c) {
+    var matchQ = c.getAttribute('data-name').toLowerCase().indexOf(q) !== -1;
+    var matchT = jobTypeFilter === 'all' || c.getAttribute('data-type') === jobTypeFilter;
+    var show = matchQ && matchT;
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('jobEmpty').classList.toggle('hidden', visible > 0);
+}
+
+// ---------- Articles ----------
+function filterArticles(btn, cat) {
+  selectPillGroup(btn);
+  var visible = 0;
+  document.querySelectorAll('.article-card').forEach(function(c) {
+    var show = cat === 'all' || c.getAttribute('data-cat') === cat;
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('articleEmpty').classList.toggle('hidden', visible > 0);
+}
+
+// ---------- Testimonial ----------
+function setRating(n) {
+  document.querySelectorAll('#ratingStars .star-btn').forEach(function(s, i) {
+    s.classList.toggle('text-primary', i < n);
+    s.classList.toggle('text-ink-subtle', i >= n);
+  });
+}
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  var icon = el.querySelector('svg');
+  if (icon) icon.style.display = el.classList.contains('checked') ? '' : 'none';
+}
+
+// ---------- FAQ ----------
+function filterFaq() {
+  var q = (document.getElementById('faqSearch').value || '').toLowerCase();
+  var visible = 0;
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    var show = item.getAttribute('data-q').toLowerCase().indexOf(q) !== -1 || item.textContent.toLowerCase().indexOf(q) !== -1;
+    item.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('faqEmpty').classList.toggle('hidden', visible > 0);
+}
+
+// ---------- Audit ----------
+function filterAudit() {
+  var v = document.getElementById('auditFilter').value;
+  var visible = 0;
+  document.querySelectorAll('#auditRows .audit-row').forEach(function(r) {
+    var show = v === 'all' || r.getAttribute('data-module') === v;
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('auditEmpty').classList.toggle('hidden', visible > 0);
+}
+
+// ---------- Init ----------
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  renderTestQuestion();
+  // show beranda by default
+  gotoPage('beranda');
+});
+</script>
+</body>
+</html>
+
