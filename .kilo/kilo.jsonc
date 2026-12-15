@@ -1,4 +1,19 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "snapshot": false
+  "snapshot": false,
+  "mcp": {
+    "pencil": {
+      "type": "local",
+      "command": [
+        "C:\\Users\\haris\\.vscode\\extensions\\highagency.pencildev-0.6.87\\out\\mcp-server-windows-x64.exe",
+        "--app",
+        "visual_studio_code"
+      ],
+      "enabled": true,
+      "timeout": 30000
+    }
+  },
+  "permission": {
+    "pencil_*": "allow"
+  }
 }

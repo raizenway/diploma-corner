@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { nav } from "@/lib/content";
-import { SiteButton } from "./button";
 
 /**
  * Matches the `Site Header` component in UIUX/draft_v1.pen: logo + nav
@@ -38,9 +37,12 @@ export function SiteHeader() {
           <span className="hidden font-display text-sm font-medium text-ink-subtle lg:inline">
             One Purpose, Zero Fear
           </span>
-          <SiteButton variant="dark" size="sm" icon={false}>
+          <Link
+            href="/masuk"
+            className="inline-flex shrink-0 items-center justify-center rounded-pill bg-ink px-5 py-2.5 font-body text-sm font-bold italic text-white transition-colors hover:bg-ink/90"
+          >
             Masuk
-          </SiteButton>
+          </Link>
         </div>
       </div>
     </header>

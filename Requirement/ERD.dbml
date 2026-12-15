@@ -1,0 +1,474 @@
+// Diploma Corner Platform - ERD DBML
+// Diperbarui berdasarkan ERD.md versi 3 (13 Desember 2026), selaras dengan SRS v0.5 approved.
+// Project: (nama_project: 'Diploma Corner Platform')
+
+Enum user_role {
+  management
+  member
+}
+
+Enum user_status {
+  pending_verification
+  active
+  suspended
+}
+
+Enum gender {
+  male
+  female
+}
+
+Enum membership_tier {
+  free
+  premium
+}
+
+Enum tier_source {
+  manual_admin
+  payment_gateway
+}
+
+Enum event_mode {
+  online
+  offline
+  hybrid
+}
+
+Enum event_status {
+  draft
+  published
+  completed
+  cancelled
+}
+
+Enum registrant_type {
+  member
+  guest
+}
+
+Enum registration_status {
+  registered
+  waiting
+  cancelled
+  attended
+}
+
+Enum progress_status {
+  not_started
+  in_progress
+  completed
+}
+
+Enum test_option {
+  a
+  b
+  c
+  d
+}
+
+Enum job_posting_type {
+  loker
+  magang
+}
+
+Enum employment_type {
+  full_time
+  part_time
+  contract
+  magang
+}
+
+Enum work_system {
+  on_site
+  remote
+  hybrid
+  flexible
+}
+
+Enum job_status {
+  draft
+  published
+}
+
+Enum article_status {
+  draft
+  published
+}
+
+Table users {
+  id uuid [pk, default: "gen_random_uuid()"]
+  email text [unique, not null]
+  password_hash text [not null]
+  role user_role [not null]
+  status user_status [not null, default: 'active']
+  failed_login_count integer [default: 0]
+  locked_until timestamptz [null]
+  password_reset_token_hash text [null]
+  password_reset_expires_at timestamptz [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    email [unique]
+    (role, status)
+  }
+}
+
+Table member_profiles {
+  id uuid [pk, default: "gen_random_uuid()"]
+  user_id uuid [unique, not null]
+  full_name text [not null]
+  whatsapp_number text [unique, not null]
+  instagram_handle text [null]
+  birth_place text [null]
+  birth_date date [null]
+  domicile_city text [null]
+  origin_address text [null]
+  campus text [null]
+  major text [null]
+  batch_year integer [null]
+  registration_reason text [null]
+  gender gender [null]
+  profile_photo_url text [null]
+  membership_tier membership_tier [not null, default: 'free']
+  cv_summary text [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    user_id [unique]
+    whatsapp_number [unique]
+  }
+}
+
+Table membership_tier_history {
+  id uuid [pk, default: "gen_random_uuid()"]
+  member_id uuid [ref: > member_profiles.id, not null]
+  tier membership_tier [not null]
+  source tier_source [not null, default: 'manual_admin']
+  payment_reference text [null]
+  changed_by uuid [ref: > users.id, null]
+  starts_at timestamptz [not null, default: "now()"]
+  ends_at timestamptz [null]
+  created_at timestamptz [default: "now()"]
+}
+
+Table event_categories {
+  id uuid [pk, default: "gen_random_uuid()"]
+  name text [unique, not null]
+  is_active boolean [not null, default: true]
+  created_by uuid [ref: > users.id, null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table events {
+  id uuid [pk, default: "gen_random_uuid()"]
+  title text [not null]
+  hashtag_prefix text [null]
+  hashtag_suffix text [null]
+  description text [null]
+  category_id uuid [ref: > event_categories.id, not null]
+  mode event_mode [not null]
+  location_text text [null, note: 'Diisi bila offline/hybrid']
+  online_link text [null, note: 'Diisi bila online/hybrid']
+  speaker_name text [null]
+  speaker_role text [null]
+  speaker_photo_url text [null]
+  poster_url text [not null]
+  scheduled_at timestamptz [not null]
+  ends_at timestamptz [not null]
+  quota_total integer [not null]
+  status event_status [not null, default: 'draft']
+  completed_at timestamptz [null]
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    category_id
+    (status, scheduled_at)
+  }
+
+  checks {
+    quota_total: "quota_total > 0"
+    ends_at_after_start: "ends_at > scheduled_at"
+    mode_coherence: "(mode = 'online' AND online_link IS NOT NULL AND location_text IS NULL) OR (mode = 'offline' AND location_text IS NOT NULL AND online_link IS NULL) OR (mode = 'hybrid' AND location_text IS NOT NULL AND online_link IS NOT NULL)"
+  }
+}
+
+Table event_registrations {
+  id uuid [pk, default: "gen_random_uuid()"]
+  event_id uuid [ref: > events.id, not null]
+  registrant_type registrant_type [not null]
+  member_id uuid [ref: > member_profiles.id, null]
+  guest_full_name text [null]
+  guest_whatsapp text [null]
+  guest_email text [null]
+  guest_campus text [null]
+  guest_major text [null]
+  guest_instagram text [null]
+  guest_batch_year integer [null]
+  guest_gender gender [null]
+  guest_domicile text [null]
+  status registration_status [not null, default: 'registered']
+  attended_at timestamptz [null]
+  attended_by uuid [ref: > users.id, null]
+  cancelled_at timestamptz [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    event_id
+    member_id
+    (event_id, status, created_at) [name: 'idx_event_registrations_queue', note: 'FIFO queue for waiting-list promotion (FR-009)']
+    (event_id, member_id) [unique, name: 'uq_event_registrations_member_active', note: 'Partial unique WHERE member_id IS NOT NULL AND status IN (registered, waiting, attended) - anti-duplicate active registration (FR-007)']
+    (event_id, guest_whatsapp) [unique, name: 'uq_event_registrations_guest_active', note: 'Partial unique WHERE registrant_type = guest AND status IN (registered, waiting, attended) - anti-duplicate active registration (FR-007)']
+  }
+
+  checks {
+    registrant_identity: "(registrant_type = 'member' AND member_id IS NOT NULL) OR (registrant_type = 'guest' AND guest_full_name IS NOT NULL AND guest_whatsapp IS NOT NULL AND guest_email IS NOT NULL AND guest_campus IS NOT NULL AND guest_major IS NOT NULL AND guest_instagram IS NOT NULL AND guest_batch_year IS NOT NULL AND guest_gender IS NOT NULL AND guest_domicile IS NOT NULL)"
+    attended_fields: "status <> 'attended' OR (attended_at IS NOT NULL AND attended_by IS NOT NULL)"
+  }
+}
+
+Table event_photos {
+  id uuid [pk, default: "gen_random_uuid()"]
+  event_id uuid [ref: > events.id, not null]
+  photo_url text [not null]
+  caption text [null]
+  uploaded_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+}
+
+Table lms_modules {
+  id uuid [pk, default: "gen_random_uuid()"]
+  title text [not null]
+  description text [null]
+  pdf_url text [not null]
+  access_tier membership_tier [not null, default: 'free']
+  order_index integer [not null, default: 0]
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (access_tier, order_index)
+  }
+}
+
+Table lms_module_progress {
+  id uuid [pk, default: "gen_random_uuid()"]
+  module_id uuid [ref: > lms_modules.id, not null]
+  member_id uuid [ref: > member_profiles.id, not null]
+  status progress_status [not null, default: 'not_started']
+  last_viewed_at timestamptz [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (module_id, member_id) [unique]
+    member_id
+  }
+}
+
+Table lms_tests {
+  id uuid [pk, default: "gen_random_uuid()"]
+  title text [not null]
+  description text [null]
+  access_tier membership_tier [not null, default: 'free']
+  duration_minutes integer [not null]
+  passing_score numeric [not null]
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    access_tier
+  }
+
+  checks {
+    duration_positive: "duration_minutes > 0"
+    passing_score_range: "passing_score >= 0 AND passing_score <= 100"
+  }
+}
+
+Table lms_test_questions {
+  id uuid [pk, default: "gen_random_uuid()"]
+  test_id uuid [ref: > lms_tests.id, not null]
+  question_text text [not null]
+  option_a text [not null]
+  option_b text [not null]
+  option_c text [null]
+  option_d text [null]
+  correct_option test_option [not null]
+  order_index integer [not null, default: 0]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (test_id, order_index)
+  }
+}
+
+Table lms_test_attempts {
+  id uuid [pk, default: "gen_random_uuid()"]
+  test_id uuid [ref: > lms_tests.id, not null]
+  member_id uuid [ref: > member_profiles.id, not null]
+  started_at timestamptz [not null, default: "now()"]
+  submitted_at timestamptz [null]
+  score numeric [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (member_id, test_id, started_at)
+  }
+}
+
+Table lms_test_answers {
+  id uuid [pk, default: "gen_random_uuid()"]
+  attempt_id uuid [ref: > lms_test_attempts.id, not null]
+  question_id uuid [ref: > lms_test_questions.id, not null]
+  selected_option test_option [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (attempt_id, question_id) [unique]
+  }
+}
+
+Table cv_templates {
+  id uuid [pk, default: "gen_random_uuid()"]
+  name text [not null]
+  layout_key text [unique, not null]
+  preview_image_url text [null]
+  is_active boolean [not null, default: true]
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table member_cvs {
+  id uuid [pk, default: "gen_random_uuid()"]
+  member_id uuid [ref: > member_profiles.id, not null]
+  template_id uuid [ref: > cv_templates.id, not null]
+  generated_file_url text [null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table cv_education_entries {
+  id uuid [pk, default: "gen_random_uuid()"]
+  member_id uuid [ref: > member_profiles.id, not null]
+  institution text [not null]
+  degree text [null]
+  major text [null]
+  start_year integer [null]
+  end_year integer [null]
+  order_index integer [not null, default: 0]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table cv_experience_entries {
+  id uuid [pk, default: "gen_random_uuid()"]
+  member_id uuid [ref: > member_profiles.id, not null]
+  organization text [not null]
+  role_title text [null]
+  start_date date [null]
+  end_date date [null]
+  description text [null]
+  order_index integer [not null, default: 0]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table cv_skills {
+  id uuid [pk, default: "gen_random_uuid()"]
+  member_id uuid [ref: > member_profiles.id, not null]
+  skill_name text [not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (member_id, skill_name) [unique]
+  }
+}
+
+Table job_postings {
+  id uuid [pk, default: "gen_random_uuid()"]
+  title text [not null]
+  company_name text [not null]
+  company_logo_url text [null]
+  location_text text [not null]
+  description text [null]
+  qualification text [null]
+  posting_type job_posting_type [not null]
+  employment_type employment_type [not null]
+  work_system work_system [not null]
+  salary_text text [null]
+  duration_text text [null]
+  contact_email text [null]
+  contact_whatsapp text [null]
+  external_registration_url text [not null]
+  application_deadline timestamptz [not null]
+  status job_status [not null, default: 'draft']
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    (status, application_deadline)
+    posting_type
+  }
+}
+
+Table articles {
+  id uuid [pk, default: "gen_random_uuid()"]
+  title text [not null]
+  slug text [unique, not null]
+  content text [not null]
+  cover_image_url text [null]
+  status article_status [not null, default: 'draft']
+  published_at timestamptz [null]
+  author_id uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+
+  indexes {
+    slug [unique]
+    (status, published_at)
+  }
+
+  checks {
+    published_at_required: "status <> 'published' OR published_at IS NOT NULL"
+  }
+}
+
+Table faqs {
+  id uuid [pk, default: "gen_random_uuid()"]
+  question text [not null]
+  answer text [not null]
+  order_index integer [not null, default: 0]
+  created_by uuid [ref: > users.id, not null]
+  created_at timestamptz [default: "now()"]
+  updated_at timestamptz [default: "now()"]
+}
+
+Table audit_logs {
+  id uuid [pk, default: "gen_random_uuid()"]
+  actor_id uuid [ref: > users.id, null]
+  action text [not null]
+  entity_type text [not null]
+  entity_id uuid [not null]
+  changes jsonb [null]
+  created_at timestamptz [default: "now()"]
+
+  indexes {
+    actor_id
+    (entity_type, entity_id)
+    created_at
+  }
+}

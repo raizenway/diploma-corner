@@ -1,319 +1,398 @@
--- Proposed schema per Requirement/Entity Relationship Diagram - Draf.md.
--- DRAFT: pending stakeholder review: adjust after the ERD is confirmed.
+-- 0002_schema.up.sql
+-- Diploma Corner Platform - skema utama (amendemen draf berdasarkan ERD.md versi 3 / SRS v0.5 approved).
+-- CATATAN: migrasi ini adalah draf yang diamendemen sebelum diterapkan ke database persisten mana pun;
+--          bila statusnya berubah menjadi sudah-terpakai, perubahan berikutnya wajib migrasi baru.
+-- Membutuhkan: ekstensi pgcrypto (gen_random_uuid) -- dibuat oleh 0001_init.
 
+BEGIN;
+
+-- ============================================================
+-- Enum types
+-- ============================================================
 CREATE TYPE user_role AS ENUM ('management', 'member');
 CREATE TYPE user_status AS ENUM ('pending_verification', 'active', 'suspended');
+CREATE TYPE gender AS ENUM ('male', 'female');
 CREATE TYPE membership_tier AS ENUM ('free', 'premium');
 CREATE TYPE tier_source AS ENUM ('manual_admin', 'payment_gateway');
-CREATE TYPE gender_type AS ENUM ('male', 'female');
-CREATE TYPE event_category AS ENUM ('seminar', 'workshop', 'olahraga');
-CREATE TYPE event_mode AS ENUM ('online', 'offline');
+CREATE TYPE event_mode AS ENUM ('online', 'offline', 'hybrid');
 CREATE TYPE event_status AS ENUM ('draft', 'published', 'completed', 'cancelled');
 CREATE TYPE registrant_type AS ENUM ('member', 'guest');
-CREATE TYPE registration_status AS ENUM ('registered', 'cancelled');
-CREATE TYPE module_progress_status AS ENUM ('not_started', 'in_progress', 'completed');
+CREATE TYPE registration_status AS ENUM ('registered', 'waiting', 'cancelled', 'attended');
+CREATE TYPE progress_status AS ENUM ('not_started', 'in_progress', 'completed');
 CREATE TYPE test_option AS ENUM ('a', 'b', 'c', 'd');
 CREATE TYPE job_posting_type AS ENUM ('loker', 'magang');
-CREATE TYPE content_status AS ENUM ('draft', 'published');
-CREATE TYPE testimonial_status AS ENUM ('pending', 'approved', 'rejected');
+CREATE TYPE employment_type AS ENUM ('full_time', 'part_time', 'contract', 'magang');
+CREATE TYPE work_system AS ENUM ('on_site', 'remote', 'hybrid', 'flexible');
+CREATE TYPE job_status AS ENUM ('draft', 'published');
+CREATE TYPE article_status AS ENUM ('draft', 'published');
 
--- 3.1 Autentikasi & Keanggotaan
-
+-- ============================================================
+-- Autentikasi & Keanggotaan (FR-001 s.d. FR-005, FR-033, FR-034)
+-- ============================================================
 CREATE TABLE users (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    email TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL,
-    role user_role NOT NULL,
-    status user_status NOT NULL DEFAULT 'pending_verification',
-    failed_login_count INT NOT NULL DEFAULT 0,
-    locked_until TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    email                       text NOT NULL UNIQUE,
+    password_hash               text NOT NULL,
+    role                        user_role NOT NULL,
+    status                      user_status NOT NULL DEFAULT 'active',
+    failed_login_count          int NOT NULL DEFAULT 0,
+    locked_until                timestamptz,
+    password_reset_token_hash   text,
+    password_reset_expires_at   timestamptz,
+    created_at                  timestamptz NOT NULL DEFAULT now(),
+    updated_at                  timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_users_role_status ON users (role, status);
 
 CREATE TABLE member_profiles (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
-    full_name TEXT NOT NULL,
-    whatsapp_number TEXT NOT NULL UNIQUE,
-    whatsapp_verified_at TIMESTAMPTZ,
-    wa_otp_code TEXT,
-    wa_otp_expires_at TIMESTAMPTZ,
-    instagram_handle TEXT,
-    birth_place TEXT,
-    birth_date DATE,
-    domicile_city TEXT,
-    origin_address TEXT,
-    campus TEXT,
-    major TEXT,
-    batch_year INT,
-    registration_reason TEXT,
-    gender gender_type,
-    membership_tier membership_tier NOT NULL DEFAULT 'free',
-    cv_summary TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id             uuid NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    full_name           text NOT NULL,
+    whatsapp_number     text NOT NULL UNIQUE,
+    instagram_handle    text,
+    birth_place         text,
+    birth_date          date,
+    domicile_city       text,
+    origin_address      text,
+    campus              text,
+    major               text,
+    batch_year          int,
+    registration_reason text,
+    gender              gender,
+    profile_photo_url   text,
+    membership_tier     membership_tier NOT NULL DEFAULT 'free',
+    cv_summary          text,
+    created_at          timestamptz NOT NULL DEFAULT now(),
+    updated_at          timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE membership_tier_history (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    tier membership_tier NOT NULL,
-    source tier_source NOT NULL DEFAULT 'manual_admin',
-    payment_reference TEXT,
-    changed_by UUID REFERENCES users(id),
-    starts_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    ends_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    member_id         uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    tier              membership_tier NOT NULL,
+    source            tier_source NOT NULL DEFAULT 'manual_admin',
+    payment_reference text,
+    changed_by        uuid REFERENCES users(id) ON DELETE SET NULL,
+    starts_at         timestamptz NOT NULL DEFAULT now(),
+    ends_at           timestamptz,
+    created_at        timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_membership_tier_history_member ON membership_tier_history (member_id, starts_at);
 
--- 3.2 Event
+-- ============================================================
+-- Event (FR-006 s.d. FR-010, FR-030 s.d. FR-032)
+-- ============================================================
+CREATE TABLE event_categories (
+    id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    name       text NOT NULL UNIQUE,
+    is_active  boolean NOT NULL DEFAULT true,
+    created_by uuid REFERENCES users(id),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
 
 CREATE TABLE events (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    hashtag_prefix TEXT,
-    hashtag_suffix TEXT,
-    description TEXT,
-    category event_category NOT NULL,
-    mode event_mode NOT NULL,
-    location_text TEXT,
-    online_link TEXT,
-    speaker_name TEXT,
-    speaker_role TEXT,
-    scheduled_at TIMESTAMPTZ NOT NULL,
-    quota_total INT NOT NULL CHECK (quota_total > 0),
-    status event_status NOT NULL DEFAULT 'draft',
-    completed_at TIMESTAMPTZ,
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE event_registrations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    event_id UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-    registrant_type registrant_type NOT NULL,
-    member_id UUID REFERENCES member_profiles(id),
-    guest_full_name TEXT,
-    guest_whatsapp TEXT,
-    guest_email TEXT,
-    guest_campus TEXT,
-    guest_major TEXT,
-    guest_instagram TEXT,
-    guest_batch_year INT,
-    guest_gender gender_type,
-    guest_domicile TEXT,
-    status registration_status NOT NULL DEFAULT 'registered',
-    cancelled_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CONSTRAINT registrant_identity_chk CHECK (
-        (registrant_type = 'member' AND member_id IS NOT NULL)
-        OR (registrant_type = 'guest' AND guest_full_name IS NOT NULL AND guest_whatsapp IS NOT NULL)
+    id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    title             text NOT NULL,
+    hashtag_prefix    text,
+    hashtag_suffix    text,
+    description       text,
+    category_id       uuid NOT NULL REFERENCES event_categories(id),
+    mode              event_mode NOT NULL,
+    location_text     text,
+    online_link       text,
+    speaker_name      text,
+    speaker_role      text,
+    speaker_photo_url text,
+    poster_url        text NOT NULL,
+    scheduled_at      timestamptz NOT NULL,
+    ends_at           timestamptz NOT NULL,
+    quota_total       int NOT NULL CHECK (quota_total > 0),
+    status            event_status NOT NULL DEFAULT 'draft',
+    completed_at      timestamptz,
+    created_by        uuid NOT NULL REFERENCES users(id),
+    created_at        timestamptz NOT NULL DEFAULT now(),
+    updated_at        timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT events_ends_after_start CHECK (ends_at > scheduled_at),
+    CONSTRAINT events_mode_coherence CHECK (
+        (mode = 'online'  AND online_link IS NOT NULL AND location_text IS NULL) OR
+        (mode = 'offline' AND location_text IS NOT NULL AND online_link IS NULL) OR
+        (mode = 'hybrid'  AND location_text IS NOT NULL AND online_link IS NOT NULL)
     )
 );
+CREATE INDEX idx_events_category ON events (category_id);
+CREATE INDEX idx_events_status_schedule ON events (status, scheduled_at);
+
+CREATE TABLE event_registrations (
+    id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    event_id         uuid NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    registrant_type  registrant_type NOT NULL,
+    member_id        uuid REFERENCES member_profiles(id) ON DELETE CASCADE,
+    guest_full_name  text,
+    guest_whatsapp   text,
+    guest_email      text,
+    guest_campus     text,
+    guest_major      text,
+    guest_instagram  text,
+    guest_batch_year int,
+    guest_gender     gender,
+    guest_domicile   text,
+    status           registration_status NOT NULL DEFAULT 'registered',
+    attended_at      timestamptz,
+    attended_by      uuid REFERENCES users(id),
+    cancelled_at     timestamptz,
+    created_at       timestamptz NOT NULL DEFAULT now(),
+    updated_at       timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT event_registrations_identity CHECK (
+        (registrant_type = 'member' AND member_id IS NOT NULL)
+        OR (registrant_type = 'guest'
+            AND guest_full_name IS NOT NULL AND guest_whatsapp IS NOT NULL
+            AND guest_email IS NOT NULL AND guest_campus IS NOT NULL
+            AND guest_major IS NOT NULL AND guest_instagram IS NOT NULL
+            AND guest_batch_year IS NOT NULL AND guest_gender IS NOT NULL
+            AND guest_domicile IS NOT NULL)
+    ),
+    CONSTRAINT event_registrations_attended_fields CHECK (
+        status <> 'attended' OR (attended_at IS NOT NULL AND attended_by IS NOT NULL)
+    )
+);
+CREATE INDEX idx_event_registrations_event ON event_registrations (event_id);
+CREATE INDEX idx_event_registrations_member ON event_registrations (member_id);
+CREATE INDEX idx_event_registrations_queue ON event_registrations (event_id, status, created_at);
+CREATE UNIQUE INDEX uq_event_registrations_member_active
+    ON event_registrations (event_id, member_id)
+    WHERE member_id IS NOT NULL AND status IN ('registered', 'waiting', 'attended');
+CREATE UNIQUE INDEX uq_event_registrations_guest_active
+    ON event_registrations (event_id, guest_whatsapp)
+    WHERE registrant_type = 'guest' AND status IN ('registered', 'waiting', 'attended');
 
 CREATE TABLE event_photos (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    event_id UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-    photo_url TEXT NOT NULL,
-    caption TEXT,
-    uploaded_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    event_id    uuid NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    photo_url   text NOT NULL,
+    caption     text,
+    uploaded_by uuid NOT NULL REFERENCES users(id),
+    created_at  timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_event_photos_event ON event_photos (event_id);
 
--- 3.3 LMS: modul pembelajaran & tes persiapan kerja
-
+-- ============================================================
+-- LMS (FR-011 s.d. FR-015)
+-- ============================================================
 CREATE TABLE lms_modules (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    content TEXT,
-    access_tier membership_tier NOT NULL DEFAULT 'free',
-    order_index INT NOT NULL DEFAULT 0,
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    title        text NOT NULL,
+    description  text,
+    pdf_url      text NOT NULL,
+    access_tier  membership_tier NOT NULL DEFAULT 'free',
+    order_index  int NOT NULL DEFAULT 0,
+    created_by   uuid NOT NULL REFERENCES users(id),
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_lms_modules_tier_order ON lms_modules (access_tier, order_index);
 
 CREATE TABLE lms_module_progress (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    module_id UUID NOT NULL REFERENCES lms_modules(id) ON DELETE CASCADE,
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    status module_progress_status NOT NULL DEFAULT 'not_started',
-    last_viewed_at TIMESTAMPTZ,
-    UNIQUE (module_id, member_id)
+    id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    module_id      uuid NOT NULL REFERENCES lms_modules(id) ON DELETE CASCADE,
+    member_id      uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    status         progress_status NOT NULL DEFAULT 'not_started',
+    last_viewed_at timestamptz,
+    created_at     timestamptz NOT NULL DEFAULT now(),
+    updated_at     timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_lms_module_progress UNIQUE (module_id, member_id)
 );
+CREATE INDEX idx_lms_module_progress_member ON lms_module_progress (member_id);
 
 CREATE TABLE lms_tests (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    description TEXT,
-    access_tier membership_tier NOT NULL DEFAULT 'free',
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    title            text NOT NULL,
+    description      text,
+    access_tier      membership_tier NOT NULL DEFAULT 'free',
+    duration_minutes int NOT NULL CHECK (duration_minutes > 0),
+    passing_score    numeric(5,2) NOT NULL CHECK (passing_score >= 0 AND passing_score <= 100),
+    created_by       uuid NOT NULL REFERENCES users(id),
+    created_at       timestamptz NOT NULL DEFAULT now(),
+    updated_at       timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_lms_tests_tier ON lms_tests (access_tier);
 
 CREATE TABLE lms_test_questions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    test_id UUID NOT NULL REFERENCES lms_tests(id) ON DELETE CASCADE,
-    question_text TEXT NOT NULL,
-    option_a TEXT NOT NULL,
-    option_b TEXT NOT NULL,
-    option_c TEXT,
-    option_d TEXT,
+    id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    test_id        uuid NOT NULL REFERENCES lms_tests(id) ON DELETE CASCADE,
+    question_text  text NOT NULL,
+    option_a       text NOT NULL,
+    option_b       text NOT NULL,
+    option_c       text,
+    option_d       text,
     correct_option test_option NOT NULL,
-    order_index INT NOT NULL DEFAULT 0
+    order_index    int NOT NULL DEFAULT 0,
+    created_at     timestamptz NOT NULL DEFAULT now(),
+    updated_at     timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_lms_test_questions_test_order ON lms_test_questions (test_id, order_index);
 
 CREATE TABLE lms_test_attempts (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    test_id UUID NOT NULL REFERENCES lms_tests(id) ON DELETE CASCADE,
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    submitted_at TIMESTAMPTZ,
-    score NUMERIC(5, 2)
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    test_id      uuid NOT NULL REFERENCES lms_tests(id) ON DELETE CASCADE,
+    member_id    uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    started_at   timestamptz NOT NULL DEFAULT now(),
+    submitted_at timestamptz,
+    score        numeric(5,2),
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_lms_test_attempts_member_test ON lms_test_attempts (member_id, test_id, started_at);
 
 CREATE TABLE lms_test_answers (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    attempt_id UUID NOT NULL REFERENCES lms_test_attempts(id) ON DELETE CASCADE,
-    question_id UUID NOT NULL REFERENCES lms_test_questions(id) ON DELETE CASCADE,
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    attempt_id      uuid NOT NULL REFERENCES lms_test_attempts(id) ON DELETE CASCADE,
+    question_id     uuid NOT NULL REFERENCES lms_test_questions(id) ON DELETE CASCADE,
     selected_option test_option,
-    UNIQUE (attempt_id, question_id)
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_lms_test_answers UNIQUE (attempt_id, question_id)
 );
 
--- 3.4 Template CV
-
+-- ============================================================
+-- Template CV (FR-016 s.d. FR-018)
+-- ============================================================
 CREATE TABLE cv_templates (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
-    preview_image_url TEXT,
-    is_active BOOLEAN NOT NULL DEFAULT true,
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    name              text NOT NULL,
+    layout_key        text NOT NULL UNIQUE,
+    preview_image_url text,
+    is_active         boolean NOT NULL DEFAULT true,
+    created_by        uuid NOT NULL REFERENCES users(id),
+    created_at        timestamptz NOT NULL DEFAULT now(),
+    updated_at        timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE member_cvs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    template_id UUID NOT NULL REFERENCES cv_templates(id),
-    generated_file_url TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    member_id          uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    template_id        uuid NOT NULL REFERENCES cv_templates(id),
+    generated_file_url text,
+    created_at         timestamptz NOT NULL DEFAULT now(),
+    updated_at         timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_member_cvs_member ON member_cvs (member_id);
 
 CREATE TABLE cv_education_entries (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    institution TEXT NOT NULL,
-    degree TEXT,
-    major TEXT,
-    start_year INT,
-    end_year INT,
-    order_index INT NOT NULL DEFAULT 0
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    member_id   uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    institution text NOT NULL,
+    degree      text,
+    major       text,
+    start_year  int,
+    end_year    int,
+    order_index int NOT NULL DEFAULT 0,
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    updated_at  timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_cv_education_member_order ON cv_education_entries (member_id, order_index);
 
 CREATE TABLE cv_experience_entries (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    organization TEXT NOT NULL,
-    role_title TEXT,
-    start_date DATE,
-    end_date DATE,
-    description TEXT,
-    order_index INT NOT NULL DEFAULT 0
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    member_id    uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    organization text NOT NULL,
+    role_title   text,
+    start_date   date,
+    end_date     date,
+    description  text,
+    order_index  int NOT NULL DEFAULT 0,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_cv_experience_member_order ON cv_experience_entries (member_id, order_index);
 
 CREATE TABLE cv_skills (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    skill_name TEXT NOT NULL,
-    UNIQUE (member_id, skill_name)
+    id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    member_id  uuid NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
+    skill_name text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_cv_skills UNIQUE (member_id, skill_name)
 );
 
--- 3.5 Info Loker/Magang
-
+-- ============================================================
+-- Info Loker/Magang (FR-019 s.d. FR-021)
+-- ============================================================
 CREATE TABLE job_postings (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    description TEXT,
-    qualification TEXT,
-    posting_type job_posting_type NOT NULL,
-    target_major TEXT,
-    external_registration_url TEXT NOT NULL,
-    application_deadline TIMESTAMPTZ NOT NULL,
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    title                     text NOT NULL,
+    company_name              text NOT NULL,
+    company_logo_url          text,
+    location_text             text NOT NULL,
+    description               text,
+    qualification             text,
+    posting_type              job_posting_type NOT NULL,
+    employment_type           employment_type NOT NULL,
+    work_system               work_system NOT NULL,
+    salary_text               text,
+    duration_text             text,
+    contact_email             text,
+    contact_whatsapp          text,
+    external_registration_url text NOT NULL,
+    application_deadline      timestamptz NOT NULL,
+    status                    job_status NOT NULL DEFAULT 'draft',
+    created_by                uuid NOT NULL REFERENCES users(id),
+    created_at                timestamptz NOT NULL DEFAULT now(),
+    updated_at                timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_job_postings_status_deadline ON job_postings (status, application_deadline);
+CREATE INDEX idx_job_postings_type ON job_postings (posting_type);
 
--- 3.6 Artikel, Testimoni, FAQ, Dashboard, Audit
-
+-- ============================================================
+-- Artikel, FAQ, Audit (FR-022 s.d. FR-029)
+-- ============================================================
 CREATE TABLE articles (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    slug TEXT NOT NULL UNIQUE,
-    content TEXT NOT NULL,
-    cover_image_url TEXT,
-    status content_status NOT NULL DEFAULT 'draft',
-    published_at TIMESTAMPTZ,
-    author_id UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    title           text NOT NULL,
+    slug            text NOT NULL UNIQUE,
+    content         text NOT NULL,
+    cover_image_url text,
+    status          article_status NOT NULL DEFAULT 'draft',
+    published_at    timestamptz,
+    author_id       uuid NOT NULL REFERENCES users(id),
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT articles_published_at_required CHECK (
+        status <> 'published' OR published_at IS NOT NULL
+    )
 );
-
-CREATE TABLE testimonials (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    member_id UUID NOT NULL REFERENCES member_profiles(id) ON DELETE CASCADE,
-    content TEXT NOT NULL,
-    status testimonial_status NOT NULL DEFAULT 'pending',
-    reviewed_by UUID REFERENCES users(id),
-    reviewed_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
+CREATE INDEX idx_articles_status_published ON articles (status, published_at);
 
 CREATE TABLE faqs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    question TEXT NOT NULL,
-    answer TEXT NOT NULL,
-    order_index INT NOT NULL DEFAULT 0,
-    created_by UUID NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE dashboard_stats (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    label TEXT NOT NULL,
-    value TEXT NOT NULL,
-    suffix TEXT,
-    order_index INT NOT NULL DEFAULT 0,
-    updated_by UUID NOT NULL REFERENCES users(id),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    question    text NOT NULL,
+    answer      text NOT NULL,
+    order_index int NOT NULL DEFAULT 0,
+    created_by  uuid NOT NULL REFERENCES users(id),
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    updated_at  timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE audit_logs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    actor_id UUID NOT NULL REFERENCES users(id),
-    action TEXT NOT NULL,
-    entity_type TEXT NOT NULL,
-    entity_id UUID NOT NULL,
-    changes JSONB,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    actor_id    uuid REFERENCES users(id) ON DELETE SET NULL,
+    action      text NOT NULL,
+    entity_type text NOT NULL,
+    entity_id   uuid NOT NULL,
+    changes     jsonb,
+    created_at  timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_audit_logs_actor ON audit_logs (actor_id);
+CREATE INDEX idx_audit_logs_entity ON audit_logs (entity_type, entity_id);
+CREATE INDEX idx_audit_logs_created ON audit_logs (created_at);
 
--- Indexes for common lookups
+-- ============================================================
+-- Seed awal kategori event (FR-030): created_by NULL = seed sistem
+-- ============================================================
+INSERT INTO event_categories (name) VALUES
+    ('Seminar'),
+    ('Workshop'),
+    ('Olahraga')
+ON CONFLICT (name) DO NOTHING;
 
-CREATE INDEX idx_event_registrations_event_id ON event_registrations(event_id);
-CREATE INDEX idx_event_registrations_member_id ON event_registrations(member_id);
-CREATE INDEX idx_lms_module_progress_member_id ON lms_module_progress(member_id);
-CREATE INDEX idx_lms_test_attempts_member_id ON lms_test_attempts(member_id);
-CREATE INDEX idx_member_cvs_member_id ON member_cvs(member_id);
-CREATE INDEX idx_cv_education_entries_member_id ON cv_education_entries(member_id);
-CREATE INDEX idx_cv_experience_entries_member_id ON cv_experience_entries(member_id);
-CREATE INDEX idx_cv_skills_member_id ON cv_skills(member_id);
-CREATE INDEX idx_job_postings_deadline ON job_postings(application_deadline);
-CREATE INDEX idx_articles_status_published_at ON articles(status, published_at DESC);
-CREATE INDEX idx_audit_logs_entity ON audit_logs(entity_type, entity_id);
+COMMIT;

@@ -20,7 +20,7 @@ const fontBody = DM_Sans({
 export const metadata: Metadata = {
   title: "Diploma Corner — One Purpose, Zero Fear",
   description:
-    "Komunitas mahasiswa & alumni diploma Polban. Agenda, weekly routine, dan dokumentasi kegiatan Diploma Corner.",
+    "Komunitas mahasiswa & alumni diploma Polban. Event, artikel, info lowongan, dan dokumentasi kegiatan Diploma Corner.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

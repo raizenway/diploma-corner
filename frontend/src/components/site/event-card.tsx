@@ -5,8 +5,9 @@ import { InfoRow } from "./info-row";
 import { SiteButton } from "./button";
 
 /**
- * Matches the `Event Card` component in UIUX/draft_v1.pen: a photo cover
+ * Matches the `Event Card` component in UIUX/draft_v1.pen: a poster photo
  * with hashtag + mode badge, then title, meta rows, seats and a CTA.
+ * When the quota is full the CTA switches to the waitlist state (FR-007).
  */
 export function EventCard({ event }: { event: AgendaEvent }) {
   const PlaceIcon = event.placeIcon === "video" ? Video : MapPin;
@@ -19,9 +20,6 @@ export function EventCard({ event }: { event: AgendaEvent }) {
             <span className="text-ink">{event.hashtagPrefix}</span>
             <span className="text-primary">{event.hashtagSuffix}</span>
           </span>
-          <span className="font-body text-sm font-semibold italic text-ink-muted">
-            {event.episode}
-          </span>
         </div>
         <div className="absolute bottom-[52px] left-6 rounded-[16px] rounded-bl-[3px] bg-primary px-4 py-1.5">
           <span className="font-body text-[13px] font-bold italic text-white">
@@ -30,7 +28,7 @@ export function EventCard({ event }: { event: AgendaEvent }) {
         </div>
         <div className="absolute bottom-[14px] right-6 size-[124px] overflow-hidden rounded-full ring-[6px] ring-primary ring-inset">
           <Image
-            src={event.coverPhoto}
+            src={event.posterPhoto}
             alt={event.title}
             width={124}
             height={124}
@@ -64,7 +62,7 @@ export function EventCard({ event }: { event: AgendaEvent }) {
             {event.seats}
           </span>
           <SiteButton variant="dark" size="sm">
-            Daftar
+            {event.isWaitlist ? "Daftar Tunggu" : "Daftar"}
           </SiteButton>
         </div>
       </div>

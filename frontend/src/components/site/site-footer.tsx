@@ -44,13 +44,13 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-white/50">
             {footer.programHeading}
           </h3>
-          {footer.programLinks.map((label) => (
+          {footer.programLinks.map((link) => (
             <Link
-              key={label}
-              href="/weekly-routine"
+              key={link.label}
+              href={link.href}
               className="font-body text-sm text-white/80 hover:text-white"
             >
-              {label}
+              {link.label}
             </Link>
           ))}
         </div>
@@ -59,13 +59,13 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-white/50">
             {footer.komunitasHeading}
           </h3>
-          {footer.komunitasLinks.map((label) => (
+          {footer.komunitasLinks.map((link) => (
             <Link
-              key={label}
-              href="/tentang"
+              key={link.label}
+              href={link.href}
               className="font-body text-sm text-white/80 hover:text-white"
             >
-              {label}
+              {link.label}
             </Link>
           ))}
         </div>

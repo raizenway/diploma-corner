@@ -24,6 +24,20 @@ services:
       timeout: 5s
       retries: 10
 
+  migrate:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    entrypoint: ["/usr/local/bin/migrate", "up"]
+    restart: "no"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgres://dipcor:dipcor@db:5432/dipcor?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [dipcor]
+
   backend:
     build:
       context: ../backend
