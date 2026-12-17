@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Diploma Corner Platform (DIpcor)** · Versi 0.5 (DISETUJUI) · 13 Desember 2026 · Disusun oleh: Hari
+**Diploma Corner Platform (DIpcor)** · Versi 0.6 (DISETUJUI) · 17 Desember 2026 · Disusun oleh: Hari
 
 > **Cara pakai draf ini:** teks dalam \[kurung siku\] harus diganti dengan hasil wawancara. Baris bertanda *(contoh)* hanyalah ilustrasi format dan harus dihapus atau diganti. Kutipan seperti ini (blockquote) adalah panduan untukmu; hapus sebelum dokumen dikirim ke user. Tandai apa pun yang belum dikonfirmasi user dengan **\[ASUMSI\]** agar tidak dianggap sudah disepakati.
 
@@ -14,6 +14,7 @@
 | 3     | 11 Des 2026 | Hari    | Selaraskan FR-017/FR-018 dan Bab 6.6 dengan keputusan desain ERD: data CV (riwayat pendidikan, pengalaman, keahlian) disimpan di level profil Member dan dipakai ulang lintas template, bukan diisi ulang per dokumen CV                    | Waiting for Approval |
 | 4     | 13 Des 2026 | Hari    | Perbaikan besar berdasarkan konfirmasi 38 pertanyaan (13 Des 2026): BR-01..BR-05 didefinisikan ulang; aktivasi akun langsung aktif tanpa verifikasi WhatsApp versi ini (FR-004 ditulis ulang); FR-007 Member/Guest; mode event online/offline/hybrid; presensi (FR-031), kategori event dinamis (FR-030), dokumentasi event (FR-032), reset password via email (FR-033); LMS satu modul satu PDF tanpa enrollment/sertifikat; CV PDF saja dan template layout tetap developer; loker tautan eksternal tanpa filter jurusan; testimoni & statistik Beranda statis oleh developer (FR-026/FR-027 Won't); §10 & NFR-03 diselaraskan | Draf revisi — menunggu tinjauan |
 | 5     | 13 Des 2026 | Hari    | Amendemen berdasarkan arahan lanjutan: FR-007/FR-008 peserta tetap dapat mendaftar saat kuota habis dengan flag daftar tunggu; FR-009 ditambah detail pembatalan (jumlah peserta terdaftar berkurang dan promosi daftar tunggu FIFO); FR-011 "urutan" ditegaskan sebagai urutan tampil katalog; FR-013 ditegaskan sistem memiliki beberapa paket soal; tambah FR-034 laman Manajemen Pengguna dan FR-035 laman master untuk setiap modul (Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal, dll.) | Approved |
+| 6 | 17 Des 2026 | Hari | FR-036–038 untuk pengelolaan akun mandiri dari menu profil. Dampak jadwal dan biaya belum dinilai. | Approved |
 
 ## Daftar Istilah
 
@@ -210,6 +211,9 @@ Seluruh layanan komunitas terintegrasi dalam satu website: Management mempublika
 
 | FR-034 | User Management | Sistem harus menyediakan laman Manajemen Pengguna khusus Management untuk mengelola akun Management dan Member (mencari/memfilter berdasarkan role, tier, dan status; membuat akun Management; mengubah dan menonaktifkan Member; menghapus akun pending; mengubah tier) | Management         | Must      | BR-02, BR-04       |
 | FR-035 | Master Modul    | Sistem harus menyediakan laman master khusus Management untuk setiap modul — Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal/Paket Tes, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit — masing-masing menampilkan daftar data modulnya dengan status/pencarian/filter seperlunya sebagai titik masuk pembuatan dan pengelolaan data modul terkait | Management         | Must      | BR-04              |
+| FR-036 | Profil | Pengguna dapat melihat dan mengubah data profil sendiri yang diizinkan. Email hanya dapat dibaca. | Member, Management | Must | Arahan 17 Des 2026 |
+| FR-037 | Autentikasi | Pengguna dapat mengakhiri sesi aktif melalui Logout. | Member, Management | Must | Arahan 17 Des 2026 |
+| FR-038 | Autentikasi | Pengguna dapat mengubah kata sandi sendiri dari halaman Profil. | Member, Management | Must | Arahan 17 Des 2026 |
 
 ### 6.3 Detail Kebutuhan
 
@@ -572,6 +576,26 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Prioritas                   | Must                                                                                                                                                                            |
 | Status konfirmasi           | Diputuskan 13 Des 2026                                                                                                                                                          |
 
+**FR-036 — Lihat dan edit profil sendiri**
+
+Member dan Management yang sudah login membuka Profil, mengubah kolom yang diizinkan, lalu menyimpan perubahan. Email, role, status akun, dan tier tidak dapat diubah melalui fitur ini. Pengelolaan tier tetap mengikuti FR-034. Data khusus CV mengikuti FR-017.
+
+- Kriteria penerimaan — Perubahan valid tetap terlihat saat Profil dibuka kembali. Sistem menolak perubahan email, kolom di luar izin, atau data akun lain, termasuk melalui permintaan langsung. Jika validasi gagal, data lama tetap tersimpan.
+- **Member** hanya dapat mengubah foto profil, nama lengkap, WhatsApp, Instagram, dan domisili. Email, tempat dan tanggal lahir, kampus, jurusan, angkatan, jenis kelamin, alamat asal, dan alasan mendaftar hanya dapat dibaca.
+- **Management** hanya dapat mengubah nama tampilan. Email hanya dapat dibaca.
+
+**FR-037 — Logout**
+
+Member atau Management memilih Logout dari menu profil. Sistem mengakhiri sesi saat ini dan menampilkan Beranda Publik (FR-024).
+
+- Kriteria penerimaan — Setelah logout, pengguna tidak dapat mengakses halaman atau data yang memerlukan autentikasi dengan sesi lama. Pengguna harus login kembali.
+
+**FR-038 — Ubah kata sandi dari Profil**
+
+Member atau Management yang sudah login memasukkan kata sandi saat ini, kata sandi baru, dan konfirmasinya pada halaman Profil. Sistem memeriksa kata sandi saat ini dan kecocokan konfirmasi sebelum menyimpan perubahan. Jika lupa kata sandi, pengguna dapat menggunakan FR-033.
+
+- Kriteria penerimaan — Setelah berhasil, login dengan kata sandi baru diterima dan kata sandi lama ditolak. Jika kata sandi saat ini salah atau konfirmasi berbeda, sistem menampilkan kesalahan dan mempertahankan kata sandi lama.
+
 ### 6.4 User Story (Opsional, Membantu Validasi dengan User Awam)
 
 
@@ -610,7 +634,7 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 
 | Data / Entitas           | Deskripsi                                                                                                                                                                                               | Sumber                                     | Retensi                                         | Sensitif?                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | ------------------------------------- |
-| Akun Pengguna            | Kredensial login & role (Management/Member), token reset password sekali pakai | Registrasi mandiri (Member), dibuat Management lain (FR-005), reset (FR-033) | Belum ditetapkan (A-04) | Ya (password, kontak, token) |
+| Akun Pengguna            | Kredensial login & role (Management/Member), token reset password sekali pakai | Registrasi mandiri (Member), dibuat Management lain (FR-005), reset (FR-033), ubah kata sandi (FR-038) | Belum ditetapkan (A-04) | Ya (password, kontak, token) |
 | Keanggotaan (Membership) | Nama lengkap, WA, email, Instagram, TTL, domisili, alamat asal, kampus, jurusan, angkatan, alasan mendaftar, jenis kelamin (semua wajib), foto profil (opsional), status (Aktif/Menunggu Verifikasi/Nonaktif), tingkat (free/premium); pendaftaran terbuka semua kampus/jurusan | Input calon Member (FR-003)                | Belum ditetapkan (A-04) | Ya (kontak pribadi, TTL, jenis kelamin, foto — data pribadi sesuai UU PDP) |
 | Event                    | Judul, deskripsi, jadwal mulai/selesai, mode (online/offline/hybrid), lokasi/tautan sesuai mode, narasumber + foto opsional, poster, kuota, kategori dinamis, hashtag opsional | Input Management (FR-006, FR-030)          | Permanen (arsip dokumentasi)                    | Tidak |
 | Pendaftaran Event        | Member atau Guest (seluruh field identitas Guest wajib), event, waktu daftar, status (terdaftar/daftar tunggu/batal/hadir; daftar tunggu adalah flag khusus pendaftar saat kuota habis yang dapat naik menjadi terdaftar melalui promosi FR-009) | Input Member/Guest (FR-007), presensi Management (FR-031) | Sama dengan Event terkait | Ya (terhubung ke data Member/Guest) |
@@ -668,7 +692,7 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 
 | Masalah | Tujuan                     | Business Rule              | FR / NFR                       | Desain (diisi Fase 2) | Test case (diisi Fase 4) |
 | ------- | -------------------------- | -------------------------- | ------------------------------ | --------------------- | ------------------------ |
-| P-01    | Indikator 1–6 (lihat 1.3) | BR-01, BR-02, BR-03, BR-04, BR-05 | FR-001 s.d. FR-035 (lihat 6.2) |                       |                          |
+| P-01    | Indikator 1–6 (lihat 1.3) | BR-01, BR-02, BR-03, BR-04, BR-05 | FR-001 s.d. FR-038 (lihat 6.2) |                       |                          |
 | P-02    | —                         | —                         | — (menunggu Wawancara 2)      |                       |                          |
 
 ## 9. Risiko Proyek (Awal)
@@ -703,9 +727,12 @@ Perubahan setelah SRS disetujui hanya diterima melalui **permintaan perubahan te
 
 ## 12. Persetujuan (Sign-off)
 
+Persetujuan 13 Desember 2026 berlaku untuk v0.5 dan persetujuan 17 Desember 2026 berlaku untuk v0.6.
+
 Berdasarkan keputusan 13 Desember 2026, persetujuan SRS pada revisi ini dilakukan oleh developer saja. Dengan menandatangani tabel di bawah, developer menyatakan bahwa requirement di atas telah dibaca, dipahami, dan disetujui sebagai dasar pengembangan.
 
 
 | Nama                         | Peran               | Tanda tangan | Tanggal |
 | ---------------------------- | ------------------- | ------------ | ------- |
 | Hari                         | Developer           | Disetujui 13 Des 2026 | 13 Desember 2026 |
+| Hari | Developer | Disetujui melalui percakapan | 17 Desember 2026 |

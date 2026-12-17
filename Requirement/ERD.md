@@ -1,8 +1,8 @@
 # Entity Relationship Diagram (ERD)
 
-**Diploma Corner Community Platform** · Versi 0.3 · 13 Desember 2026 · Disusun oleh: Hari
+**Diploma Corner Community Platform** · Versi 0.4 (Draf) · 17 Desember 2026 · Disusun oleh: Hari
 
-> **Status:** ERD ini diturunkan dari SRS Versi 0.5 yang telah **disetujui (approved)** pada 13 Desember 2026. Revisi versi 3 menerapkan proposal perubahan skema P-01 s.d. P-12 yang telah disetujui, dan menjadi dasar amendemen migrasi `0002_schema` (draf, belum diterapkan ke database persisten mana pun).
+> **Status:** Draf berdasarkan SRS v0.6 yang disetujui 17 Desember 2026. Penambahan nama tampilan Management belum diterapkan ke migrasi database.
 
 ## Riwayat Dokumen
 
@@ -11,10 +11,11 @@
 | 1     | 10 Des 2026 | Hari    | Draf awal berdasarkan SRS versi 2 (Bab 6 lengkap)     | Draf    |
 | 2     | 10 Des 2026 | Hari    | Data CV (`cv_education_entries`, `cv_experience_entries`, `cv_skills`, `cv_summary`) dipindah ke level identitas Member (`member_profiles`), bukan per dokumen CV (AD-05 diperbarui); tambah field identitas opsional pada `event_registrations` untuk pendaftar Guest (AD-01 diperbarui) | Draf |
 | 3     | 13 Des 2026 | Hari    | Selaraskan dengan SRS v0.5 approved (proposal P-01 s.d. P-12): token reset password (FR-033); foto profil Member; hapus kolom OTP WhatsApp (BR-03); tabel baru `event_categories` dinamis (FR-030) menggantikan enum kategori; `events` mode hybrid + `ends_at` + poster (FR-006/FR-008); `event_registrations` status waiting/attended, presensi, field Guest wajib, partial unique anti-ganda (FR-007 s.d. FR-009, FR-031); `lms_modules` PDF (FR-011); `lms_tests` durasi & passing score, banyak paket (FR-013); `cv_templates.layout_key` layout tetap developer (FR-016); `job_postings` field perusahaan/lokasi/tipe kontrak/sistem kerja/status (FR-019); hapus tabel `testimonials` & `dashboard_stats` (statis hardcoded, FR-024/FR-026/FR-027); `audit_logs.actor_id` nullable (FR-029) | Approved — dasar amendemen migrasi 0002 |
+| 4 | 17 Des 2026 | Hari | Tambah users.display_name untuk Management (FR-036). | Draf |
 
 ## 1. Ruang Lingkup
 
-ERD ini mencakup seluruh modul yang sudah masuk Bab 6 SRS v0.5: Autentikasi (termasuk reset password FR-033), Keanggotaan dan Manajemen Pengguna (FR-034), Event (termasuk kategori dinamis FR-030, presensi FR-031, dokumentasi FR-032, dan daftar tunggu FR-007 s.d. FR-009), LMS (Modul Pembelajaran PDF + Tes Persiapan Kerja), Template CV, Info Loker/Magang, Artikel, FAQ, Dashboard, dan Audit. Laman master per modul (FR-035) adalah permukaan pengelolaan di atas tabel-tabel modul yang sama, bukan entitas baru. DBMS sasaran: **PostgreSQL** (sesuai `Application Architecture Specification.md` §5 dan §8), primary key berupa **UUID** (`gen_random_uuid()`, ekstensi `pgcrypto` — lihat `backend/migrations/0001_init.up.sql`).
+ERD ini mencakup seluruh modul yang sudah masuk Bab 6 SRS v0.6: Autentikasi (termasuk reset password FR-033, logout FR-037, ubah kata sandi FR-038 dan profil FR-036), Keanggotaan dan Manajemen Pengguna (FR-034), Event (termasuk kategori dinamis FR-030, presensi FR-031, dokumentasi FR-032, dan daftar tunggu FR-007 s.d. FR-009), LMS (Modul Pembelajaran PDF + Tes Persiapan Kerja), Template CV, Info Loker/Magang, Artikel, FAQ, Dashboard, dan Audit. Laman master per modul (FR-035) adalah permukaan pengelolaan di atas tabel-tabel modul yang sama, bukan entitas baru. DBMS sasaran: **PostgreSQL** (sesuai `Application Architecture Specification.md` §5 dan §8), primary key berupa **UUID** (`gen_random_uuid()`, ekstensi `pgcrypto` — lihat `backend/migrations/0001_init.up.sql`).
 
 ## 2. Diagram ERD
 
@@ -64,6 +65,7 @@ Konvensi: `PK` = primary key, `FK` = foreign key, `UK` = unique key. Semua tabel
 | --------------- | ---------------------------------------- | --------------------------------------------------- |
 | id              | uuid, PK                                 |                                                      |
 | email           | text, UK, not null                       | Dipakai login (FR-001)                              |
+| display_name | text, null | Nama tampilan Management (FR-036). Member menggunakan member_profiles.full_name. |
 | password_hash   | text, not null                            | argon2id/bcrypt (NFR-05)                            |
 | role            | enum('management','member'), not null    | Menentukan RBAC (FR-002); ditentukan dari akun, bukan dipilih di form login |
 | status          | enum('pending_verification','active','suspended'), not null, default 'active' | Registrasi mandiri dan akun buatan Management langsung `active` (FR-004/FR-005); `pending_verification` dipertahankan untuk verifikasi WhatsApp masa depan dan akun yang dapat dihapus Management (FR-005) |

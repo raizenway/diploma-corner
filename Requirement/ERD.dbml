@@ -1,5 +1,5 @@
 // Diploma Corner Platform - ERD DBML
-// Diperbarui berdasarkan ERD.md versi 3 (13 Desember 2026), selaras dengan SRS v0.5 approved.
+// Diperbarui berdasarkan ERD.md versi 4 (draf 17 Desember 2026), selaras dengan SRS v0.6 approved.
 // Project: (nama_project: 'Diploma Corner Platform')
 
 Enum user_role {
@@ -98,6 +98,7 @@ Enum article_status {
 Table users {
   id uuid [pk, default: "gen_random_uuid()"]
   email text [unique, not null]
+  display_name text [null] // Management (FR-036)
   password_hash text [not null]
   role user_role [not null]
   status user_status [not null, default: 'active']

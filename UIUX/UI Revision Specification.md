@@ -1,6 +1,6 @@
-# Spesifikasi Revisi UI/UX — Penyesuaian ke SRS v0.5 (Approved)
+# Spesifikasi Revisi UI/UX — Penyesuaian ke SRS v0.6 (Approved)
 
-**Tanggal:** 13 Desember 2026 · **Sumber keputusan:** SRS v0.5 (FR-001 s.d. FR-035), ERD v3
+**Tanggal:** 17 Desember 2026 · **Sumber keputusan:** SRS v0.6 (FR-001 s.d. FR-038), ERD v4 (draf)
 **File desain target:** `UIUX/draft_v1.pen` (Beranda + System Design) dan `UIUX/draft_v1_lms.pen` (LMS)
 
 > **Status penerapan:** Dokumen ini adalah spesifikasi perubahan frame yang harus diterapkan pada file `.pen` lewat pencil MCP. Pada sesi penyusunan dokumen ini pencil MCP tidak tersedia, sehingga file `.pen` **belum diubah**; seluruh perubahan di bawah terdaftar sebagai pekerjaan pen versi berikutnya dan menjadi bahan review. Bukti dasar inventaris frame: snapshot frame Beranda pada `draft_v1.pen`, export `UIUX/beranda.html`, dan `prototype.html` (turunan 11 Des 2026).
@@ -46,6 +46,7 @@ Setiap frame layar mengikuti pola CLAUDE.md: **`[Module] [Requirement IDs] Frame
 | `[Template CV] [FR-018] Pilih Template CV` | FR-018 | Galeri/pratinjau template aktif lalu generate PDF — frame ini belum ada pada desain lama |
 | `[Autentikasi] [FR-033] Lupa Kata Sandi` + `[Autentikasi] [FR-033] Atur Ulang Kata Sandi` | FR-033 | Form email → tautan/kode sekali pakai → kata sandi baru |
 | `[Event] [FR-008] Keadaan Kuota Penuh` (state) | FR-008/FR-009 | Tombol "Daftar Tunggu", jumlah antrean, keterangan naik kursi bila ada pembatalan |
+| `[Profil] [FR-036, FR-038] Profil` | FR-036, FR-038 | Varian Member dan Management, mode lihat dan edit, formulir ubah kata sandi |
 
 ## 2. Perubahan per Layar
 
@@ -87,6 +88,24 @@ Setiap frame layar mengikuti pola CLAUDE.md: **`[Module] [Requirement IDs] Frame
 - FAQ: pencarian pertanyaan dipertahankan; kontak bantuan statis. CRUD FAQ hanya di Master FAQ (FR-035).
 - Dashboard Member: hapus kartu Sertifikat dan Lowongan Tersimpan; tambahkan status pendaftaran event (terdaftar/daftar tunggu/hadir) dan progres modul PDF.
 - Testimoni: frame kirim-testiomoni dan moderasi **dihapus** (FR-026/FR-027 Won't). Log Audit: **hapus tombol Ekspor Log**, tampilkan pelaku sistem untuk aksi non-pengguna.
+
+### 2.8 Menu profil dan halaman Profil (FR-017, FR-018, FR-036–038)
+
+Tambahkan komponen **Profile Dropdown** ke System Design → Components untuk digunakan pada header setelah login. Klik ikon profil untuk membuka atau menutup menu. Klik di luar atau tekan Escape untuk menutupnya. Escape mengembalikan fokus ke ikon profil.
+
+| Peran | Urutan menu |
+| --- | --- |
+| Member | Profil → CV → Logout |
+| Management | Profil → Logout |
+| Guest | Menu profil tidak ditampilkan |
+
+- **Profil** membuka data akun sendiri. Tampilkan email sebagai teks hanya baca. Tombol **Edit Profil** membuka kolom yang diizinkan sesuai FR-036. Gunakan **Simpan** untuk menerapkan perubahan atau **Batal** untuk membuang suntingan.
+  - **Member** hanya dapat mengubah foto profil, nama lengkap, WhatsApp, Instagram, dan domisili. Email, tempat dan tanggal lahir, kampus, jurusan, angkatan, jenis kelamin, alamat asal, dan alasan mendaftar hanya dapat dibaca.
+  - **Management** hanya dapat mengubah nama tampilan. Email hanya dapat dibaca.
+- **CV** membuka Editor Profil CV (FR-017) dengan akses ke pemilihan template, pratinjau, dan unduhan PDF (FR-018). Sembunyikan item ini untuk Management.
+- **Logout** mengakhiri sesi dan mengarahkan pengguna ke Beranda Publik.
+- **Ubah Kata Sandi** tersedia di halaman Profil kedua peran sebagai formulir terpisah dengan kolom kata sandi saat ini, kata sandi baru, dan konfirmasi kata sandi baru. Samarkan isian dan sediakan tautan **Lupa Kata Sandi** (FR-033).
+- Pada kedua formulir, tampilkan kesalahan di dekat kolom terkait dan pesan berhasil setelah penyimpanan. Kosongkan kolom kata sandi setelah berhasil.
 
 ## 3. Keadaan UI (UI States)
 
