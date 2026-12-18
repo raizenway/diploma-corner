@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Data · Diploma Corner</title>
+<link rel="stylesheet" href="master-utils.css">
+<link rel="stylesheet" href="master.css">
+<header class="flex items-center justify-between">
+  <img src="../frontend/public/brand/logo-landscape.png" width="184" alt="Diploma Corner">
+  <nav class="flex" aria-label="Master Data"></nav>
+  <div class="account"><i>One Purpose, Zero Fear</i><select id="pages" aria-label="Pilih halaman Master"></select></div>
+</header>
+<main>
+  <div class="intro flex flex-col">
+    <strong>MANAGEMENT</strong>
+    <h1></h1><p></p>
+  </div>
+  <section class="flex flex-wrap gap-3" aria-label="Action Bar">
+    <label>Cari data<input type="search" id="query"></label>
+    <label id="status">Status<select id="filter"></select></label>
+    <label id="category">Kategori<select id="categories"></select></label>
+    <button id="add" class="primary"></button>
+  </section>
+  <div class="overflow-x-auto"><table><thead></thead><tbody></tbody></table></div>
+  <div class="flex items-center justify-between gap-3 flex-wrap"><output></output><div id="pagination" class="flex gap-1"></div></div>
+</main>
+<footer class="flex justify-between items-center flex-wrap gap-4">
+  <img width="150" src="../frontend/public/brand/logo-landscape.png" alt="Diploma Corner">
+  <small>Prototipe Management · Perubahan data contoh berlaku sampai halaman dimuat ulang.</small>
+</footer>
+<dialog aria-labelledby="title"><form class="flex flex-col gap-4"></form></dialog>
+<script src="master-icons.js"></script>
+<script src="master-data.js"></script>
+</html>
