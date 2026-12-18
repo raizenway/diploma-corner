@@ -1,8 +1,8 @@
 # Entity Relationship Diagram (ERD)
 
-**Diploma Corner Community Platform** · Versi 0.4 (Draf) · 17 Desember 2026 · Disusun oleh: Hari
+**Diploma Corner Community Platform** · Versi 0.5 (Draf) · 18 Desember 2026 · Disusun oleh: Hari
 
-> **Status:** Draf berdasarkan SRS v0.6 yang disetujui 17 Desember 2026. Penambahan nama tampilan Management belum diterapkan ke migrasi database.
+> **Status:** Draf berdasarkan SRS v0.9 yang disetujui 18 Desember 2026. Penambahan nama tampilan Management belum diterapkan ke migrasi database.
 
 ## Riwayat Dokumen
 
@@ -12,10 +12,11 @@
 | 2     | 10 Des 2026 | Hari    | Data CV (`cv_education_entries`, `cv_experience_entries`, `cv_skills`, `cv_summary`) dipindah ke level identitas Member (`member_profiles`), bukan per dokumen CV (AD-05 diperbarui); tambah field identitas opsional pada `event_registrations` untuk pendaftar Guest (AD-01 diperbarui) | Draf |
 | 3     | 13 Des 2026 | Hari    | Selaraskan dengan SRS v0.5 approved (proposal P-01 s.d. P-12): token reset password (FR-033); foto profil Member; hapus kolom OTP WhatsApp (BR-03); tabel baru `event_categories` dinamis (FR-030) menggantikan enum kategori; `events` mode hybrid + `ends_at` + poster (FR-006/FR-008); `event_registrations` status waiting/attended, presensi, field Guest wajib, partial unique anti-ganda (FR-007 s.d. FR-009, FR-031); `lms_modules` PDF (FR-011); `lms_tests` durasi & passing score, banyak paket (FR-013); `cv_templates.layout_key` layout tetap developer (FR-016); `job_postings` field perusahaan/lokasi/tipe kontrak/sistem kerja/status (FR-019); hapus tabel `testimonials` & `dashboard_stats` (statis hardcoded, FR-024/FR-026/FR-027); `audit_logs.actor_id` nullable (FR-029) | Approved — dasar amendemen migrasi 0002 |
 | 4 | 17 Des 2026 | Hari | Tambah users.display_name untuk Management (FR-036). | Draf |
+| 5 | 18 Des 2026 | Hari | Sinkronisasi FR-003/008/009/014/035. Klarifikasi pemetaan tanpa mengubah struktur fisik. | Draf |
 
 ## 1. Ruang Lingkup
 
-ERD ini mencakup seluruh modul yang sudah masuk Bab 6 SRS v0.6: Autentikasi (termasuk reset password FR-033, logout FR-037, ubah kata sandi FR-038 dan profil FR-036), Keanggotaan dan Manajemen Pengguna (FR-034), Event (termasuk kategori dinamis FR-030, presensi FR-031, dokumentasi FR-032, dan daftar tunggu FR-007 s.d. FR-009), LMS (Modul Pembelajaran PDF + Tes Persiapan Kerja), Template CV, Info Loker/Magang, Artikel, FAQ, Dashboard, dan Audit. Laman master per modul (FR-035) adalah permukaan pengelolaan di atas tabel-tabel modul yang sama, bukan entitas baru. DBMS sasaran: **PostgreSQL** (sesuai `Application Architecture Specification.md` §5 dan §8), primary key berupa **UUID** (`gen_random_uuid()`, ekstensi `pgcrypto` — lihat `backend/migrations/0001_init.up.sql`).
+ERD ini mencakup seluruh modul yang sudah masuk Bab 6 SRS v0.9: Autentikasi (termasuk reset password FR-033, logout FR-037, ubah kata sandi FR-038 dan profil FR-036), Keanggotaan dan Manajemen Pengguna (FR-034), Event (termasuk kategori dinamis FR-030, presensi FR-031, dokumentasi FR-032, dan daftar tunggu FR-007 s.d. FR-009), LMS (Modul Pembelajaran PDF + Tes Persiapan Kerja), Template CV, Info Loker/Magang, Artikel, FAQ, Dashboard, dan Audit. Laman master per modul (FR-035) adalah permukaan pengelolaan di atas tabel-tabel modul yang sama, bukan entitas baru. DBMS sasaran: **PostgreSQL** (sesuai `Application Architecture Specification.md` §5 dan §8), primary key berupa **UUID** (`gen_random_uuid()`, ekstensi `pgcrypto` — lihat `backend/migrations/0001_init.up.sql`).
 
 ## 2. Diagram ERD
 
@@ -397,8 +398,10 @@ Penyembunyian otomatis (FR-021) adalah **kondisi tampilan** (`WHERE status='publ
 | AD-06  | Sisa kuota event dan status "lowongan kedaluwarsa" dihitung saat kueri (tidak disimpan sebagai kolom)                | Menghindari data tidak sinkron (FR-008, FR-021)                        |
 | AD-07  | **[Digantikan]** `dashboard_stats` dan `testimonials` tidak lagi dimodelkan — keduanya statis hardcoded developer di aplikasi | FR-024 revisi; FR-026/FR-027 Won't. Menggantikan asumsi kurasi manual Management pada versi ERD 2 |
 | AD-08  | **[ASUMSI]** `gender` dibatasi ke `male`/`female`; kategori event kini tabel dinamis `event_categories` (bukan enum) dengan seed awal Seminar/Workshop/Olahraga | Kategori dinamis diputuskan pada FR-030; gender mengikuti nilai form registrasi |
-| AD-09  | Kuota penuh tidak menolak pendaftar: pendaftar baru berstatus `waiting`; sisa kuota = quota_total − hitungan (`registered`+`attended`); pembatalan peserta terdaftar mempromosikan `waiting` dengan `created_at` paling awal dalam satu transaksi; pendaftaran ganda aktif dicegah partial unique index | FR-007 s.d. FR-009 arahan 13 Des 2026. **[ASUMSI turunan]** urutan promosi FIFO |
+| AD-09  | Kuota penuh tidak menolak pendaftar: pendaftar baru berstatus `waiting`; sisa kuota = quota_total − hitungan (`registered`+`attended`); pembatalan peserta terdaftar mempromosikan `waiting` dengan `created_at` paling awal dalam satu transaksi; pendaftaran ganda aktif dicegah partial unique index | FR-007 s.d. FR-009 arahan 13 Des 2026. FIFO dan rumus kuota sesuai SRS v0.9 |
 | AD-10  | Satu modul LMS = satu berkas PDF (`pdf_url`), tanpa enrollment dan tanpa sertifikat; `order_index` adalah urutan tampil katalog, bukan urutan belajar | FR-011/FR-012 revisi |
+
+**Pemetaan CR-08/09:** konfirmasi sandi hanya untuk validasi; simpan hash di `users.password_hash` (FR-003). Setelah pengumpulan, tampilkan jawaban benar dari `lms_test_questions.correct_option` dan opsi terkait tanpa uraian (FR-014). Menu dan pintasan mengikuti role, tanpa tabel baru (FR-034/035). Tautan pembatalan Guest harus terikat ke registrasi (FR-009); cara distribusi dan validasi token belum diputuskan. Tidak ada perubahan skema token pada revisi ini.
 
 ## 5. Pertanyaan Terbuka untuk Fase Desain
 
@@ -414,7 +417,7 @@ Penyembunyian otomatis (FR-021) adalah **kondisi tampilan** (`WHERE status='publ
 
 | Entitas                                                      | FR terkait                          |
 | ------------------------------------------------------------ | -------------------------------------- |
-| users (termasuk token reset password), member_profiles, membership_tier_history | FR-001 s.d. FR-005, FR-033, FR-034, BR-02, BR-03 |
+| users (termasuk token reset password), member_profiles, membership_tier_history | FR-001 s.d. FR-005, FR-033, FR-034, FR-036–038, BR-02, BR-03 |
 | event_categories                                             | FR-030                                  |
 | events, event_registrations, event_photos                     | FR-006 s.d. FR-010, FR-031, FR-032      |
 | lms_modules, lms_module_progress                               | FR-011, FR-012, FR-015                 |

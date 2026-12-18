@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Diploma Corner Platform (DIpcor)** · Versi 0.7 (DRAF) · 18 Desember 2026 · Disusun oleh: Hari
+**Diploma Corner Platform (DIpcor)** · Versi 0.10 (DISETUJUI) · 18 Desember 2026 · Disusun oleh: Hari
 
 > **Cara pakai draf ini:** teks dalam \[kurung siku\] harus diganti dengan hasil wawancara. Baris bertanda *(contoh)* hanyalah ilustrasi format dan harus dihapus atau diganti. Kutipan seperti ini (blockquote) adalah panduan untukmu; hapus sebelum dokumen dikirim ke user. Tandai apa pun yang belum dikonfirmasi user dengan **\[ASUMSI\]** agar tidak dianggap sudah disepakati.
 
@@ -15,7 +15,10 @@
 | 4     | 13 Des 2026 | Hari    | Perbaikan besar berdasarkan konfirmasi 38 pertanyaan (13 Des 2026): BR-01..BR-05 didefinisikan ulang; aktivasi akun langsung aktif tanpa verifikasi WhatsApp versi ini (FR-004 ditulis ulang); FR-007 Member/Guest; mode event online/offline/hybrid; presensi (FR-031), kategori event dinamis (FR-030), dokumentasi event (FR-032), reset password via email (FR-033); LMS satu modul satu PDF tanpa enrollment/sertifikat; CV PDF saja dan template layout tetap developer; loker tautan eksternal tanpa filter jurusan; testimoni & statistik Beranda statis oleh developer (FR-026/FR-027 Won't); §10 & NFR-03 diselaraskan | Draf revisi — menunggu tinjauan |
 | 5     | 13 Des 2026 | Hari    | Amendemen berdasarkan arahan lanjutan: FR-007/FR-008 peserta tetap dapat mendaftar saat kuota habis dengan flag daftar tunggu; FR-009 ditambah detail pembatalan (jumlah peserta terdaftar berkurang dan promosi daftar tunggu FIFO); FR-011 "urutan" ditegaskan sebagai urutan tampil katalog; FR-013 ditegaskan sistem memiliki beberapa paket soal; tambah FR-034 laman Manajemen Pengguna dan FR-035 laman master untuk setiap modul (Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal, dll.) | Approved |
 | 6 | 17 Des 2026 | Hari | FR-036–038 untuk pengelolaan akun mandiri dari menu profil. Dampak jadwal dan biaya belum dinilai. | Approved |
-| 7 | 18 Des 2026 | Hari | Perluasan FR-035 agar Management dapat langsung menuju halaman pengelolaan dari menu avatar atau dari fitur yang sedang dibuka. Dampak jadwal dan biaya belum dinilai. | Draf |
+| 7 | 18 Des 2026 | Hari | Perluasan FR-035 agar Management dapat langsung menuju halaman pengelolaan dari menu avatar atau dari fitur yang sedang dibuka. Dampak jadwal dan biaya belum dinilai. | Disetujui 18 Des 2026 |
+| 8 | 18 Des 2026 | Hari | CR-08 (§11): sandi registrasi, hitungan kursi, tautan pembatalan Guest dan akses Manajemen Pengguna. | Disetujui melalui percakapan |
+| 9 | 18 Des 2026 | Hari | CR-09 · D04: hasil tes menampilkan jawaban benar tanpa uraian (FR-014). | Disetujui melalui percakapan |
+| 10 | 18 Des 2026 | Hari | CR-10 · §6.7: kodifikasi unik frame UI lintas halaman. | Disetujui melalui percakapan |
 
 ## Daftar Istilah
 
@@ -178,7 +181,7 @@ Seluruh layanan komunitas terintegrasi dalam satu website: Management mempublika
 | ------ | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------- | ------------------ |
 | FR-001 | Autentikasi       | Sistem harus memungkinkan Management dan Member login dengan email dan password; role ditentukan dari akun terdaftar, bukan dipilih pengguna pada form login | Management, Member | Must      | P-01               |
 | FR-002 | Autentikasi       | Sistem harus membatasi akses fitur sesuai role (Management/Member/Guest), termasuk mengarahkan Guest ke halaman login ketika membuka LMS | Semua              | Must      | P-01, BR-05        |
-| FR-003 | Keanggotaan       | Sistem harus memungkinkan calon Member mendaftar mandiri dengan mengisi seluruh data keanggotaan wajib (nama, WA, email, Instagram, TTL, domisili, alamat asal, kampus, jurusan, angkatan, alasan mendaftar, jenis kelamin); foto profil bersifat opsional | Guest              | Must      | BR-03              |
+| FR-003 | Keanggotaan       | Sistem harus memungkinkan calon Member mendaftar mandiri dengan menetapkan kata sandi, mengonfirmasinya dan mengisi seluruh data keanggotaan wajib (nama, WA, email, Instagram, TTL, domisili, alamat asal, kampus, jurusan, angkatan, alasan mendaftar, jenis kelamin); foto profil bersifat opsional | Guest              | Must      | BR-03              |
 | FR-004 | Keanggotaan       | Sistem harus mengaktifkan akun calon Member secara langsung setelah registrasi mandiri berhasil, tanpa verifikasi WhatsApp pada versi ini | Guest              | Must      | BR-03              |
 | FR-005 | Keanggotaan       | Sistem harus memungkinkan Management membuat akun (termasuk akun Management lain, bukan lewat registrasi publik), mengubah, menonaktifkan, atau menghapus akun Member berstatus menunggu verifikasi, serta mengubah tingkat keanggotaan (free/premium) | Management         | Must      | BR-02, BR-04       |
 | FR-006 | Event             | Sistem harus memungkinkan Management membuat dan mempublikasikan event (judul, deskripsi, jadwal mulai dan selesai, kategori dinamis, mode online/offline/hybrid, lokasi dan/atau tautan sesuai mode, narasumber beserta foto opsional, poster wajib, kuota kursi; hashtag program bersifat opsional) | Management         | Must      | Indikator 1        |
@@ -189,7 +192,7 @@ Seluruh layanan komunitas terintegrasi dalam satu website: Management mempublika
 | FR-011 | LMS               | Sistem harus memungkinkan Management mengelola modul pembelajaran (judul, deskripsi singkat, satu berkas PDF per modul, urutan tampil) dan menetapkan tingkat aksesnya (free/premium) | Management         | Must      | Indikator 2, BR-05 |
 | FR-012 | LMS               | Sistem harus memungkinkan hanya Member yang sudah login mengakses modul pembelajaran sesuai tingkat keanggotaannya (free/premium); Guest diarahkan ke login | Member             | Must      | Indikator 2, BR-02, BR-05 |
 | FR-013 | LMS               | Sistem harus memungkinkan Management mengelola beberapa paket soal Tes Persiapan Kerja yang berdiri sendiri — sistem dapat memiliki lebih dari satu paket soal, bukan satu paket tunggal untuk seluruh sistem (tiap paket: tambah/ubah/hapus soal, kunci jawaban, durasi pengerjaan, nilai kelulusan minimal, dan tingkat akses)     | Management         | Must      | Indikator 2        |
-| FR-014 | LMS               | Sistem harus memungkinkan Member mengerjakan Tes Persiapan Kerja yang berdiri sendiri (urutan soal acak, boleh dikerjakan ulang), dan menampilkan skor/hasil otomatis setelah selesai | Member             | Must      | Indikator 2        |
+| FR-014 | LMS               | Sistem harus memungkinkan Member mengerjakan Tes Persiapan Kerja yang berdiri sendiri (urutan soal acak, boleh dikerjakan ulang), dan menampilkan skor otomatis serta jawaban benar per soal setelah selesai, tanpa uraian pembahasan | Member             | Must      | Indikator 2        |
 | FR-015 | LMS               | Sistem harus menampilkan riwayat progres pembelajaran dan hasil tes Member pada dashboard pribadinya                                                                                                                                  | Member             | Should    |                    |
 | FR-016 | Template CV       | Sistem harus memungkinkan Management mengaktifkan/menonaktifkan layout template CV yang dibuat developer dan melihat pratinjaunya | Management         | Must      | Indikator 3        |
 | FR-017 | Template CV       | Sistem harus memungkinkan Member melengkapi profil riwayat pendidikan, pengalaman, keahlian, ringkasan, dan foto profil yang dapat dipakai ulang untuk membuat CV dengan template manapun | Member             | Must      | Indikator 3        |
@@ -258,10 +261,10 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Deskripsi                   | Sistem harus memungkinkan Guest mendaftar menjadi calon Member dengan mengisi seluruh data keanggotaan wajib yang disepakati (semua field wajib; foto profil opsional)                                                                                                                                                                                                                                              |
 | Aktor                       | Guest                                                                                                                                                                                                                                                                                                                                                               |
 | Prakondisi                  | Guest mengakses halaman/form pendaftaran keanggotaan                                                                                                                                                                                                                                                                                                                |
-| Alur utama                  | 1) Guest membuka form pendaftaran. 2) Mengisi data: nama lengkap, WA, email, Instagram, TTL, domisili, alamat asal, kampus, jurusan, angkatan, alasan mendaftar, jenis kelamin — semuanya wajib diisi (foto profil boleh diunggah kemudian, opsional). 3) Sistem memvalidasi kelengkapan & format data. 4) Sistem menyimpan data dan mengaktifkan akun (FR-004). 5) Sistem mengaktifkan akun secara langsung (FR-004) — tidak ada verifikasi WhatsApp pada versi ini |
-| Alur alternatif / kesalahan | Data wajib tidak lengkap atau format email/WA tidak valid: sistem menolak submit dan menandai field yang salah. Email sudah terdaftar: sistem menolak dan memberi pesan                                                                                                                                                                                             |
+| Alur utama                  | 1) Guest membuka form pendaftaran. 2) Mengisi data: nama lengkap, WA, email, Instagram, TTL, domisili, alamat asal, kampus, jurusan, angkatan, alasan mendaftar, jenis kelamin — semuanya wajib diisi (foto profil boleh diunggah kemudian, opsional). Guest memasukkan kata sandi dan konfirmasi yang sama. 3) Sistem memvalidasi kelengkapan & format data. 4) Sistem menyimpan data dan mengaktifkan akun (FR-004). 5) Sistem mengaktifkan akun secara langsung (FR-004) — tidak ada verifikasi WhatsApp pada versi ini |
+| Alur alternatif / kesalahan | Data wajib tidak lengkap atau format email/WA tidak valid: sistem menolak submit dan menandai field yang salah. Email sudah terdaftar: sistem menolak dan memberi pesan. Sandi kosong atau konfirmasi berbeda: tandai kolom terkait dan jangan buat akun.                                                                                                                                                                                             |
 | Pascakondisi                | Akun Member tersimpan berstatus Aktif dan dapat login (FR-004)                                                                                                                                                                                                                                                                                                  |
-| Kriteria penerimaan         | Diberikan form terisi lengkap dan valid, ketika Guest submit, maka data tersimpan berstatus "Aktif" dan akun dapat login; diberikan field wajib kosong, ketika submit, maka sistem menolak dan menampilkan pesan per field                                                                                                                                                 |
+| Kriteria penerimaan         | Diberikan form terisi lengkap dan valid, ketika Guest submit, maka data tersimpan berstatus "Aktif" dan akun dapat login dengan sandi yang dibuat; konfirmasi berbeda tidak menghasilkan akun; diberikan field wajib kosong, ketika submit, maka sistem menolak dan menampilkan pesan per field                                                                                                                                                 |
 | Prioritas                   | Must                                                                                                                                                                                                                                                                                                                                                                |
 | Status konfirmasi           | Diputuskan 13 Des 2026                                                                                                                                                                                                                                                                                       |
 
@@ -333,9 +336,9 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Deskripsi                   | Sistem harus menampilkan sisa kuota kursi secara real-time, mengubah tombol daftar menjadi daftar tunggu saat kuota 0, dan menonaktifkan semua pendaftaran setelah acara dimulai                                                       |
 | Aktor                       | Semua role (tampilan), Member/Guest (aksi)                                                                                                                          |
 | Prakondisi                  | Event berstatus terbit                                                                                                                                        |
-| Alur utama                  | 1) Sistem menghitung sisa kuota = kuota awal − jumlah pendaftar berstatus terdaftar (pendaftar daftar tunggu tidak mengurangi kuota). 2) Menampilkan sisa kuota dan jumlah daftar tunggu di kartu/detail event. 3) Jika sisa = 0, tombol berubah menjadi "Daftar Tunggu"; jika acara telah dimulai, pendaftaran ditutup sepenuhnya. |
+| Alur utama                  | 1) Sistem menghitung sisa kuota = kuota awal − jumlah peserta berstatus terdaftar atau hadir pada event tersebut (daftar tunggu dan batal tidak mengurangi kuota). 2) Menampilkan sisa kuota dan jumlah daftar tunggu di kartu/detail event. 3) Jika sisa = 0, tombol berubah menjadi "Daftar Tunggu"; jika acara telah dimulai, pendaftaran ditutup sepenuhnya. |
 | Alur alternatif / kesalahan | Dua Member mendaftar bersamaan pada kuota tersisa 1: sistem harus memastikan hanya satu yang berstatus terdaftar dan yang lain berstatus daftar tunggu (operasi atomik)                                        |
-| Pascakondisi                | Tampilan kuota selalu konsisten — sisa kuota dihitung dari peserta berstatus terdaftar; daftar tunggu tercatat terpisah dan tidak mengurangi kuota                                                                                                |
+| Pascakondisi                | Tampilan kuota selalu konsisten — perubahan terdaftar menjadi hadir tidak menambah sisa kuota; daftar tunggu tercatat terpisah dan tidak mengurangi kuota                                                                                                |
 | Kriteria penerimaan         | Diberikan kuota tersisa 1 dan dua permintaan daftar bersamaan, ketika diproses, maka hanya satu pendaftaran berstatus terdaftar dan sisa kuota menjadi 0 (pendaftaran lain berstatus daftar tunggu); diberikan kuota 0, ketika peserta baru mendaftar, maka ia berstatus daftar tunggu dan dapat naik menjadi terdaftar bila ada kursi yang dibatalkan sebelum acara dimulai (FR-009)            |
 | Prioritas                   | Must                                                                                                                                                          |
 | Status konfirmasi           | Diputuskan 13 Des 2026                                                                                                                  |
@@ -347,10 +350,10 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Deskripsi                   | Sistem harus memungkinkan peserta membatalkan pendaftaran event sebelum acara dimulai; pembatalan oleh peserta berstatus terdaftar mengembalikan kursi (jumlah peserta terdaftar berkurang satu) dan mempromosikan pendaftar daftar tunggu paling awal (FIFO) menjadi terdaftar selama acara belum dimulai |
 | Aktor                       | Member, Guest                                                                                                                                                                 |
 | Prakondisi                  | Peserta memiliki pendaftaran aktif (berstatus terdaftar atau daftar tunggu) dan acara belum dimulai                                                                           |
-| Alur utama                  | 1) Peserta membuka pendaftarannya. 2) Menekan tombol "Batalkan" dan mengonfirmasi. 3) Sistem mengubah status pendaftaran menjadi batal. 4) Bila status sebelumnya terdaftar: jumlah peserta terdaftar berkurang satu (sisa kuota bertambah satu); bila ada daftar tunggu, pendaftar paling awal naik menjadi terdaftar sehingga kuota kembali penuh. 5) Bila status sebelumnya daftar tunggu: peserta hanya keluar dari antrean, kuota tidak berubah. |
+| Alur utama                  | 1) Member membuka pendaftaran miliknya melalui sesi login. Guest membuka tautan pembatalan dengan token aman yang terikat pada pendaftarannya. Membuka tautan tidak membatalkan pendaftaran. 2) Menekan tombol "Batalkan" dan mengonfirmasi. 3) Sistem mengubah status pendaftaran menjadi batal. 4) Bila status sebelumnya terdaftar: jumlah peserta terdaftar berkurang satu (sisa kuota bertambah satu); bila ada daftar tunggu, pendaftar paling awal naik menjadi terdaftar sehingga kuota kembali penuh. 5) Bila status sebelumnya daftar tunggu: peserta hanya keluar dari antrean, kuota tidak berubah. |
 | Alur alternatif / kesalahan | Acara sudah dimulai atau selesai: sistem menolak pembatalan. Tidak ada daftar tunggu: kursi yang kembali tersedia untuk pendaftar langsung berikutnya (FR-007). |
 | Pascakondisi                | Jumlah peserta terdaftar berkurang satu pada saat pembatalan (sebelum promosi); setelah promosi, jumlah kembali penuh bila antrean daftar tunggu ada |
-| Kriteria penerimaan         | Diberikan kuota penuh dengan satu pendaftar daftar tunggu, ketika peserta terdaftar membatalkan sebelum acara, maka jumlah peserta terdaftar berkurang satu dan pendaftar tunggu pertama berstatus terdaftar; diberikan peserta daftar tunggu membatalkan, ketika diproses, maka statusnya batal dan sisa kuota tidak berubah |
+| Kriteria penerimaan         | Token Guest tidak valid atau tidak sesuai pendaftaran: tolak tanpa perubahan. Diberikan kuota penuh dengan satu pendaftar daftar tunggu, ketika peserta terdaftar membatalkan sebelum acara, maka jumlah peserta terdaftar berkurang satu dan pendaftar tunggu pertama berstatus terdaftar; diberikan peserta daftar tunggu membatalkan, ketika diproses, maka statusnya batal dan sisa kuota tidak berubah |
 | Prioritas                   | Should                                                                                                                                                                        |
 | Status konfirmasi           | Diputuskan 13 Des 2026 — mekanisme promosi urutan FIFO adalah usulan developer yang menyertai keputusan daftar tunggu pada revisi ini |
 
@@ -407,10 +410,10 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Deskripsi                   | Sistem harus memungkinkan Member mengerjakan tes dan menampilkan skor otomatis setelah selesai                                         |
 | Aktor                       | Member                                                                                                                                 |
 | Prakondisi                  | Member sudah login dan berhak atas modul tes terkait (FR-012)                                                                          |
-| Alur utama                  | 1) Member memulai tes (urutan soal diacak). 2) Menjawab seluruh soal. 3) Mengirim jawaban. 4) Sistem menilai otomatis dan menampilkan skor serta pembahasan |
+| Alur utama                  | 1) Member memulai tes (urutan soal diacak). 2) Menjawab seluruh soal. 3) Mengirim jawaban. 4) Sistem menilai otomatis dan menampilkan skor serta jawaban benar untuk tiap soal, tanpa uraian pembahasan |
 | Alur alternatif / kesalahan | Member keluar sebelum submit: jawaban tersimpan sebagai draf, tes belum dinilai                                                        |
 | Pascakondisi                | Skor dan riwayat tes tersimpan pada profil Member (FR-015)                                                                             |
-| Kriteria penerimaan         | Diberikan Member menjawab seluruh soal dan submit, ketika diproses, maka skor tampil dalam hitungan detik tanpa penilaian manual; Member dapat mengerjakan ulang tes dan setiap percobaan tersimpan sebagai riwayat terpisah       |
+| Kriteria penerimaan         | Diberikan Member menjawab seluruh soal dan submit, ketika diproses, maka skor tampil dalam hitungan detik tanpa penilaian manual dan setiap soal menampilkan jawaban sesuai kunci tanpa uraian; kunci tidak terlihat selama pengerjaan; Member dapat mengerjakan ulang tes dan setiap percobaan tersimpan sebagai riwayat terpisah       |
 | Prioritas                   | Must                                                                                                                                   |
 | Status konfirmasi           | Diputuskan 13 Des 2026                                                                                           |
 
@@ -570,16 +573,16 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 | Deskripsi | Sistem menyediakan dua jalur menuju setiap laman pengelolaan khusus Management. Menu avatar tersedia di header setelah login. Halaman daftar atau halaman utama tiap fitur juga menyediakan pintasan langsung ke laman master terkait. Kedua jalur membuka daftar dan aksi yang sama sesuai FR modul. |
 | Aktor                       | Management                                                                                                                                                                      |
 | Prakondisi                  | Management sudah login. Laman master adalah halaman pengelolaan internal dan berbeda dari halaman publik/katalog Member (mis. Master Modul ≠ katalog LMS Member pada FR-012)     |
-| Alur utama | 1) Management mengeklik avatar lalu memilih tujuan pada kelompok Master Data, atau mengeklik pintasan di halaman asal pada tabel di bawah. 2) Sistem membuka laman tujuan dan menampilkan daftar beserta statusnya. 3) Management mencari, memfilter, atau mengelola data sesuai hak akses modul. Log Audit hanya dapat dibaca (FR-029). |
+| Alur utama | 1) Management mengeklik avatar lalu memilih tujuan pada kelompok Master Data atau Administrasi, atau mengeklik pintasan di halaman asal pada tabel di bawah. 2) Sistem membuka laman tujuan dan menampilkan daftar beserta statusnya. 3) Management mencari, memfilter, atau mengelola data sesuai hak akses modul. Log Audit hanya dapat dibaca (FR-029). |
 | Alur alternatif / kesalahan | Sembunyikan pilihan pengelolaan dan pintasan dari Member dan Guest. Akses langsung ke URL tetap diperiksa sesuai FR-002. Tolak akses tanpa izin (403) atau arahkan pengguna yang belum login ke halaman login. Jika daftar kosong, tampilkan keadaan kosong dan aksi tambah hanya bila didukung modul. |
 | Pascakondisi                | Seluruh data yang dikelola Management dapat ditemukan dan dikelola mulai dari laman master modulnya masing-masing |
 | Kriteria penerimaan | Untuk setiap baris pada tabel di bawah, uji kedua jalur dengan akun Management. Keduanya membuka laman master yang sama tanpa perlu melewati menu lain. Event berstatus draf terlihat dan dapat diubah atau diterbitkan dari kedua jalur. Pintasan tetap tersedia saat daftar kosong. Member dan Guest tidak melihat pintasan dan tidak dapat membuka URL master. |
 | Prioritas                   | Must                                                                                                                                                                            |
-| Status konfirmasi | Cakupan awal disetujui 13 Des 2026. Perluasan navigasi diajukan 18 Des 2026. |
+| Status konfirmasi | Cakupan awal disetujui 13 Des 2026. Perluasan navigasi disetujui 18 Des 2026. |
 
 **FR-035 — Pemetaan navigasi Management**
 
-Setiap tujuan di kolom kedua muncul sebagai item tersendiri di menu avatar dan sebagai pintasan di halaman asal pada baris yang sama.
+Setiap tujuan di kolom kedua muncul sebagai item tersendiri di menu avatar dan sebagai pintasan di halaman asal pada baris yang sama. Delapan Master berada di kelompok Master Data. Kelompok Administrasi menyediakan **Manajemen Pengguna** (FR-034) dan **Log Audit**. Uji pula akses langsung dari avatar ke Manajemen Pengguna, khusus Management; halaman ini bukan master kesepuluh yang membutuhkan pintasan ke dirinya sendiri.
 
 | Halaman daftar atau utama bagi Management | Item menu avatar dan tujuan pintasan | Acuan |
 | --- | --- | --- |
@@ -674,6 +677,33 @@ Member atau Management yang sudah login memasukkan kata sandi saat ini, kata san
 
 *Catatan Out of Scope (3.2):* "Fungsi ekspor data" yang dinyatakan di luar ruang lingkup merujuk pada ekspor data administratif massal (mis. unduh seluruh data Member/peserta event ke Excel oleh Management), **bukan** unduhan satu berkas CV milik Member sendiri (FR-018) yang merupakan fitur inti produk. Hal yang sama berlaku untuk ekspor log audit: FR-029 tidak menyediakan ekspor log.
 
+### 6.7 Ketertelusuran frame UI
+
+Setiap frame layar dan state bernama di `UIUX/draft_v1.pen` harus mengikuti format **`[KOD-XXX] [ID requirement] Nama Layar`**. Contoh: `[UM-001] [FR-034, FR-005] Manajemen Pengguna`. Ganti hanya awalan modul. Pertahankan referensi requirement, urutannya, judul, dan ID node internal. Kode ini adalah identitas desain, bukan field aplikasi, nomor FR, atau ID database.
+
+- `KOD`: satu sampai tiga huruf kapital dari kamus fitur di bawah. `XXX`: tiga digit mulai `001` per kode fitur, lintas halaman dan peran. Kombinasi harus unik.
+- Nomor tetap saat frame dipindah atau judul berubah. Frame baru memakai nomor berikutnya pada fitur yang sama. Jangan gunakan ulang nomor yang sudah dipensiunkan.
+- Tidak berlaku untuk halaman kanvas, `Foundations`, `Brand Assets`, `Components`, `State Container`, komponen atau layer penyusun layar.
+- Pemeriksaan: setiap layar dan state memiliki satu ID unik, semua referensi FR tetap dapat ditelusuri, dan kode sesuai register berikut. Setiap judul pada baris dibaca berurutan dari `001`.
+
+| Kode | Fitur | Register awal frame, urut nomor |
+|---|---|---|
+| UM | User Management | Manajemen Pengguna |
+| AUT | Autentikasi dan registrasi | Masuk; Daftar Member; Lupa Kata Sandi; Atur Ulang Kata Sandi |
+| PRF | Profil | Edit Profil Member; Edit Profil Management |
+| NAV | Navigasi akun | Menu akun terbuka |
+| DSH | Beranda dan dashboard | Beranda Publik; Dashboard Member |
+| EVT | Event | Daftar Event; Detail Event; Pendaftaran Guest; Keadaan Kuota Penuh; Master Event; Membuat Event; Mengubah Event |
+| KAT | Kategori event | Master Kategori Event; Membuat Kategori Event; Mengubah Kategori Event |
+| LMS | Modul pembelajaran | Katalog Modul; Detail Modul; Belajar Modul; Master Modul; Membuat Modul; Mengubah Modul |
+| TES | Tes Member | Paket Tes; Hasil Tes • Jawaban Benar; Riwayat Tes |
+| BS | Bank soal | Master Bank Soal; Membuat Paket Tes; Mengubah Paket Tes; Membuat Soal; Mengubah Soal |
+| CV | Template dan profil CV | Editor Profil CV; Pilih Template CV; Pratinjau CV; Unduh CV; Master Template CV; Pratinjau Template CV |
+| LKR | Lowongan | Daftar Lowongan; Detail Lowongan; Master Lowongan; Membuat Lowongan; Mengubah Lowongan |
+| ART | Artikel | Daftar Artikel; Detail Artikel; Master Artikel; Membuat Artikel; Mengubah Artikel |
+| FAQ | Pertanyaan umum | FAQ Publik; Master FAQ; Membuat FAQ; Mengubah FAQ |
+| AUD | Audit | Log Audit (Master) |
+
 ## 7. Kebutuhan Non-Fungsional (Non-Functional Requirements)
 
 > Tiap NFR harus **terukur dan dapat diuji**. Nilai pada kolom Target di bawah hanyalah **usulan awal** untuk didiskusikan dengan user; sesuaikan dengan konteks dan tanyakan apa yang masuk akal bagi mereka.
@@ -744,9 +774,15 @@ Member atau Management yang sudah login memasukkan kata sandi saat ini, kata san
 
 Perubahan setelah SRS disetujui hanya diterima melalui **permintaan perubahan tertulis** yang memuat: deskripsi perubahan, alasan, dampak pada jadwal dan biaya, serta persetujuan tertulis developer. Setiap perubahan yang disetujui menghasilkan versi SRS baru dan tercatat di Riwayat Dokumen.
 
+**CR-08 · 18 Desember 2026.** Untuk memungkinkan login setelah registrasi, menjaga konsistensi kuota ketika presensi, melindungi pembatalan tanpa akun, dan menjangkau FR-034, terapkan D01, D03, D05, D06 pada FR-003/008/009/034/035 bersama navigasi v0.7. Dampak: revisi formulir, otorisasi, navigasi dan skenario uji; tambahan waktu dan biaya belum dihitung. Persetujuan tertulis melalui percakapan: “Saya setuju dengan Saran anda, kerjakan, dan terkait persetujuan, saya sudah setuju”. D02 adalah verifikasi teknis. D04 (bentuk pembahasan) dan cara penyampaian token Guest belum ditentukan; tidak ada persetujuan otomatis atas kolom baru atau layanan pengiriman.
+
+**CR-09 · 18 Desember 2026.** Klarifikasi tertulis D04: setelah pengumpulan, tampilkan jawaban benar saja sebagai pembahasan. Gunakan kunci yang sudah ada; tidak perlu input atau kolom uraian. Dampak: penyesuaian tampilan hasil dan pengujian FR-014, tanpa perubahan skema; waktu dan biaya belum dihitung.
+
+**CR-10 · 18 Desember 2026.** Atas permintaan tertulis pengguna, ganti label modul dengan kode fitur dan nomor unik agar layar dapat dirujuk tanpa bergantung pada judul. Dampak hanya pada penamaan desain dan dokumentasi; tidak ada perubahan perilaku, skema, API, atau biaya layanan. Pekerjaan dokumentasi dan penamaan dilakukan pada iterasi ini.
+
 ## 12. Persetujuan (Sign-off)
 
-Persetujuan 13 Desember 2026 berlaku untuk v0.5 dan persetujuan 17 Desember 2026 berlaku untuk v0.6. Perubahan navigasi pada v0.7 masih berupa draf.
+Persetujuan 13 Desember 2026 berlaku untuk v0.5 dan persetujuan 17 Desember 2026 berlaku untuk v0.6. Persetujuan 18 Desember 2026 mencakup navigasi v0.7 dan CR-08 pada v0.8.
 
 Berdasarkan keputusan 13 Desember 2026, persetujuan SRS pada revisi ini dilakukan oleh developer saja. Dengan menandatangani tabel di bawah, developer menyatakan bahwa requirement di atas telah dibaca, dipahami, dan disetujui sebagai dasar pengembangan.
 
@@ -755,3 +791,6 @@ Berdasarkan keputusan 13 Desember 2026, persetujuan SRS pada revisi ini dilakuka
 | ---------------------------- | ------------------- | ------------ | ------- |
 | Hari                         | Developer           | Disetujui 13 Des 2026 | 13 Desember 2026 |
 | Hari | Developer | Disetujui melalui percakapan | 17 Desember 2026 |
+| Hari | Developer | v0.7 dan v0.8 — disetujui melalui percakapan | 18 Desember 2026 |
+| Hari | Developer | v0.9 — D04 disetujui melalui percakapan | 18 Desember 2026 |
+| Hari | Developer | v0.10 — arahan tertulis kodifikasi frame (CR-10) | 18 Desember 2026 |

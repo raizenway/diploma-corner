@@ -1,8 +1,8 @@
 ﻿# Diploma Corner Design System
 
-**Versi dokumen** v0.3 · **Status** Draf · **Diperbarui** 18 Desember 2026
+**Versi dokumen** v0.7 · **Status** Draf · **Diperbarui** 18 Desember 2026
 
-**Acuan** [Spesifikasi Revisi UI/UX v0.3](<UI Revision Specification.md>) dan [SRS v0.7](<../Requirement/Software Requirement Specifications.md>) (draf).
+**Acuan** [Spesifikasi Revisi UI/UX v0.7](<UI Revision Specification.md>), [SRS v0.10](<../Requirement/Software Requirement Specifications.md>) dan [Pemetaan data UI](<UI Data Mapping.md>).
 
 ## Riwayat Dokumen
 
@@ -10,7 +10,11 @@
 | --- | --- | --- | --- |
 | v0.1 | 17 Des 2026 | Panduan UI Management | Merangkum ketiga ekspor HTML menjadi panduan header, judul, toolbar, baris tabel, tombol, input, badge, pagination, dan dialog untuk prototipe Master Data. |
 | v0.2 | 17 Des 2026 | Design system seluruh platform | Memperluas panduan menjadi sembilan bagian dari Overview hingga Do’s and Don’ts. Membedakan tipografi Foundations dan Management, mendokumentasikan aset serta komponen lintas peran, dan mengusulkan animasi. |
-| v0.3 | 18 Des 2026 | Navigasi Management | Memperbarui Header & Profile Dropdown dengan delapan Master, Log Audit, dan pola tombol pintasan pada halaman fitur sesuai FR-035. Memulai pencatatan versi dokumen. |
+| v0.3 | 18 Des 2026 | Navigasi Management | Memperbarui Header & Profile Dropdown dengan delapan Master, Log Audit, dan pola tombol pintasan pada halaman fitur sesuai FR-035. Memulai pencatatan versi dokumen.
+| v0.4 | 18 Des 2026 | Akun, Master dan tes | Dropdown Management/Member, kelompok Administrasi, tabel sesuai ERD, hasil FR-014 tanpa uraian. |
+| v0.5 | 18 Des 2026 | Halaman CRUD | Ganti dialog form dengan halaman penuh mengikuti Membuat Lowongan (`V2LXh`); pop-up hanya untuk konfirmasi singkat. |
+| v0.6 | 18 Des 2026 | Daftar bersama | Gunakan layar asal untuk pintasan Management tanpa salinan daftar. |
+| v0.7 | 18 Des 2026 | Penamaan | ID layar dan state mengikuti register SRS §6.7, misalnya `[UM-001] [FR-034, FR-005] Manajemen Pengguna`. |
 
 Riwayat v0.1 dan v0.2 direkonstruksi dari percakapan proyek dan tanggal pembuatan berkas. Kedua revisi dicatat pada hari yang sama dan belum memiliki snapshot Git terpisah. Nomor versi ditetapkan secara retrospektif.
 
@@ -98,7 +102,7 @@ Pada layar kecil, pertahankan urutan kolom, beri area gulir horizontal pada tabe
 | --- | --- | --- |
 | `radius-s` | 6 px | Checkbox, thumbnail kecil |
 | `radius-m` | 12 px | Baris tabel, toast |
-| `radius-l` | 20 px | Kartu besar, dialog formulir |
+| `radius-l` | 20 px | Kartu besar, panel formulir |
 | `radius-pill` | 999 px | Tombol, input satu baris, badge |
 
 Pagination memakai radius khusus 8 px. Pertahankan satu sudut tajam pada Role Tag agar bentuknya berbeda dari badge status.
@@ -110,7 +114,7 @@ Pagination memakai radius khusus 8 px. Pertahankan satu sudut tajam pada Role Ta
 Di atas kanvas putih, pisahkan baris dengan outline Border 1 px dan ruang antarbaris. Gunakan outline Ink 1,5 px untuk kontrol interaktif. Simpan bayangan untuk permukaan yang muncul di atas konten.
 
 - **Pop Up Component** — `box-shadow: 0 12px 30px #00000018`.
-- **Dialog Event** — overlay `#1A1A1A66` pada contoh [Master Data](master-data.pen). Pertahankan konteks halaman di belakang dialog.
+- **Panel form Master** — permukaan putih, garis Border 1 px, radius 20 px dan bayangan lembut `0 0 24px #0000000D`. Jangan gunakan overlay untuk halaman detail, tambah atau ubah.
 - **Toast Notification** — latar Ink dan teks putih memberi kontras langsung.
 
 ---
@@ -127,8 +131,8 @@ Header desktop setinggi 112 px. Letakkan logo 184 × 60 px di kiri, navigasi hor
 
 - **Guest** — tampilkan Masuk.
 - **Member** — avatar membuka Profil, CV, Logout secara berurutan.
-- **Management** — tampilkan Profil, lalu kelompok **Master Data** berisi Master Event, Master Artikel, Master Lowongan, Master Modul, Master Bank Soal, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit. Letakkan Logout setelah pemisah. Item langsung membuka tujuan tanpa submenu. Menu CV pribadi hanya tersedia untuk Member.
-- **Pintasan Management** — gunakan Button Outline di dekat judul daftar atau halaman utama fitur. Pakai label dan tujuan yang sama dengan item avatar sesuai [spesifikasi UI §2.9](<UI Revision Specification.md>). Pertahankan pintasan saat daftar kosong.
+- **Management** — tampilkan Profil, lalu kelompok **Master Data** berisi Master Event, Master Artikel, Master Lowongan, Master Modul, Master Bank Soal, Master Template CV, Master Kategori Event dan Master FAQ. Setelah itu tampilkan **Administrasi** berisi Manajemen Pengguna dan Log Audit. Letakkan Logout setelah pemisah. Item langsung membuka tujuan tanpa submenu. Menu CV pribadi hanya tersedia untuk Member.
+- **Pintasan Management** — gunakan Button Outline di dekat judul daftar atau halaman utama fitur. Pakai label dan tujuan yang sama dengan item avatar sesuai [spesifikasi UI §2.9](<UI Revision Specification.md>). Pertahankan pintasan saat daftar kosong. Gunakan frame daftar yang sama di Publik & Member, tanpa membuat salinan di Management. Layer `Pintasan khusus Management · FR-035` tersembunyi pada tampilan Guest/Member. Laman Master dan CRUD tetap terpisah.
 - Klik di luar atau tekan Escape untuk menutup menu. Setelah Escape, kembalikan fokus ke avatar. Ubah Kata Sandi tersedia di halaman Profil sesuai [spesifikasi UI §2.8](<UI Revision Specification.md>).
 
 ### Buttons
@@ -170,7 +174,7 @@ Gunakan Toolbar dari Manajemen Pengguna dan pola Audit Header serta Audit Row da
 - **Event Action Bar** — Cari data, Status, Kategori, Tambah Event.
 - **Table Header** — DM Sans 700, 13 px, Ink Subtle. Sejajarkan setiap label dengan sel di bawahnya.
 - **Table Row** — permukaan putih, padding 16 × 20 px, radius 12 px, outline Border 1 px. Pisahkan setiap baris dengan jarak 12 px.
-- **Aksi** — tempatkan di kolom terakhir. Template CV hanya menyediakan aktivasi layout bawaan. Log Audit hanya baca tanpa ekspor.
+- **Aksi** — tempatkan di kolom terakhir. Template CV menyediakan pratinjau dan aktivasi/nonaktivasi layout bawaan. Log Audit hanya baca tanpa ekspor.
 - **Empty state** — bedakan daftar yang belum memiliki data dan pencarian tanpa hasil. Berikan tindakan yang relevan, misalnya menghapus filter.
 - **Pagination** — tombol 38 × 38 px, radius 8 px. Halaman aktif memakai Primary dengan outline Primary Strong 1 px.
 
@@ -178,7 +182,9 @@ Gunakan Toolbar dari Manajemen Pengguna dan pola Audit Header serta Audit Row da
 
 **Pop Up Component** untuk konfirmasi singkat memiliki lebar 420 px, padding 24 px, judul DM Sans 700 ukuran 18 px, dan deskripsi 13 px. Ratakan tombol ke kanan dengan jarak 10 px. Gunakan kata kerja spesifik seperti Hapus atau Simpan.
 
-**Dialog Event** pada desain Master memakai lebar 780 px dan dua kolom. Gunakan satu komponen untuk Tambah dan Ubah dengan nilai awal berbeda. Mode Offline membutuhkan lokasi, Online membutuhkan tautan, dan Hybrid membutuhkan keduanya. Waktu selesai harus setelah waktu mulai.
+**Detail CRUD Master** mengikuti `[LKR-004] [FR-019] Membuat Lowongan` (`V2LXh`) di `draft_v1.pen`: halaman mandiri 1440 px, header Management, Page Title Wrap, panel lebar 1312 px, baris aksi di kanan bawah panel, lalu Site Footer. Panel memakai padding 32/32/40/32 px, jarak antarkolom 50 px dan antarkontrol 20 px. Susun satu kolom di layar sempit. Gunakan form bersama untuk Tambah dan Ubah dengan nilai awal berbeda. Pop-up hanya untuk konfirmasi singkat. Contoh dialog di `master-data.pen` bukan acuan interaksi.
+
+Pada `Form Event · FR-006, FR-030`, Offline membutuhkan lokasi, Online membutuhkan tautan, dan Hybrid membutuhkan keduanya. Waktu selesai harus setelah waktu mulai. Form Artikel, Modul, Paket Tes, Soal, Kategori Event dan FAQ mengikuti pola halaman yang sama. Template CV hanya pratinjau dan aktivasi. Log Audit hanya baca.
 
 **Toast Notification** berukuran 420 × 64 px pada desktop, padding horizontal 18 px, jarak ikon 12 px, radius 12 px. Gunakan DM Sans 700 ukuran 14 px berwarna putih. Contoh pesan yang cukup singkat adalah “Perubahan berhasil disimpan.”
 
@@ -190,7 +196,7 @@ Ekspor HTML bersifat statis. Durasi berikut merupakan rekomendasi implementasi a
 
 - **Button & input** — transisi warna dan outline 120 ms tanpa menggeser posisi elemen.
 - **Profile Dropdown** — tampilkan dengan perubahan opacity dan pergeseran vertikal 4 px selama 150 ms.
-- **Dialog** — munculkan overlay dan dialog selama 180 ms. Pindahkan fokus ke dalam dialog, lalu kembalikan ke pemicu saat ditutup.
+- **Konfirmasi singkat** — munculkan overlay dan dialog selama 180 ms. Pindahkan fokus ke dalam dialog, lalu kembalikan ke pemicu saat ditutup.
 - **Toast** — tampilkan selama transisi masuk 150 ms tanpa mendorong konten halaman.
 - **Reduced motion** — hilangkan perpindahan dan animasi dekoratif ketika pengguna memilih pengurangan gerak.
 
@@ -207,4 +213,5 @@ Ekspor HTML bersifat statis. Durasi berikut merupakan rekomendasi implementasi a
 - Check Page System Design pada file [Draft V1](draft_v1.pen) untuk daftar System DEsign
 
 ### Don't
-- Jangan menganggap data contoh sebagai kontrak backend. Slug kategori dan status Modul, Bank Soal, serta FAQ masih perlu dipetakan ke skema. Pemilihan file dan jumlah soal di prototipe hanya simulasi.
+- Jangan menganggap data contoh sebagai kontrak backend. Jangan tampilkan slug kategori atau status aktif Modul, Bank Soal dan FAQ. Jumlah soal dihitung per paket. Gunakan `Profile Dropdown · Management` dan `Profile Dropdown · Member` di Components.
+- Jangan tampilkan kunci saat pengerjaan. Pada hasil tes, tampilkan skor dan jawaban benar untuk soal terpilih tanpa uraian (FR-014).

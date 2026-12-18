@@ -1,5 +1,9 @@
 // Diploma Corner Platform - ERD DBML
-// Diperbarui berdasarkan ERD.md versi 4 (draf 17 Desember 2026), selaras dengan SRS v0.6 approved.
+// ERD.md v0.5 (draf 18 Desember 2026), SRS v0.9 disetujui. Tidak ada perubahan struktur.
+// FR-003: hanya hash sandi yang disimpan. FR-034/035: akses menurut role.
+// FR-008/009: kursi terpakai = registered + attended; waiting dipromosikan FIFO.
+// Token pembatalan Guest belum ditetapkan secara teknis, bukan token reset sandi.
+// FR-014: sesudah submit, correct_option menunjuk teks opsi benar; tanpa uraian.
 // Project: (nama_project: 'Diploma Corner Platform')
 
 Enum user_role {

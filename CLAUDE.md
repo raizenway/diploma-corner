@@ -117,8 +117,9 @@ This file guides Claude Code (claude.ai/code) when working in this repository.
 
 7. Traceability:
    - Use the following frame naming convention:
-     [Module] [Requirement IDs] Frame Name.
-   - Example: [Event] [FR-006, US-10] Membuat Event.
+     [KOD-XXX] [Requirement IDs] Frame Name.
+   - Example: [UM-001] [FR-034, FR-005] Manajemen Pengguna.
+   - Follow SRS §6.7 for the feature registry. Use 1–3 uppercase letters and a stable, unique three-digit sequence per feature across pages, including screen states. Do not renumber existing screens or apply screen IDs to system components.
    - Update the UI Design documentation whenever approved
      design decisions or reusable components change.
 
