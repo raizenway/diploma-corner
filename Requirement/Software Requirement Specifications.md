@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Diploma Corner Platform (DIpcor)** · Versi 0.6 (DISETUJUI) · 17 Desember 2026 · Disusun oleh: Hari
+**Diploma Corner Platform (DIpcor)** · Versi 0.7 (DRAF) · 18 Desember 2026 · Disusun oleh: Hari
 
 > **Cara pakai draf ini:** teks dalam \[kurung siku\] harus diganti dengan hasil wawancara. Baris bertanda *(contoh)* hanyalah ilustrasi format dan harus dihapus atau diganti. Kutipan seperti ini (blockquote) adalah panduan untukmu; hapus sebelum dokumen dikirim ke user. Tandai apa pun yang belum dikonfirmasi user dengan **\[ASUMSI\]** agar tidak dianggap sudah disepakati.
 
@@ -15,6 +15,7 @@
 | 4     | 13 Des 2026 | Hari    | Perbaikan besar berdasarkan konfirmasi 38 pertanyaan (13 Des 2026): BR-01..BR-05 didefinisikan ulang; aktivasi akun langsung aktif tanpa verifikasi WhatsApp versi ini (FR-004 ditulis ulang); FR-007 Member/Guest; mode event online/offline/hybrid; presensi (FR-031), kategori event dinamis (FR-030), dokumentasi event (FR-032), reset password via email (FR-033); LMS satu modul satu PDF tanpa enrollment/sertifikat; CV PDF saja dan template layout tetap developer; loker tautan eksternal tanpa filter jurusan; testimoni & statistik Beranda statis oleh developer (FR-026/FR-027 Won't); §10 & NFR-03 diselaraskan | Draf revisi — menunggu tinjauan |
 | 5     | 13 Des 2026 | Hari    | Amendemen berdasarkan arahan lanjutan: FR-007/FR-008 peserta tetap dapat mendaftar saat kuota habis dengan flag daftar tunggu; FR-009 ditambah detail pembatalan (jumlah peserta terdaftar berkurang dan promosi daftar tunggu FIFO); FR-011 "urutan" ditegaskan sebagai urutan tampil katalog; FR-013 ditegaskan sistem memiliki beberapa paket soal; tambah FR-034 laman Manajemen Pengguna dan FR-035 laman master untuk setiap modul (Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal, dll.) | Approved |
 | 6 | 17 Des 2026 | Hari | FR-036–038 untuk pengelolaan akun mandiri dari menu profil. Dampak jadwal dan biaya belum dinilai. | Approved |
+| 7 | 18 Des 2026 | Hari | Perluasan FR-035 agar Management dapat langsung menuju halaman pengelolaan dari menu avatar atau dari fitur yang sedang dibuka. Dampak jadwal dan biaya belum dinilai. | Draf |
 
 ## Daftar Istilah
 
@@ -210,7 +211,7 @@ Seluruh layanan komunitas terintegrasi dalam satu website: Management mempublika
 | FR-033 | Autentikasi       | Sistem harus memungkinkan pengguna yang lupa kata sandi mengatur ulang kata sandinya melalui tautan/kode sekali pakai yang dikirim ke email terdaftar | Management, Member | Must      | P-01               |
 
 | FR-034 | User Management | Sistem harus menyediakan laman Manajemen Pengguna khusus Management untuk mengelola akun Management dan Member (mencari/memfilter berdasarkan role, tier, dan status; membuat akun Management; mengubah dan menonaktifkan Member; menghapus akun pending; mengubah tier) | Management         | Must      | BR-02, BR-04       |
-| FR-035 | Master Modul    | Sistem harus menyediakan laman master khusus Management untuk setiap modul — Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal/Paket Tes, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit — masing-masing menampilkan daftar data modulnya dengan status/pencarian/filter seperlunya sebagai titik masuk pembuatan dan pengelolaan data modul terkait | Management         | Must      | BR-04              |
+| FR-035 | Master Modul    | Management harus dapat membuka setiap laman master melalui menu avatar dan melalui halaman daftar atau halaman utama fitur terkait. Tujuan khusus Management meliputi Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal/Paket Tes, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit. Setiap laman menampilkan daftar, status, pencarian, dan filter sesuai kebutuhan modul. | Management         | Must      | BR-04              |
 | FR-036 | Profil | Pengguna dapat melihat dan mengubah data profil sendiri yang diizinkan. Email hanya dapat dibaca. | Member, Management | Must | Arahan 17 Des 2026 |
 | FR-037 | Autentikasi | Pengguna dapat mengakhiri sesi aktif melalui Logout. | Member, Management | Must | Arahan 17 Des 2026 |
 | FR-038 | Autentikasi | Pengguna dapat mengubah kata sandi sendiri dari halaman Profil. | Member, Management | Must | Arahan 17 Des 2026 |
@@ -566,15 +567,33 @@ Blok detail disediakan untuk setiap FR berprioritas **Must**, serta FR-009 (Shou
 
 | Atribut                     | Isi                                                                                                                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deskripsi                   | Sistem harus menyediakan laman master khusus Management untuk setiap modul: Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal/Paket Tes, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit. Tiap laman master menampilkan daftar data modulnya (dengan status/pencarian/filter seperlunya) sebagai titik masuk pembuatan, perubahan, dan penghapusan data modul terkait pada FR masing-masing modul |
+| Deskripsi | Sistem menyediakan dua jalur menuju setiap laman pengelolaan khusus Management. Menu avatar tersedia di header setelah login. Halaman daftar atau halaman utama tiap fitur juga menyediakan pintasan langsung ke laman master terkait. Kedua jalur membuka daftar dan aksi yang sama sesuai FR modul. |
 | Aktor                       | Management                                                                                                                                                                      |
 | Prakondisi                  | Management sudah login. Laman master adalah halaman pengelolaan internal dan berbeda dari halaman publik/katalog Member (mis. Master Modul ≠ katalog LMS Member pada FR-012)     |
-| Alur utama                  | 1) Management membuka laman master sebuah modul. 2) Sistem menampilkan daftar data modul beserta statusnya (mis. event: draft/terbit/selesai; lowongan & artikel: draft/terbit; template & kategori: aktif/nonaktif; modul & paket tes: tingkat akses free/premium). 3) Management memakai pencarian/filter bila tersedia. 4) Management membuka item untuk mengubah/menghapus, atau tombol tambah untuk membuat data baru, pada alur FR modul terkait                                                                                                                                                                          |
-| Alur alternatif / kesalahan | Member/Guest membuka laman master: sistem menolak (403) atau mengarahkan ke login (FR-002). Daftar modul kosong: sistem menampilkan keadaan kosong dengan aksi tambah data |
+| Alur utama | 1) Management mengeklik avatar lalu memilih tujuan pada kelompok Master Data, atau mengeklik pintasan di halaman asal pada tabel di bawah. 2) Sistem membuka laman tujuan dan menampilkan daftar beserta statusnya. 3) Management mencari, memfilter, atau mengelola data sesuai hak akses modul. Log Audit hanya dapat dibaca (FR-029). |
+| Alur alternatif / kesalahan | Sembunyikan pilihan pengelolaan dan pintasan dari Member dan Guest. Akses langsung ke URL tetap diperiksa sesuai FR-002. Tolak akses tanpa izin (403) atau arahkan pengguna yang belum login ke halaman login. Jika daftar kosong, tampilkan keadaan kosong dan aksi tambah hanya bila didukung modul. |
 | Pascakondisi                | Seluruh data yang dikelola Management dapat ditemukan dan dikelola mulai dari laman master modulnya masing-masing |
-| Kriteria penerimaan         | Diberikan Management login, ketika membuka navigasi pengelolaan, maka laman Master Event, Master Lowongan, Master Artikel, Master Modul, Master Bank Soal/Paket Tes, Master Template CV, Master Kategori Event, Master FAQ, dan Log Audit tersedia dan hanya dapat diakses Management; diberikan sebuah event berstatus draft, ketika Master Event dibuka, maka event tersebut tampil dengan statusnya dan dapat dibuka untuk diterbitkan/diubah |
+| Kriteria penerimaan | Untuk setiap baris pada tabel di bawah, uji kedua jalur dengan akun Management. Keduanya membuka laman master yang sama tanpa perlu melewati menu lain. Event berstatus draf terlihat dan dapat diubah atau diterbitkan dari kedua jalur. Pintasan tetap tersedia saat daftar kosong. Member dan Guest tidak melihat pintasan dan tidak dapat membuka URL master. |
 | Prioritas                   | Must                                                                                                                                                                            |
-| Status konfirmasi           | Diputuskan 13 Des 2026                                                                                                                                                          |
+| Status konfirmasi | Cakupan awal disetujui 13 Des 2026. Perluasan navigasi diajukan 18 Des 2026. |
+
+**FR-035 — Pemetaan navigasi Management**
+
+Setiap tujuan di kolom kedua muncul sebagai item tersendiri di menu avatar dan sebagai pintasan di halaman asal pada baris yang sama.
+
+| Halaman daftar atau utama bagi Management | Item menu avatar dan tujuan pintasan | Acuan |
+| --- | --- | --- |
+| Daftar Event | Master Event | FR-006 |
+| Daftar Artikel | Master Artikel | FR-022 |
+| Daftar Lowongan | Master Lowongan | FR-019 |
+| Katalog Modul | Master Modul | FR-011 |
+| Daftar Paket Tes | Master Bank Soal | FR-013 |
+| Daftar Template CV | Master Template CV | FR-016 |
+| Daftar Event | Master Kategori Event | FR-030 |
+| FAQ | Master FAQ | FR-028 |
+| Manajemen Pengguna | Log Audit | FR-029, FR-034 |
+
+Untuk LMS, paket tes, dan template CV, tampilkan daftar dalam konteks pengelolaan. Hak untuk belajar, mengerjakan tes, dan membuat CV pribadi tetap mengikuti BR-05, FR-012, FR-014, dan FR-017–018. Menu CV pribadi tetap khusus Member.
 
 **FR-036 — Lihat dan edit profil sendiri**
 
@@ -727,7 +746,7 @@ Perubahan setelah SRS disetujui hanya diterima melalui **permintaan perubahan te
 
 ## 12. Persetujuan (Sign-off)
 
-Persetujuan 13 Desember 2026 berlaku untuk v0.5 dan persetujuan 17 Desember 2026 berlaku untuk v0.6.
+Persetujuan 13 Desember 2026 berlaku untuk v0.5 dan persetujuan 17 Desember 2026 berlaku untuk v0.6. Perubahan navigasi pada v0.7 masih berupa draf.
 
 Berdasarkan keputusan 13 Desember 2026, persetujuan SRS pada revisi ini dilakukan oleh developer saja. Dengan menandatangani tabel di bawah, developer menyatakan bahwa requirement di atas telah dibaca, dipahami, dan disetujui sebagai dasar pengembangan.
 

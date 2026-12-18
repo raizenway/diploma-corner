@@ -1,9 +1,20 @@
-# Spesifikasi Revisi UI/UX — Penyesuaian ke SRS v0.6 (Approved)
+# Spesifikasi Revisi UI/UX
 
-**Tanggal:** 17 Desember 2026 · **Sumber keputusan:** SRS v0.6 (FR-001 s.d. FR-038), ERD v4 (draf)
-**File desain target:** `UIUX/draft_v1.pen` (Beranda + System Design) dan `UIUX/draft_v1_lms.pen` (LMS)
+**Versi dokumen** v0.3 · **Status** Draf · **Diperbarui** 18 Desember 2026
 
-> **Status penerapan:** Dokumen ini adalah spesifikasi perubahan frame yang harus diterapkan pada file `.pen` lewat pencil MCP. Pada sesi penyusunan dokumen ini pencil MCP tidak tersedia, sehingga file `.pen` **belum diubah**; seluruh perubahan di bawah terdaftar sebagai pekerjaan pen versi berikutnya dan menjadi bahan review. Bukti dasar inventaris frame: snapshot frame Beranda pada `draft_v1.pen`, export `UIUX/beranda.html`, dan `prototype.html` (turunan 11 Des 2026).
+**Acuan** [SRS v0.7](<../Requirement/Software Requirement Specifications.md>) (draf, FR-001 s.d. FR-038), [ERD v0.4](../Requirement/ERD.md) (draf), dan [Design System](DESIGN.md).
+
+## Riwayat Dokumen
+
+| Versi UI | Tanggal dokumen | Acuan SRS | Perubahan | Sumber |
+| --- | --- | --- | --- | --- |
+| v0.1 | 13 Des 2026 | v0.5 | Menetapkan penamaan frame, memetakan layar lama dan baru, serta merinci revisi layar publik, Member, Management, LMS, CV, dan keadaan UI. | Commit `0a80bf9` pada 15 Des 2026 |
+| v0.2 | 17 Des 2026 | v0.6 | Menambahkan menu avatar per peran, halaman Profil, batasan kolom yang dapat diubah, Logout, dan Ubah Kata Sandi (§2.8, FR-036–038). | Commit `8652ac0` |
+| v0.3 | 18 Des 2026 | v0.7 (draf) | Menambahkan akses Management ke delapan Master dan Log Audit dari avatar serta halaman fitur (§2.8–2.9, FR-035). Memulai pencatatan versi dokumen. | Arahan 18 Des 2026 |
+
+Nomor v0.1 dan v0.2 ditetapkan secara retrospektif berdasarkan tanggal pada dokumen di Git. Versi UI berjalan terpisah dari SRS. Untuk setiap revisi isi, naikkan versi UI, perbarui tanggal dan status di atas, lalu tambahkan baris yang menyebut bagian dan FR terdampak.
+
+**Cakupan penerapan** — Inventaris awal menggunakan frame Beranda, ekspor `UIUX/beranda.html`, dan `prototype.html`. Target desain mencakup `draft_v1.pen` (Beranda dan System Design), `draft_v1_lms.pen` (LMS), dan `master-data.pen` (Management). Perubahan navigasi v0.3 masih berupa spesifikasi.
 
 ## 1. Konvensi Penamaan Frame
 
@@ -89,14 +100,14 @@ Setiap frame layar mengikuti pola CLAUDE.md: **`[Module] [Requirement IDs] Frame
 - Dashboard Member: hapus kartu Sertifikat dan Lowongan Tersimpan; tambahkan status pendaftaran event (terdaftar/daftar tunggu/hadir) dan progres modul PDF.
 - Testimoni: frame kirim-testiomoni dan moderasi **dihapus** (FR-026/FR-027 Won't). Log Audit: **hapus tombol Ekspor Log**, tampilkan pelaku sistem untuk aksi non-pengguna.
 
-### 2.8 Menu profil dan halaman Profil (FR-017, FR-018, FR-036–038)
+### 2.8 Menu profil dan halaman Profil (FR-017, FR-018, FR-035–038)
 
 Tambahkan komponen **Profile Dropdown** ke System Design → Components untuk digunakan pada header setelah login. Klik ikon profil untuk membuka atau menutup menu. Klik di luar atau tekan Escape untuk menutupnya. Escape mengembalikan fokus ke ikon profil.
 
 | Peran | Urutan menu |
 | --- | --- |
 | Member | Profil → CV → Logout |
-| Management | Profil → Logout |
+| Management | Profil → kelompok Master Data → Logout |
 | Guest | Menu profil tidak ditampilkan |
 
 - **Profil** membuka data akun sendiri. Tampilkan email sebagai teks hanya baca. Tombol **Edit Profil** membuka kolom yang diizinkan sesuai FR-036. Gunakan **Simpan** untuk menerapkan perubahan atau **Batal** untuk membuang suntingan.
@@ -106,6 +117,13 @@ Tambahkan komponen **Profile Dropdown** ke System Design → Components untuk di
 - **Logout** mengakhiri sesi dan mengarahkan pengguna ke Beranda Publik.
 - **Ubah Kata Sandi** tersedia di halaman Profil kedua peran sebagai formulir terpisah dengan kolom kata sandi saat ini, kata sandi baru, dan konfirmasi kata sandi baru. Samarkan isian dan sediakan tautan **Lupa Kata Sandi** (FR-033).
 - Pada kedua formulir, tampilkan kesalahan di dekat kolom terkait dan pesan berhasil setelah penyimpanan. Kosongkan kolom kata sandi setelah berhasil.
+
+### 2.9 Akses Master dari avatar dan halaman fitur (FR-035)
+
+- **Profile Dropdown · Management** — Setelah Profil, tampilkan label **Master Data** dan tautan langsung sesuai urutan tabel FR-035 di [SRS](<../Requirement/Software Requirement Specifications.md>). Pisahkan Logout secara visual di akhir menu. Master Data adalah label kelompok. Pengguna dapat langsung memilih Master Event, Master Artikel, Master Lowongan, atau tujuan lainnya tanpa membuka submenu.
+- **Pintasan halaman** — Tempatkan tombol outline berlabel sama dengan tujuan di samping judul daftar atau halaman utama fitur. Pada Daftar Event tampilkan dua tombol, **Master Event** dan **Master Kategori Event**. Pada Manajemen Pengguna tampilkan **Log Audit**. Ikuti pemetaan FR-035 untuk seluruh fitur lainnya.
+- **Keadaan layar** — Pertahankan pintasan di luar daftar hasil agar tetap terlihat saat data kosong atau pencarian tidak menghasilkan data. Pada layar sempit, pindahkan tombol ke bawah judul dan izinkan daftar menu avatar bergulir vertikal.
+- **Akses** — Tampilkan kedua jalur hanya untuk Management. Pemilihan item menutup dropdown dan membuka laman yang sama dengan pintasan fitur. Pertahankan menu Member dan Guest sesuai §2.8.
 
 ## 3. Keadaan UI (UI States)
 
